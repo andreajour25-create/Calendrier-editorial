@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendrier Éditorial</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13px;color:#1a1a1a;background:#f5f4f0;min-height:100vh}
+:root{--blue:#378ADD;--green:#1D9E75;--amber:#BA7517;--coral:#D85A30;--pink:#D4537E;--purple:#7F77DD;--border:#e0ddd6;--bg:#fff;--bg2:#f5f4f0;--text:#1a1a1a;--text2:#6b6a67;--radius:8px;--radius-lg:12px}
+@media(prefers-color-scheme:dark){:root{--border:#2e2e2c;--bg:#1c1c1a;--bg2:#141413;--text:#f0ede8;--text2:#8a8884}body{background:#141413;color:#f0ede8}}
+.app{width:100%;min-height:100vh}
+.topbar{display:flex;align-items:center;gap:10px;padding:10px 20px;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:200;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.logo{width:30px;height:30px;background:var(--blue);border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;flex-shrink:0}
+.topbar h1{font-size:15px;font-weight:600;flex:1}
+.tabs{display:flex;border-bottom:1px solid var(--border);background:var(--bg);padding:0 20px}
+.tab{padding:10px 18px;font-size:13px;cursor:pointer;border-bottom:2px solid transparent;color:var(--text2);user-select:none;transition:color .15s}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue);font-weight:500}
+.tab:hover:not(.active){color:var(--text)}
+.btn{padding:6px 13px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);color:var(--text);cursor:pointer;font-size:12px;font-family:inherit;transition:background .15s}
+.btn:hover{background:var(--bg2)}
+.btn-primary{background:var(--blue);color:#fff;border-color:var(--blue)}.btn-primary:hover{background:#185FA5}
+.btn-green{background:var(--green);color:#fff;border-color:var(--green)}.btn-green:hover{background:#157a58}
+.btn-danger{color:#a32d2d;border-color:#f09595}.btn-danger:hover{background:#FCEBEB}
+.btn-sm{padding:3px 8px;font-size:11px}
+.badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:500;white-space:nowrap}
+.theme-conseil{background:#E1F5EE;color:#085041}.theme-offre{background:#E6F1FB;color:#0C447C}
+.theme-actu{background:#FAEEDA;color:#633806}.theme-temoignage{background:#FBEAF0;color:#72243E}
+.theme-jeu{background:#EEEDFE;color:#3C3489}.theme-prevention{background:#FDE8E8;color:#7B1C1C}
+.stat-creer{background:#F3EFFE;color:#4A1D96}.stat-valider{background:#FFF3CD;color:#856404}
+.stat-pret{background:#EAF3DE;color:#27500A}.stat-prog{background:#E6F1FB;color:#0C447C}.stat-modif{background:#FAECE7;color:#712B13}
+.stat-publie{background:#EAF3DE;color:#27500A}.stat-schedule{background:#FAEEDA;color:#633806}.stat-attente{background:#F1EFE8;color:#5F5E5A}
+.table-wrap{overflow-x:auto;background:var(--bg)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+thead tr{background:var(--bg2)}
+th{padding:8px 12px;text-align:left;font-weight:600;font-size:10px;color:var(--text2);border-bottom:1px solid var(--border);white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
+td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:middle;background:var(--bg)}
+tr:hover td{background:var(--bg2)}
+.td-event{font-weight:500;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.td-text{color:var(--text2);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.actions-cell{display:flex;gap:4px;white-space:nowrap}
+.avatar{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;flex-shrink:0}
+.canva-link{color:var(--blue);text-decoration:none;font-size:11px}.canva-link:hover{text-decoration:underline}
+.preview-placeholder{width:40px;height:40px;border-radius:6px;background:var(--bg2);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:9px;color:var(--text2)}
+.preview-img{width:40px;height:40px;border-radius:6px;object-fit:cover;border:1px solid var(--border)}
+.empty-state{text-align:center;padding:48px;color:var(--text2)}
+.filter-bar{display:flex;gap:8px;padding:10px 16px;border-bottom:1px solid var(--border);align-items:center;flex-wrap:wrap;background:var(--bg)}
+.filter-bar label{font-size:11px;color:var(--text2);font-weight:500}
+.filter-bar select,.filter-bar input[type=text]{padding:5px 9px;border:1px solid var(--border);border-radius:var(--radius);font-size:12px;font-family:inherit;background:var(--bg);color:var(--text);outline:none}
+.filter-sep{width:1px;height:18px;background:var(--border);margin:0 2px}
+.ms-wrap{position:relative}
+.ms-btn{display:flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);color:var(--text);cursor:pointer;font-size:12px;font-family:inherit;white-space:nowrap;min-width:130px;user-select:none}
+.ms-btn:hover{background:var(--bg2)}.ms-btn.active{border-color:var(--blue)}
+.ms-arrow{margin-left:auto;font-size:9px;color:var(--text2);transition:transform .15s}
+.ms-wrap.open .ms-arrow{transform:rotate(180deg)}
+.ms-badge{background:var(--blue);color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;font-weight:600}
+.ms-dropdown{display:none;position:absolute;top:calc(100% + 4px);left:0;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 4px 16px rgba(0,0,0,.12);z-index:300;min-width:170px;padding:4px 0}
+.ms-wrap.open .ms-dropdown{display:block}
+.ms-item{display:flex;align-items:center;gap:8px;padding:7px 12px;cursor:pointer;font-size:12px;color:var(--text)}
+.ms-item:hover{background:var(--bg2)}
+.ms-item input[type=checkbox]{width:13px;height:13px;cursor:pointer;accent-color:var(--blue);flex-shrink:0}
+.ms-clear{display:block;width:100%;text-align:center;padding:6px;font-size:11px;color:var(--blue);cursor:pointer;border-top:1px solid var(--border);margin-top:2px;background:none;border-left:none;border-right:none;border-bottom:none;font-family:inherit}
+.ms-clear:hover{background:var(--bg2)}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--bg);border-radius:var(--radius-lg);border:1px solid var(--border);padding:26px;width:100%;max-width:700px;max-height:90vh;overflow-y:auto;position:relative;box-shadow:0 8px 40px rgba(0,0,0,.18)}
+.modal h2{font-size:15px;font-weight:600;margin-bottom:20px}
+.close-btn{position:absolute;top:16px;right:16px;background:none;border:none;cursor:pointer;font-size:20px;color:var(--text2);line-height:1}
+.close-btn:hover{color:var(--text)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:10px;color:var(--text2);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.form-group input,.form-group select,.form-group textarea{border:1px solid var(--border);border-radius:var(--radius);padding:7px 10px;font-size:13px;font-family:inherit;color:var(--text);background:var(--bg);outline:none;transition:border-color .15s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue)}
+.form-group textarea{resize:vertical;min-height:85px;line-height:1.5}
+.form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.cb-group{display:flex;gap:12px;flex-wrap:wrap;padding:3px 0}
+.cb-label{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--text);cursor:pointer;font-weight:400}
+.cb-label input{width:14px;height:14px;accent-color:var(--blue)}
+.cal-view{padding:20px;background:var(--bg2);min-height:calc(100vh - 95px)}
+.cal-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.cal-nav button{padding:5px 11px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);cursor:pointer;font-size:14px;color:var(--text)}
+.cal-nav button:hover{background:var(--bg2)}
+.cal-title{font-size:16px;font-weight:600;flex:1}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-day-name{text-align:center;font-size:10px;color:var(--text2);font-weight:600;padding:4px;text-transform:uppercase;letter-spacing:.04em}
+.cal-cell{min-height:96px;border:1px solid var(--border);border-radius:var(--radius);padding:7px;background:var(--bg)}
+.cal-cell.today{border-color:var(--blue);border-width:2px}
+.cal-cell.other-month{background:var(--bg2);opacity:.5}
+.cal-date{font-size:10px;font-weight:600;margin-bottom:4px;color:var(--text2)}
+.cal-cell.today .cal-date{color:var(--blue)}
+.cal-event{font-size:10px;padding:2px 5px;border-radius:3px;margin-bottom:2px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-event:hover{opacity:.8}
+.stats-view{padding:20px;background:var(--bg2);min-height:calc(100vh - 95px)}
+.kpi-filter-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 20px;background:var(--bg);border-bottom:1px solid var(--border);position:sticky;top:95px;z-index:100}
+.kpi-filter-bar label{font-size:10px;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.kpi-filter-bar select{padding:5px 9px;border:1px solid var(--border);border-radius:var(--radius);font-size:12px;font-family:inherit;background:var(--bg);color:var(--text)}
+.pill-group{display:flex;gap:4px;flex-wrap:wrap}
+.pill{padding:5px 11px;border-radius:20px;border:1px solid var(--border);font-size:12px;cursor:pointer;background:var(--bg);color:var(--text2);font-family:inherit;transition:all .15s}
+.pill.p-all.active{background:#e8f5e9;color:#1b5e20;border-color:#1b5e20}
+.pill.p-ig.active{background:#fce4ec;color:#c2185b;border-color:#c2185b}
+.pill.p-li.active{background:#e3f2fd;color:#1565c0;border-color:#1565c0}
+.pill.p-fb.active{background:#e8eaf6;color:#283593;border-color:#283593}
+.pill.p-tt.active{background:#f3e5f5;color:#6a1b9a;border-color:#6a1b9a}
+.kpi-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.kpi-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;position:relative;overflow:hidden}
+.kpi-card .kc-icon{font-size:20px;margin-bottom:6px}
+.kpi-card .kc-val{font-size:24px;font-weight:700;line-height:1;margin-bottom:3px}
+.kpi-card .kc-lbl{font-size:11px;color:var(--text2);font-weight:500}
+.kpi-card .kc-trend{font-size:10px;margin-top:5px;font-weight:500}
+.kc-trend.up{color:#27500A}.kc-trend.down{color:#712B13}.kc-trend.flat{color:var(--text2)}
+.kpi-card .kc-bar{position:absolute;bottom:0;left:0;right:0;height:3px}
+.section-title{font-size:14px;font-weight:700;color:var(--text);margin:20px 0 12px;display:flex;align-items:center;gap:8px}
+.section-title span{font-size:11px;color:var(--text2);font-weight:400}
+.chart-card{background:var(--bg);border-radius:var(--radius-lg);padding:18px;border:1px solid var(--border);margin-bottom:16px}
+.chart-card h3{font-size:13px;font-weight:600;margin-bottom:14px}
+.cmp-table{width:100%;border-collapse:collapse;font-size:12px}
+.cmp-table th{padding:8px 14px;text-align:left;font-size:10px;font-weight:600;color:var(--text2);border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.04em;background:var(--bg2)}
+.cmp-table td{padding:10px 14px;border-bottom:1px solid var(--border)}
+.cmp-table tr:hover td{background:var(--bg2)}
+.net-name{display:flex;align-items:center;gap:7px;font-weight:600}
+.mini-bar-wrap{display:flex;align-items:center;gap:7px}
+.mini-bar-bg{flex:1;background:var(--bg2);border-radius:3px;height:6px;min-width:50px}
+.mini-bar-fill{height:6px;border-radius:3px;transition:width .5s}
+.eng-high{color:#1D9E75;font-weight:700}.eng-mid{color:#BA7517;font-weight:700}.eng-low{color:#D85A30;font-weight:700}
+.import-zone{background:var(--bg);border:2px dashed var(--border);border-radius:var(--radius-lg);padding:32px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;margin-bottom:16px}
+.import-zone:hover,.import-zone.drag{border-color:var(--blue);background:#f0f7ff}
+.import-zone .iz-icon{font-size:32px;margin-bottom:10px}
+.import-zone h3{font-size:14px;font-weight:600;margin-bottom:6px}
+.import-zone p{font-size:12px;color:var(--text2);line-height:1.6}
+.import-zone .iz-hint{font-size:11px;color:var(--text2);margin-top:8px;padding:8px 12px;background:var(--bg2);border-radius:6px;display:inline-block}
+.import-manual-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+.import-manual-grid input,.import-manual-grid select{border:1px solid var(--border);border-radius:var(--radius);padding:7px 10px;font-size:12px;font-family:inherit;color:var(--text);background:var(--bg);outline:none;width:100%}
+.import-tabs{display:flex;gap:4px;margin-bottom:16px}
+.import-tab{padding:6px 14px;border-radius:var(--radius);border:1px solid var(--border);cursor:pointer;font-size:12px;font-family:inherit;background:var(--bg);color:var(--text2);transition:all .15s}
+.import-tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.rank-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.rank-filters select,.rank-filters input{padding:5px 9px;border:1px solid var(--border);border-radius:var(--radius);font-size:12px;font-family:inherit;background:var(--bg);color:var(--text);outline:none}
+.rank-table{width:100%;border-collapse:collapse;font-size:12px}
+.rank-table th{padding:8px 12px;text-align:left;font-size:10px;font-weight:600;color:var(--text2);border-bottom:2px solid var(--border);text-transform:uppercase;letter-spacing:.04em;background:var(--bg2);cursor:pointer;user-select:none;white-space:nowrap}
+.rank-table th:hover{color:var(--text)}.rank-table th.sorted{color:var(--blue)}
+.rank-table th .sort-arrow{font-size:9px;margin-left:3px}
+.rank-table td{padding:9px 12px;border-bottom:1px solid var(--border)}
+.rank-table tr:hover td{background:var(--bg2)}
+.rank-title{font-weight:600;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eng-bar{display:flex;align-items:center;gap:6px}
+.eng-bar-bg{flex:1;background:var(--bg2);border-radius:3px;height:5px;min-width:40px}
+.eng-bar-fill{height:5px;border-radius:3px}
+.ct-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.ct-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;text-align:center}
+.ct-icon{font-size:22px;margin-bottom:5px}.ct-name{font-size:12px;font-weight:600;margin-bottom:6px}
+.ct-posts{font-size:20px;font-weight:700}.ct-posts-lbl{font-size:10px;color:var(--text2);margin-bottom:6px}
+.ct-reach{font-size:11px;color:var(--text2);margin-bottom:4px}.ct-eng{font-size:13px;font-weight:700;color:#1D9E75}
+.bar-row{margin-bottom:11px}
+.bar-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+.bar-bg{background:var(--bg2);border-radius:4px;height:9px;overflow:hidden}
+.bar-fill{height:9px;border-radius:4px;transition:width .5s}
+.resp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.resp-card{background:var(--bg);border-radius:var(--radius);padding:12px;border:1px solid var(--border);display:flex;align-items:center;gap:9px}
+.resp-card .rc-count{font-size:17px;font-weight:700;margin-left:auto;color:var(--blue)}
+.stat-list{display:flex;flex-direction:column;gap:6px;max-height:280px;overflow-y:auto}
+.stat-row{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--bg2);border-radius:var(--radius);font-size:12px}
+.stat-row .sr-net{font-size:15px;flex-shrink:0}
+.stat-row .sr-title{flex:1;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stat-row .sr-eng{font-weight:700;color:#1D9E75;flex-shrink:0}
+.stat-row .sr-del{background:none;border:none;cursor:pointer;color:var(--text2);font-size:14px;flex-shrink:0}
+.stat-row .sr-del:hover{color:#a32d2d}
+.data-source-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600}
+.ds-real{background:#e8f5e9;color:#1b5e20}.ds-demo{background:#faeeda;color:#633806}
+.img-upload-zone{border:2px dashed var(--border);border-radius:var(--radius);padding:16px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.img-upload-zone:hover,.img-upload-zone.drag{border-color:var(--blue);background:#f0f7ff}
+.img-preview-thumb{width:100%;max-height:180px;object-fit:contain;border-radius:var(--radius);border:1px solid var(--border);display:block;margin-top:8px}
+
+/* ── Sync status bar ── */
+.sync-bar{display:flex;align-items:center;gap:8px;padding:6px 20px;background:var(--bg);border-bottom:1px solid var(--border);font-size:11px;color:var(--text2)}
+.sync-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.sync-dot.ok{background:#1D9E75}.sync-dot.err{background:#D85A30}.sync-dot.loading{background:#BA7517;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.sync-bar a{color:var(--blue);text-decoration:none;font-size:11px}
+.sync-bar a:hover{text-decoration:underline}
+
+/* ── Setup banner ── */
+.setup-banner{background:#fff8e1;border:1px solid #ffe082;border-radius:var(--radius-lg);padding:20px;margin:20px;font-size:13px;line-height:1.7}
+.setup-banner h2{font-size:15px;font-weight:700;margin-bottom:12px;color:#5d4037}
+.setup-banner code{background:#fff3cd;padding:2px 6px;border-radius:4px;font-family:monospace;font-size:12px;word-break:break-all}
+.setup-banner ol{margin-left:20px}
+.setup-banner li{margin-bottom:6px}
+.setup-input-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.setup-input-row input{flex:1;min-width:280px;border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;font-size:13px;font-family:inherit;color:var(--text);background:var(--bg);outline:none}
+.setup-input-row input:focus{border-color:var(--blue)}
+
+@media(max-width:900px){.kpi-cards,.ct-grid{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:1}.import-manual-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.kpi-cards,.ct-grid{grid-template-columns:1fr 1fr}}
+input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="topbar">
+  <div class="logo">CE</div>
+  <h1>Calendrier Éditorial</h1>
+  <button class="btn" onclick="exportCSV()">⬇ Exporter CSV</button>
+  <button class="btn" onclick="loadAll()" title="Recharger les données">🔄 Sync</button>
+  <button class="btn btn-primary" onclick="openModal()">+ Nouvelle publication</button>
+</div>
+
+<!-- Sync status -->
+<div class="sync-bar" id="sync-bar">
+  <div class="sync-dot loading" id="sync-dot"></div>
+  <span id="sync-msg">Connexion à Google Sheets…</span>
+  <span style="margin-left:auto">
+    <a href="#" onclick="openSetup();return false">⚙ Configurer la connexion</a>
+  </span>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('table',this)">📋 Tableau</div>
+  <div class="tab" onclick="switchTab('calendar',this)">📅 Calendrier</div>
+  <div class="tab" onclick="switchTab('stats',this)">📊 Statistiques & KPI</div>
+</div>
+
+<!-- TABLE -->
+<div id="view-table">
+  <div class="filter-bar">
+    <label>Filtres :</label>
+    <select id="f-theme" onchange="renderTable()">
+      <option value="">Tous les thèmes</option>
+      <option value="conseil">Conseil & pédagogie</option>
+      <option value="offre">Offre & service</option>
+      <option value="actu">Actu & coulisse</option>
+      <option value="temoignage">Témoignage client</option>
+      <option value="jeu">Jeu</option>
+      <option value="prevention">Prévention</option>
+    </select>
+    <select id="f-statut" onchange="renderTable()">
+      <option value="">Tous les statuts</option>
+      <option value="creer">À créer</option>
+      <option value="valider">À valider</option>
+      <option value="pret">Prêt à programmer</option>
+      <option value="programme">Programmé</option>
+      <option value="modifier">À modifier</option>
+    </select>
+    <div class="ms-wrap" id="ms-resp-wrap">
+      <div class="ms-btn" id="ms-resp-btn" onclick="toggleMs('resp')"><span id="ms-resp-label">Responsables</span><span class="ms-arrow">▼</span></div>
+      <div class="ms-dropdown" id="ms-resp-dropdown">
+        <label class="ms-item"><input type="checkbox" value="Sandy B." onchange="msChange('resp')"> Sandy B.</label>
+        <label class="ms-item"><input type="checkbox" value="Andréa J." onchange="msChange('resp')"> Andréa J.</label>
+        <label class="ms-item"><input type="checkbox" value="Edouard P." onchange="msChange('resp')"> Edouard P.</label>
+        <button class="ms-clear" onclick="msClear('resp')">Tout effacer</button>
+      </div>
+    </div>
+    <div class="ms-wrap" id="ms-reseau-wrap">
+      <div class="ms-btn" id="ms-reseau-btn" onclick="toggleMs('reseau')"><span id="ms-reseau-label">Réseaux</span><span class="ms-arrow">▼</span></div>
+      <div class="ms-dropdown" id="ms-reseau-dropdown">
+        <label class="ms-item"><input type="checkbox" value="instagram" onchange="msChange('reseau')"> 📸 Instagram</label>
+        <label class="ms-item"><input type="checkbox" value="linkedin" onchange="msChange('reseau')"> 💼 LinkedIn</label>
+        <label class="ms-item"><input type="checkbox" value="facebook" onchange="msChange('reseau')"> 👤 Facebook</label>
+        <label class="ms-item"><input type="checkbox" value="tiktok" onchange="msChange('reseau')"> 🎵 TikTok</label>
+        <button class="ms-clear" onclick="msClear('reseau')">Tout effacer</button>
+      </div>
+    </div>
+    <div class="filter-sep"></div>
+    <input id="f-search" type="text" placeholder="🔍 Rechercher..." oninput="renderTable()" style="width:175px">
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th style="width:30px"><input type="checkbox" onchange="toggleAll(this)"></th>
+        <th>Événement</th><th>Réseau(x)</th><th>Date pub.</th><th>Texte publication</th>
+        <th>Thème</th><th>Responsable(s)</th><th>Storie</th><th>Image</th><th>Statut créa</th>
+        <th>Lien Canva</th><th>Statut final</th><th>Actions</th>
+      </tr></thead>
+      <tbody id="table-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- CALENDAR -->
+<div id="view-calendar" style="display:none">
+  <div class="cal-view">
+    <div class="cal-header">
+      <div class="cal-nav">
+        <button onclick="prevMonth()">‹</button>
+        <button onclick="nextMonth()">›</button>
+      </div>
+      <span class="cal-title" id="cal-title"></span>
+      <button class="btn" onclick="goToday()">Aujourd'hui</button>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+  </div>
+</div>
+
+<!-- STATS / KPI -->
+<div id="view-stats" style="display:none">
+  <div class="kpi-filter-bar">
+    <label>Plateforme :</label>
+    <div class="pill-group">
+      <button class="pill p-all active" data-plat="all" onclick="kpiToggle(this)">Toutes</button>
+      <button class="pill p-ig" data-plat="instagram" onclick="kpiToggle(this)">📸 Instagram</button>
+      <button class="pill p-li" data-plat="linkedin" onclick="kpiToggle(this)">💼 LinkedIn</button>
+      <button class="pill p-fb" data-plat="facebook" onclick="kpiToggle(this)">👤 Facebook</button>
+      <button class="pill p-tt" data-plat="tiktok" onclick="kpiToggle(this)">🎵 TikTok</button>
+    </div>
+    <div class="filter-sep"></div>
+    <label>Période :</label>
+    <select id="kpi-period" onchange="renderStats()">
+      <option value="week">Cette semaine</option>
+      <option value="month" selected>Ce mois</option>
+      <option value="quarter">Ce trimestre</option>
+      <option value="all">Tout</option>
+    </select>
+    <label>Type :</label>
+    <select id="kpi-type" onchange="renderStats()">
+      <option value="all">Tous types</option>
+      <option value="video">🎬 Vidéo</option>
+      <option value="carrousel">🎠 Carrousel</option>
+      <option value="image">🖼 Image</option>
+      <option value="story">⏱ Story</option>
+    </select>
+    <div id="data-source-indicator" style="margin-left:auto"></div>
+  </div>
+  <div class="stats-view">
+    <div class="section-title">📥 Importer mes statistiques réelles
+      <span>Données partagées entre tous les utilisateurs</span>
+      <button class="btn btn-sm" style="margin-left:auto" onclick="resetToDemo()">↺ Réinitialiser démo</button>
+    </div>
+    <div class="chart-card" style="margin-bottom:20px">
+      <div class="import-tabs">
+        <button class="import-tab active" onclick="switchImportTab('csv',this)">📂 Import CSV</button>
+        <button class="import-tab" onclick="switchImportTab('manual',this)">✏️ Saisie manuelle</button>
+        <button class="import-tab" onclick="switchImportTab('list',this)">📋 Données importées (<span id="imported-count">0</span>)</button>
+      </div>
+      <div id="import-csv">
+        <div class="import-zone" id="drop-zone" onclick="document.getElementById('csv-file').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleDrop(event)">
+          <div class="iz-icon">📊</div>
+          <h3>Glisser-déposer votre fichier CSV</h3>
+          <p>ou cliquer pour sélectionner un fichier</p>
+          <div class="iz-hint">Colonnes : <strong>titre, plateforme, date, type, reach, likes, commentaires, partages, sauvegardes</strong></div>
+        </div>
+        <input type="file" id="csv-file" accept=".csv" style="display:none" onchange="handleCSVFile(this)">
+        <div id="csv-feedback" style="font-size:12px;color:var(--text2);margin-top:8px"></div>
+        <details style="margin-top:12px">
+          <summary style="font-size:12px;color:var(--blue);cursor:pointer">📄 Télécharger un modèle CSV vide</summary>
+          <div style="margin-top:8px"><button class="btn btn-sm btn-green" onclick="downloadTemplate()">⬇ Télécharger le modèle</button></div>
+        </details>
+      </div>
+      <div id="import-manual" style="display:none">
+        <div class="import-manual-grid">
+          <input id="im-title" placeholder="Titre du post *" style="grid-column:1/3">
+          <select id="im-plat"><option value="instagram">📸 Instagram</option><option value="linkedin">💼 LinkedIn</option><option value="facebook">👤 Facebook</option><option value="tiktok">🎵 TikTok</option></select>
+          <input id="im-date" type="date">
+          <select id="im-type"><option value="video">🎬 Vidéo</option><option value="carrousel">🎠 Carrousel</option><option value="image">🖼 Image</option><option value="story">⏱ Story</option></select>
+        </div>
+        <div class="import-manual-grid">
+          <input id="im-reach" type="number" placeholder="Reach" min="0">
+          <input id="im-likes" type="number" placeholder="Likes" min="0">
+          <input id="im-comments" type="number" placeholder="Commentaires" min="0">
+          <input id="im-shares" type="number" placeholder="Partages" min="0">
+          <input id="im-saves" type="number" placeholder="Sauvegardes" min="0">
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn btn-primary" onclick="addManualStat()">+ Ajouter ce post</button>
+          <span id="manual-feedback" style="font-size:12px;color:var(--green)"></span>
+        </div>
+      </div>
+      <div id="import-list" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <span style="font-size:12px;color:var(--text2)" id="list-count-label"></span>
+          <button class="btn btn-sm btn-danger" onclick="clearImported()">🗑 Tout supprimer</button>
+        </div>
+        <div class="stat-list" id="stat-list"></div>
+      </div>
+    </div>
+    <div class="section-title">Dashboard global</div>
+    <div class="kpi-cards" id="kpi-cards"></div>
+    <div class="section-title">Tableau comparatif par plateforme</div>
+    <div class="chart-card" style="overflow-x:auto;margin-bottom:16px"><table class="cmp-table" id="cmp-table"></table></div>
+    <div class="section-title">🏆 Classement des posts <span id="ranking-count"></span></div>
+    <div class="chart-card">
+      <div class="rank-filters">
+        <label style="font-size:11px;color:var(--text2);font-weight:500">Trier par :</label>
+        <select id="rank-sort" onchange="renderRanking()"><option value="engRate">Taux d'engagement</option><option value="reach">Reach</option><option value="likes">Likes</option><option value="comments">Commentaires</option><option value="shares">Partages</option><option value="saves">Sauvegardes</option></select>
+        <select id="rank-plat" onchange="renderRanking()"><option value="all">Toutes les plateformes</option><option value="instagram">📸 Instagram</option><option value="linkedin">💼 LinkedIn</option><option value="facebook">👤 Facebook</option><option value="tiktok">🎵 TikTok</option></select>
+        <select id="rank-type" onchange="renderRanking()"><option value="all">Tous les types</option><option value="video">🎬 Vidéo</option><option value="carrousel">🎠 Carrousel</option><option value="image">🖼 Image</option><option value="story">⏱ Story</option></select>
+        <select id="rank-period" onchange="renderRanking()"><option value="all">Toute période</option><option value="week">7 derniers jours</option><option value="month">30 derniers jours</option><option value="quarter">90 derniers jours</option></select>
+        <input id="rank-search" type="text" placeholder="🔍 Rechercher..." oninput="renderRanking()" style="width:150px">
+        <select id="rank-limit" onchange="renderRanking()"><option value="10">Top 10</option><option value="20">Top 20</option><option value="50">Top 50</option><option value="all">Tous</option></select>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="rank-table">
+          <thead><tr>
+            <th style="width:40px">#</th><th>Post</th><th>Plateforme</th><th>Type</th><th>Date</th>
+            <th onclick="setSortRank('reach')" id="rth-reach">Reach <span class="sort-arrow"></span></th>
+            <th onclick="setSortRank('likes')" id="rth-likes">Likes <span class="sort-arrow"></span></th>
+            <th onclick="setSortRank('comments')" id="rth-comments">Commentaires <span class="sort-arrow"></span></th>
+            <th onclick="setSortRank('shares')" id="rth-shares">Partages <span class="sort-arrow"></span></th>
+            <th onclick="setSortRank('saves')" id="rth-saves">Sauvegardes <span class="sort-arrow"></span></th>
+            <th onclick="setSortRank('engRate')" id="rth-engRate" class="sorted">Engagement <span class="sort-arrow">↓</span></th>
+            <th></th>
+          </tr></thead>
+          <tbody id="rank-body"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="section-title">Performance par type de contenu</div>
+    <div class="ct-grid" id="ct-grid"></div>
+    <div class="section-title">Suivi éditorial</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px">
+      <div class="chart-card"><h3>Répartition par thème</h3><div id="theme-bars"></div></div>
+      <div class="chart-card"><h3>Publications par responsable</h3><div class="resp-grid" id="resp-grid"></div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /.app -->
+
+<!-- MODAL édition -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal()">×</button>
+    <h2 id="modal-title">Nouvelle publication</h2>
+    <div class="form-grid">
+      <div class="form-group"><label>Événement *</label><input id="f-event" type="text" placeholder="Titre / nom du post"></div>
+      <div class="form-group"><label>Date de publication</label><input id="f-date" type="date"></div>
+      <div class="form-group full"><label>Commentaire</label><input id="f-comment" type="text" placeholder="Notes internes, consignes..."></div>
+      <div class="form-group full"><label>Texte publication</label><textarea id="f-text" placeholder="Texte qui sera publié sur les réseaux..."></textarea></div>
+      <div class="form-group">
+        <label>Thème</label>
+        <select id="f-theme-form">
+          <option value="conseil">Conseil & pédagogie</option>
+          <option value="offre">Offre & service</option>
+          <option value="actu">Actu & coulisse</option>
+          <option value="temoignage">Témoignage client</option>
+          <option value="jeu">Jeu</option>
+          <option value="prevention">Prévention</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Statut création</label>
+        <select id="f-statut-form">
+          <option value="creer">À créer</option>
+          <option value="valider">À valider</option>
+          <option value="pret">Prêt à programmer</option>
+          <option value="programme">Programmé</option>
+          <option value="modifier">À modifier</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Responsable(s)</label>
+        <div class="cb-group">
+          <label class="cb-label"><input type="checkbox" class="f-resp-cb" value="Sandy B."> Sandy B.</label>
+          <label class="cb-label"><input type="checkbox" class="f-resp-cb" value="Andréa J."> Andréa J.</label>
+          <label class="cb-label"><input type="checkbox" class="f-resp-cb" value="Edouard P."> Edouard P.</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Statut final</label>
+        <select id="f-statut-final">
+          <option value="">— Non défini —</option>
+          <option value="publie">Publié</option>
+          <option value="schedule">Programmé</option>
+          <option value="attente">En attente</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Réseau(x) social</label>
+        <div class="cb-group">
+          <label class="cb-label"><input type="checkbox" class="f-reseau-cb" value="instagram"> 📸 Instagram</label>
+          <label class="cb-label"><input type="checkbox" class="f-reseau-cb" value="linkedin"> 💼 LinkedIn</label>
+          <label class="cb-label"><input type="checkbox" class="f-reseau-cb" value="facebook"> 👤 Facebook</label>
+          <label class="cb-label"><input type="checkbox" class="f-reseau-cb" value="tiktok"> 🎵 TikTok</label>
+          <label class="cb-label"><input type="checkbox" id="f-storie"> 📲 Storie</label>
+        </div>
+      </div>
+      <div class="form-group full"><label>Lien Canva</label><input id="f-canva" type="url" placeholder="https://www.canva.com/design/..."></div>
+      <div class="form-group full">
+        <label>Image (JPG / PNG)</label>
+        <div class="img-upload-zone" id="img-drop-zone" onclick="document.getElementById('f-image-file').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleImgDrop(event)">
+          <div style="font-size:24px;margin-bottom:6px">🖼</div>
+          <div style="font-size:12px;font-weight:500">Cliquer ou glisser une image ici</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:3px">JPG, PNG, GIF, WEBP</div>
+        </div>
+        <input type="file" id="f-image-file" accept="image/*" style="display:none" onchange="handleImgFile(this)">
+        <img id="f-image-preview" class="img-preview-thumb" style="display:none" alt="Aperçu">
+        <div style="display:flex;align-items:center;gap:8px;margin-top:6px">
+          <span id="f-image-name" style="font-size:11px;color:var(--text2)"></span>
+          <button type="button" id="f-image-clear" class="btn btn-sm btn-danger" style="display:none" onclick="clearImage()">✕ Supprimer</button>
+        </div>
+        <input type="hidden" id="f-image">
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn" onclick="closeModal()">Annuler</button>
+      <button class="btn btn-primary" onclick="saveEntry()" id="save-btn">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL configuration Google Sheets -->
+<div class="modal-overlay" id="setup-modal">
+  <div class="modal" style="max-width:780px">
+    <button class="close-btn" onclick="document.getElementById('setup-modal').classList.remove('open')">×</button>
+    <h2>⚙ Configuration — Base de données partagée (Google Sheets)</h2>
+    <div class="setup-banner">
+      <h2>📋 Guide de configuration en 5 étapes</h2>
+      <ol>
+        <li><strong>Créez un Google Sheet</strong> — allez sur <a href="https://sheets.google.com" target="_blank">sheets.google.com</a> et créez un nouveau classeur. Nommez les deux feuilles : <code>edito</code> et <code>kpi</code></li>
+        <li><strong>Ouvrez Apps Script</strong> — dans le Sheet : <em>Extensions → Apps Script</em></li>
+        <li><strong>Copiez ce code Apps Script</strong> dans l'éditeur et cliquez <em>Enregistrer</em> :<br>
+          <div style="margin-top:8px">
+            <button class="btn btn-sm btn-green" onclick="copyAppsScript()">📋 Copier le code Apps Script</button>
+            <span id="copy-feedback" style="font-size:11px;color:#1D9E75;margin-left:8px"></span>
+          </div>
+        </li>
+        <li><strong>Déployez en Web App</strong> — <em>Déployer → Nouveau déploiement</em> → Type : <em>Application Web</em> → Exécuter en tant que : <em>Moi</em> → Accès : <em>Tout le monde</em> → Déployer. Copiez l'URL générée.</li>
+        <li><strong>Collez l'URL ci-dessous</strong> et cliquez Connecter :</li>
+      </ol>
+      <div class="setup-input-row">
+        <input type="url" id="apps-script-url" placeholder="https://script.google.com/macros/s/VOTRE_ID/exec" value="">
+        <button class="btn btn-primary" onclick="connectGoogleSheets()">🔗 Connecter</button>
+        <button class="btn" onclick="testConnection()">🧪 Tester</button>
+      </div>
+      <div id="setup-feedback" style="margin-top:10px;font-size:12px"></div>
+    </div>
+    <p style="font-size:12px;color:var(--text2);margin-top:8px">
+      💡 Une fois connecté, toutes les modifications sont sauvegardées automatiquement dans Google Sheets et visibles par tous les utilisateurs qui ont ce fichier HTML.
+      L'URL Apps Script est partageable — partagez ce fichier HTML + donnez la même URL à vos 3 utilisateurs.
+    </p>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════════
+//  APPS SCRIPT CODE (à copier dans Google Apps Script)
+// ══════════════════════════════════════════════════════════════════
+const APPS_SCRIPT_CODE = `
+const SHEET_ID = SpreadsheetApp.getActiveSpreadsheet().getId();
+
+function doGet(e) {
+  const action = e.parameter.action;
+  const sheet = e.parameter.sheet || 'edito';
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  const ws = ss.getSheetByName(sheet) || ss.insertSheet(sheet);
+
+  if (action === 'read') {
+    const rows = ws.getDataRange().getValues();
+    if (rows.length <= 1) return json([]);
+    const headers = rows[0];
+    const data = rows.slice(1).map(row => {
+      const obj = {};
+      headers.forEach((h, i) => {
+        let val = row[i];
+        if (val instanceof Date) {
+          val = Utilities.formatDate(val, Session.getScriptTimeZone(), 'yyyy-MM-dd');
+        }
+        obj[h] = val;
+      });
+      ['reseau','responsable'].forEach(k => {
+        if (obj[k] && typeof obj[k] === 'string') {
+          try { obj[k] = JSON.parse(obj[k]); } catch(e) { obj[k] = obj[k] ? [obj[k]] : [] }
+        }
+      });
+      obj.storie = obj.storie === 'true' || obj.storie === true;
+      obj.id = obj.id || Date.now();
+      return obj;
+    });
+    return json(data);
+  }
+  return json({error: 'Unknown action'});
+}
+
+function doPost(e) {
+  const payload = JSON.parse(e.postData.contents);
+  const { action, sheet, data, id } = payload;
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  const ws = ss.getSheetByName(sheet) || ss.insertSheet(sheet);
+
+  if (action === 'write_all') {
+    ws.clearContents();
+    if (!data || data.length === 0) return json({ok: true});
+    const headers = Object.keys(data[0]);
+    ws.appendRow(headers);
+    data.forEach(row => {
+      ws.appendRow(headers.map(h => {
+        const v = row[h];
+        if (Array.isArray(v)) return JSON.stringify(v);
+        if (v === null || v === undefined) return '';
+        return parseDate(v);
+      }));
+    });
+    return json({ok: true});
+  }
+
+  if (action === 'append') {
+    const rows = ws.getDataRange().getValues();
+    if (rows.length === 0) {
+      const headers = Object.keys(data);
+      ws.appendRow(headers);
+    }
+    const headers = ws.getRange(1,1,1,ws.getLastColumn()).getValues()[0];
+    ws.appendRow(headers.map(h => {
+      const v = data[h];
+      if (Array.isArray(v)) return JSON.stringify(v);
+      if (v === undefined) return '';
+      return parseDate(v);
+    }));
+    return json({ok: true});
+  }
+
+  if (action === 'delete') {
+    const rows = ws.getDataRange().getValues();
+    if (rows.length <= 1) return json({ok: true});
+    const headers = rows[0];
+    const idIdx = headers.indexOf('id');
+    for (let i = rows.length - 1; i >= 1; i--) {
+      if (String(rows[i][idIdx]) === String(id)) {
+        ws.deleteRow(i + 1);
+        break;
+      }
+    }
+    return json({ok: true});
+  }
+
+  return json({error: 'Unknown action'});
+}
+
+function parseDate(value) {
+  if (typeof value === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(value)) {
+    const [y, m, d] = value.split('-').map(Number);
+    return new Date(y, m - 1, d, 12, 0, 0);
+  }
+  return value;
+}
+
+function json(data) {
+  return ContentService.createTextOutput(JSON.stringify(data))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+`;
+
+function copyAppsScript() {
+  navigator.clipboard.writeText(APPS_SCRIPT_CODE.trim()).then(() => {
+    document.getElementById('copy-feedback').textContent = '✅ Copié !';
+    setTimeout(() => document.getElementById('copy-feedback').textContent = '', 3000);
+  });
+}
+
+// ══════════════════════════════════════════════════
+//  CONFIGURATION STOCKÉE EN localStorage (juste l'URL)
+// ══════════════════════════════════════════════════
+let SCRIPT_URL = localStorage.getItem('gs_script_url') || '';
+
+function openSetup() {
+  document.getElementById('apps-script-url').value = SCRIPT_URL;
+  document.getElementById('setup-modal').classList.add('open');
+}
+
+async function connectGoogleSheets() {
+  const url = document.getElementById('apps-script-url').value.trim();
+  if (!url) { setSetupFeedback('❌ Veuillez entrer une URL', '#D85A30'); return; }
+  setSetupFeedback('🔄 Test de connexion…', '#BA7517');
+  try {
+    const res = await gsRead('edito');
+    SCRIPT_URL = url;
+    localStorage.setItem('gs_script_url', url);
+    setSetupFeedback('✅ Connexion réussie ! ' + res.length + ' entrée(s) trouvée(s).', '#1D9E75');
+    setSyncStatus('ok', 'Connecté à Google Sheets');
+    document.getElementById('setup-modal').classList.remove('open');
+    await loadAll();
+  } catch(e) {
+    setSetupFeedback('❌ Erreur : ' + e.message + ' — Vérifiez l\'URL et les droits de déploiement.', '#D85A30');
+  }
+}
+
+async function testConnection() {
+  const url = document.getElementById('apps-script-url').value.trim();
+  if (!url) { setSetupFeedback('❌ Entrez d\'abord une URL', '#D85A30'); return; }
+  const saved = SCRIPT_URL;
+  SCRIPT_URL = url;
+  setSetupFeedback('🔄 Test en cours…', '#BA7517');
+  try {
+    const res = await gsRead('edito');
+    setSetupFeedback('✅ Connexion OK — ' + res.length + ' ligne(s) sur la feuille "edito"', '#1D9E75');
+  } catch(e) {
+    setSetupFeedback('❌ ' + e.message, '#D85A30');
+    SCRIPT_URL = saved;
+  }
+}
+
+function setSetupFeedback(msg, color) {
+  const el = document.getElementById('setup-feedback');
+  el.textContent = msg; el.style.color = color;
+}
+
+// ══════════════════════════════════════════════════
+//  GOOGLE SHEETS API CALLS
+// ══════════════════════════════════════════════════
+async function gsRead(sheet) {
+  if (!SCRIPT_URL) throw new Error('URL Apps Script non configurée');
+  const url = SCRIPT_URL + '?action=read&sheet=' + sheet + '&t=' + Date.now();
+  const res = await fetch(url, { redirect: 'follow' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const json = await res.json();
+  if (json.error) throw new Error(json.error);
+  return json;
+}
+
+async function gsWriteAll(sheet, data) {
+  if (!SCRIPT_URL) throw new Error('URL Apps Script non configurée');
+  const res = await fetch(SCRIPT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify({ action: 'write_all', sheet, data }),
+    redirect: 'follow'
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+}
+
+async function gsDelete(sheet, id) {
+  if (!SCRIPT_URL) throw new Error('URL Apps Script non configurée');
+  const res = await fetch(SCRIPT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify({ action: 'delete', sheet, id }),
+    redirect: 'follow'
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+}
+
+// ══════════════════════════════════════════════════
+//  SYNC STATUS
+// ══════════════════════════════════════════════════
+function setSyncStatus(state, msg) {
+  const dot = document.getElementById('sync-dot');
+  dot.className = 'sync-dot ' + state;
+  document.getElementById('sync-msg').textContent = msg;
+}
+
+// ══════════════════════════════════════════════════
+//  LOAD ALL DATA
+// ══════════════════════════════════════════════════
+async function loadAll() {
+  if (!SCRIPT_URL) {
+    setSyncStatus('err', 'Non connecté — cliquez sur "Configurer la connexion"');
+    // Fallback to localStorage for offline work
+    data = normalizeDates(JSON.parse(localStorage.getItem('edito_data_offline') || '[]'));
+    importedStats = normalizeDates(JSON.parse(localStorage.getItem('kpi_imported_offline') || '[]'));
+    if (!data.length) data = DEFAULT_DATA();
+    renderTable(); updateImportedCount();
+    return;
+  }
+  setSyncStatus('loading', 'Chargement des données…');
+  try {
+    const [edito, kpi] = await Promise.all([gsRead('edito'), gsRead('kpi')]);
+    data = normalizeDates(edito.length ? edito : DEFAULT_DATA());
+    importedStats = normalizeDates(kpi);
+    renderTable(); updateImportedCount();
+    if (currentTab === 'calendar') renderCalendar();
+    if (currentTab === 'stats') renderStats();
+    setSyncStatus('ok', 'Synchronisé — ' + new Date().toLocaleTimeString('fr-FR'));
+  } catch(e) {
+    setSyncStatus('err', 'Erreur : ' + e.message + ' — Données locales utilisées');
+    data = normalizeDates(JSON.parse(localStorage.getItem('edito_data_offline') || '[]'));
+    importedStats = normalizeDates(JSON.parse(localStorage.getItem('kpi_imported_offline') || '[]'));
+    if (!data.length) data = DEFAULT_DATA();
+    renderTable(); updateImportedCount();
+  }
+}
+
+// ══════════════════════════════════════════════════
+//  SAVE — toujours vers Google Sheets
+// ══════════════════════════════════════════════════
+async function save() {
+  // Backup local in case of network failure
+  try { localStorage.setItem('edito_data_offline', JSON.stringify(data)); } catch(e) {}
+  if (!SCRIPT_URL) return;
+  setSyncStatus('loading', 'Sauvegarde en cours…');
+  try {
+    await gsWriteAll('edito', data);
+    setSyncStatus('ok', 'Sauvegardé — ' + new Date().toLocaleTimeString('fr-FR'));
+  } catch(e) {
+    setSyncStatus('err', 'Erreur sauvegarde : ' + e.message);
+  }
+}
+
+async function saveImported() {
+  try { localStorage.setItem('kpi_imported_offline', JSON.stringify(importedStats)); } catch(e) {}
+  if (!SCRIPT_URL) return;
+  setSyncStatus('loading', 'Sauvegarde KPI…');
+  try {
+    await gsWriteAll('kpi', importedStats);
+    setSyncStatus('ok', 'KPI sauvegardés — ' + new Date().toLocaleTimeString('fr-FR'));
+  } catch(e) {
+    setSyncStatus('err', 'Erreur KPI : ' + e.message);
+  }
+}
+
+// ══════════════════════════════════════════════════
+//  CONSTANTS + DATA
+// ══════════════════════════════════════════════════
+const THEMES={conseil:{label:'Conseil & pédagogie',cls:'theme-conseil',color:'#1D9E75'},offre:{label:'Offre & service',cls:'theme-offre',color:'#378ADD'},actu:{label:'Actu & coulisse',cls:'theme-actu',color:'#BA7517'},temoignage:{label:'Témoignage client',cls:'theme-temoignage',color:'#D4537E'},jeu:{label:'Jeu',cls:'theme-jeu',color:'#7F77DD'},prevention:{label:'Prévention',cls:'theme-prevention',color:'#C0392B'}};
+const STATUTS={creer:{label:'À créer',cls:'stat-creer'},valider:{label:'À valider',cls:'stat-valider'},pret:{label:'Prêt à programmer',cls:'stat-pret'},programme:{label:'Programmé',cls:'stat-prog'},modifier:{label:'À modifier',cls:'stat-modif'}};
+const STATUTS_FINAL={publie:{label:'Publié',cls:'stat-publie'},schedule:{label:'Programmé',cls:'stat-schedule'},attente:{label:'En attente',cls:'stat-attente'}};
+const NET_META={instagram:{label:'Instagram',icon:'📸',color:'#c2185b',bg:'#fce4ec'},linkedin:{label:'LinkedIn',icon:'💼',color:'#1565c0',bg:'#e3f2fd'},facebook:{label:'Facebook',icon:'👤',color:'#283593',bg:'#e8eaf6'},tiktok:{label:'TikTok',icon:'🎵',color:'#6a1b9a',bg:'#f3e5f5'}};
+const CT_META={video:{label:'Vidéo',icon:'🎬'},carrousel:{label:'Carrousel',icon:'🎠'},image:{label:'Image',icon:'🖼'},story:{label:'Story',icon:'⏱'}};
+
+function DEFAULT_DATA() {
+  return [
+    {id:1,event:'Lancement printemps',comment:'Campagne saison',date:'2026-05-05',text:'Découvrez notre nouvelle collection printemps ! 🌸',theme:'offre',reseau:['instagram','linkedin'],responsable:['Sandy B.'],statut:'programme',statut_final:'schedule',canva:'',image:'',storie:false},
+    {id:2,event:'Astuces bien-être',comment:'Post récurrent',date:'2026-05-08',text:'3 astuces simples pour bien commencer votre journée.',theme:'conseil',reseau:['linkedin'],responsable:['Andréa J.'],statut:'pret',statut_final:'',canva:'',image:'',storie:false},
+    {id:3,event:'Témoignage Sophie M.',comment:'Vérifier validation',date:'2026-05-12',text:'"Grâce à eux, j\'ai transformé mon activité !" — Sophie M.',theme:'temoignage',reseau:['instagram'],responsable:['Edouard P.'],statut:'valider',statut_final:'',canva:'',image:'',storie:true},
+    {id:4,event:'Jeu concours mai',comment:'Lots à confirmer',date:'2026-05-15',text:'🎉 CONCOURS ! Taguez un ami et likez !',theme:'jeu',reseau:['tiktok','instagram'],responsable:['Sandy B.','Andréa J.'],statut:'programme',statut_final:'publie',canva:'',image:'',storie:false},
+    {id:5,event:'Dans les coulisses',comment:'Photos à prendre jeudi',date:'2026-05-19',text:'Découvrez les coulisses de notre atelier !',theme:'actu',reseau:['tiktok','facebook'],responsable:['Andréa J.'],statut:'creer',statut_final:'',canva:'',image:'',storie:false},
+    {id:6,event:'Webinaire juin',comment:'Préparer la communication',date:'2026-06-03',text:'Rejoignez notre prochain webinaire gratuit !',theme:'offre',reseau:['linkedin','facebook'],responsable:['Edouard P.'],statut:'creer',statut_final:'',canva:'',image:'',storie:false}
+  ];
+}
+
+let data = [];
+let importedStats = [];
+let editId = null, currentDate = new Date(), currentTab = 'table';
+
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function avatarColor(n){const c=['#378ADD','#1D9E75','#D4537E','#7F77DD','#BA7517','#D85A30'];let h=0;for(let x of(n||''))h=(h+x.charCodeAt(0))%c.length;return c[h];}
+function initials(n){return(n||'?').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)||'?';}
+function fmt(n){if(n>=1e6)return(n/1e6).toFixed(1)+'M';if(n>=1000)return(n/1000).toFixed(1)+'k';return Math.round(n).toLocaleString('fr-FR');}
+function toArr(v){return Array.isArray(v)?v:v?[v]:[];}
+function ni(id){return parseInt(document.getElementById(id)?.value)||0;}
+
+// ── Gestion des dates (robuste, fuseau Europe/Paris) ──
+function toISO(raw) {
+  if (raw === null || raw === undefined || raw === '') return '';
+  const s = String(raw).trim();
+  if (!s || s === 'Invalid Date') return '';
+  // Déjà YYYY-MM-DD
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  // Format français JJ/MM/AAAA ou JJ-MM-AAAA
+  const fr = s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
+  if (fr) return `${fr[3]}-${fr[2].padStart(2,'0')}-${fr[1].padStart(2,'0')}`;
+  // Timestamp numérique
+  if (/^\d+(\.\d+)?$/.test(s)) {
+    const n = Number(s);
+    // Google Sheets serial date (jours depuis 1899-12-30)
+    if (n > 0 && n < 100000) {
+      const d = new Date(Date.UTC(1899,11,30) + Math.round(n) * 86400000);
+      if (!isNaN(d)) return d.toISOString().slice(0,10);
+    }
+    // Millisecondes JS
+    if (n > 1e11) { const d = new Date(n); if (!isNaN(d)) return d.toISOString().slice(0,10); }
+  }
+  // Format ISO complet avec heure — ex: "2026-04-27T22:00:00.000Z"
+  // Ajoute 2h (Paris UTC+2) pour corriger le décalage
+  if (/^\d{4}-\d{2}-\d{2}T/.test(s)) {
+    const d = new Date(new Date(s).getTime() + 2 * 60 * 60 * 1000);
+    return d.toISOString().slice(0, 10);
+  }
+  // Dernier recours : parsing natif forcé à midi UTC
+  try {
+    const p = s.replace(/[\/ ]/g,'-').split('T')[0];
+    const parts = p.split('-');
+    if (parts.length === 3) {
+      // Détecte JJ-MM-YYYY vs YYYY-MM-DD selon la longueur du premier segment
+      let y,m,d;
+      if (parts[0].length === 4) { [y,m,d] = parts; }
+      else { [d,m,y] = parts; }
+      const iso = `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+    }
+  } catch(e) {}
+  return '';
+}
+function fmtDate(raw) {
+  const s = toISO(raw);
+  if (!s) return '—';
+  const parts = s.split('-');
+  if (parts.length !== 3) return '—';
+  const [y,m,d] = parts.map(Number);
+  if (isNaN(y)||isNaN(m)||isNaN(d)||m<1||m>12||d<1||d>31) return '—';
+  const months=['jan.','fév.','mar.','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+  return `${d} ${months[m-1]} ${String(y).slice(2)}`;
+}
+function getDateInput(id) { return toISO(document.getElementById(id)?.value||''); }
+function setDateInput(id, raw) { const el=document.getElementById(id); if(el) el.value=toISO(raw)||''; }
+function normalizeDates(arr) {
+  return arr.map(r => ({...r, date: toISO(r.date)}));
+}
+
+
+// ══════════════════════════════════════════════════
+//  MULTI-SELECT
+// ══════════════════════════════════════════════════
+function msGetSelected(key){return[...document.querySelectorAll(`#ms-${key}-dropdown input:checked`)].map(c=>c.value);}
+function msChange(key){
+  const sel=msGetSelected(key),btn=document.getElementById(`ms-${key}-btn`);
+  btn.querySelectorAll('.ms-badge').forEach(b=>b.remove());
+  btn.classList.toggle('active',sel.length>0);
+  if(sel.length){const b=document.createElement('span');b.className='ms-badge';b.textContent=sel.length;btn.insertBefore(b,btn.querySelector('.ms-arrow'));}
+  renderTable();
+}
+function msClear(key){document.querySelectorAll(`#ms-${key}-dropdown input`).forEach(c=>c.checked=false);msChange(key);}
+function toggleMs(key){const w=document.getElementById(`ms-${key}-wrap`),was=w.classList.contains('open');document.querySelectorAll('.ms-wrap').forEach(x=>x.classList.remove('open'));if(!was)w.classList.add('open');}
+document.addEventListener('click',e=>{if(!e.target.closest('.ms-wrap'))document.querySelectorAll('.ms-wrap').forEach(w=>w.classList.remove('open'));});
+
+// ══════════════════════════════════════════════════
+//  TABLE
+// ══════════════════════════════════════════════════
+function getFiltered(){
+  const ft=document.getElementById('f-theme').value,fs=document.getElementById('f-statut').value;
+  const fR=msGetSelected('resp'),fN=msGetSelected('reseau');
+  const fq=document.getElementById('f-search').value.toLowerCase();
+  return data.filter(r=>{
+    if(ft&&r.theme!==ft)return false;if(fs&&r.statut!==fs)return false;
+    if(fR.length&&!fR.some(x=>toArr(r.responsable).includes(x)))return false;
+    if(fN.length&&!fN.some(x=>toArr(r.reseau).includes(x)))return false;
+    if(fq&&![r.event,r.text,r.comment].some(s=>(s||'').toLowerCase().includes(fq)))return false;
+    return true;
+  });
+}
+
+function renderTable(){
+  const rows=getFiltered(),tb=document.getElementById('table-body');
+  if(!rows.length){tb.innerHTML=`<tr><td colspan="13"><div class="empty-state"><p>Aucune publication trouvée</p><button class="btn btn-primary" onclick="openModal()">+ Créer</button></div></td></tr>`;return;}
+  const RI={instagram:'📸',linkedin:'💼',facebook:'👤',tiktok:'🎵'};
+  tb.innerHTML=rows.map(r=>{
+    const th=THEMES[r.theme]||{label:r.theme,cls:''},st=STATUTS[r.statut]||{label:r.statut,cls:''},sf=STATUTS_FINAL[r.statut_final]||null;
+    const ds=fmtDate(r.date);
+    const tx=(r.text||'').slice(0,60)||'—';
+    const rH=toArr(r.reseau).map(x=>`<span title="${x}">${RI[x]||x}</span>`).join(' ')||'—';
+    const pH=toArr(r.responsable).map(n=>`<div style="display:flex;align-items:center;gap:3px;margin:1px 0"><div class="avatar" style="background:${avatarColor(n)}">${initials(n)}</div><span style="font-size:11px">${esc(n.split(' ')[0])}</span></div>`).join('')||'—';
+    const imgThumb=r.image?`<img src="${esc(r.image)}" class="preview-img" alt="" onerror="this.style.display='none'">`:`<div class="preview-placeholder">—</div>`;
+    const storieIcon=r.storie?'<span title="Storie">📲</span>':'—';
+    return`<tr>
+      <td><input type="checkbox" data-id="${r.id}"></td>
+      <td class="td-event" title="${esc(r.event)}">${esc(r.event)}</td>
+      <td>${rH}</td><td style="white-space:nowrap">${ds}</td>
+      <td class="td-text" title="${esc(r.text)}">${esc(tx)}${(r.text||'').length>60?'…':''}</td>
+      <td><span class="badge ${th.cls}">${th.label}</span></td>
+      <td>${pH}</td>
+      <td style="text-align:center">${storieIcon}</td>
+      <td>${imgThumb}</td>
+      <td><span class="badge ${st.cls}">${st.label}</span></td>
+      <td>${r.canva?`<a href="${esc(r.canva)}" class="canva-link" target="_blank">Ouvrir ↗</a>`:'—'}</td>
+      <td>${sf?`<span class="badge ${sf.cls}">${sf.label}</span>`:'—'}</td>
+      <td><div class="actions-cell"><button class="btn btn-sm" onclick="editEntry(${r.id})">Éditer</button><button class="btn btn-sm btn-danger" onclick="deleteEntry(${r.id})">Sup.</button></div></td>
+    </tr>`;
+  }).join('');
+}
+function toggleAll(cb){document.querySelectorAll('#table-body input[type=checkbox]').forEach(c=>c.checked=cb.checked);}
+
+// ══════════════════════════════════════════════════
+//  CALENDAR
+// ══════════════════════════════════════════════════
+function renderCalendar(){
+  const y=currentDate.getFullYear(),m=currentDate.getMonth(),today=new Date();
+  document.getElementById('cal-title').textContent=new Date(y,m,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'}).replace(/^\w/,c=>c.toUpperCase());
+  let html=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map(d=>`<div class="cal-day-name">${d}</div>`).join('');
+  const s=new Date(y,m,1).getDay()||7,dim=new Date(y,m+1,0).getDate(),prev=new Date(y,m,0).getDate();
+  for(let i=s-1;i>0;i--)html+=`<div class="cal-cell other-month"><div class="cal-date">${prev-i+1}</div></div>`;
+  for(let d=1;d<=dim;d++){
+    const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isT=d===today.getDate()&&m===today.getMonth()&&y===today.getFullYear();
+    const evts=data.filter(r=>toISO(r.date)===ds).map(r=>{const th=THEMES[r.theme]||{color:'#888'};return`<div class="cal-event" style="background:${th.color}22;color:${th.color}" onclick="editEntry(${r.id})">${esc(r.event)}</div>`;}).join('');
+    html+=`<div class="cal-cell${isT?' today':''}"><div class="cal-date">${d}</div>${evts}</div>`;
+  }
+  const e=new Date(y,m,dim).getDay()||7;
+  for(let i=1;i<=7-e;i++)html+=`<div class="cal-cell other-month"><div class="cal-date">${i}</div></div>`;
+  document.getElementById('cal-grid').innerHTML=html;
+}
+function prevMonth(){currentDate.setMonth(currentDate.getMonth()-1);renderCalendar();}
+function nextMonth(){currentDate.setMonth(currentDate.getMonth()+1);renderCalendar();}
+function goToday(){currentDate=new Date();renderCalendar();}
+
+// ══════════════════════════════════════════════════
+//  KPI — DEMO DATA
+// ══════════════════════════════════════════════════
+function seededRand(seed){let s=seed;return()=>{s=(s*1664525+1013904223)&0xffffffff;return(s>>>0)/4294967296;};}
+const DEMO_POSTS=(()=>{
+  const posts=[],platforms=['instagram','linkedin','facebook','tiktok'],types=['video','carrousel','image','story'];
+  const titles=['Lancement printemps','Astuces bien-être','Témoignage client','Jeu concours','Dans les coulisses','Webinaire','Conseil du lundi','Offre spéciale','Actu équipe','Story interactive','Tutoriel vidéo','Carrousel conseils','Live Q&A','Infographie','Bonne pratique'];
+  const now=new Date('2026-04-28');let id=1;const r=seededRand(42);
+  platforms.forEach(pl=>{
+    const base={instagram:3200,linkedin:2400,facebook:1800,tiktok:5500}[pl];
+    for(let i=0;i<18;i++){
+      const dAgo=Math.floor(r()*90),d=new Date(now);d.setDate(d.getDate()-dAgo);
+      const type=types[Math.floor(r()*types.length)];
+      const reach=Math.floor(base*(0.45+r()*1.6));
+      const er={instagram:0.03+r()*0.09,linkedin:0.02+r()*0.06,facebook:0.01+r()*0.05,tiktok:0.04+r()*0.13}[pl];
+      const inter=Math.round(reach*er);
+      const likes=Math.floor(inter*(0.48+r()*0.18)),comments=Math.floor(inter*(0.06+r()*0.1)),shares=Math.floor(inter*(0.06+r()*0.1)),saves=Math.max(0,inter-likes-comments-shares);
+      posts.push({id:id++,platform:pl,type,date:d.toISOString().slice(0,10),title:titles[Math.floor(r()*titles.length)],reach,likes,comments,shares,saves,followers:Math.floor((r()-0.28)*90),engRate:(likes+comments+shares+saves)/reach,isDemo:true});
+    }
+  });
+  return posts;
+})();
+
+function getActiveKpiPosts(){return importedStats.length>0?importedStats:DEMO_POSTS;}
+function isUsingRealData(){return importedStats.length>0;}
+
+// ══════════════════════════════════════════════════
+//  IMPORT CSV / MANUAL KPI
+// ══════════════════════════════════════════════════
+function downloadTemplate(){
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,\uFEFF'+'titre,plateforme,date,type,reach,likes,commentaires,partages,sauvegardes\nMon super post,instagram,2026-04-15,video,4500,320,45,28,95';
+  a.download='modele_statistiques.csv';a.click();
+}
+function handleDrop(e){e.preventDefault();document.getElementById('drop-zone').classList.remove('drag');const file=e.dataTransfer.files[0];if(file&&file.name.endsWith('.csv'))parseCSV(file);else showCSVFeedback('❌ Fichier .csv requis','#D85A30');}
+function handleCSVFile(input){const file=input.files[0];if(file)parseCSV(file);input.value='';}
+function parseCSV(file){
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const lines=e.target.result.split(/\r?\n/).filter(l=>l.trim());
+    if(lines.length<2){showCSVFeedback('❌ Fichier vide','#D85A30');return;}
+    const headers=lines[0].split(',').map(h=>h.trim().toLowerCase().replace(/[éèê]/g,'e').replace(/[àâ]/g,'a'));
+    const map={titre:['titre','title','nom','post'],plateforme:['plateforme','platform','reseau'],date:['date'],type:['type','format'],reach:['reach','portee','vue'],likes:['likes','like'],commentaires:['commentaires','comments'],partages:['partages','shares'],sauvegardes:['sauvegardes','saves']};
+    const idx={};
+    Object.entries(map).forEach(([key,aliases])=>{const i=headers.findIndex(h=>aliases.some(a=>h.includes(a)));if(i>-1)idx[key]=i;});
+    if(idx.titre===undefined){showCSVFeedback('❌ Colonne "titre" requise','#D85A30');return;}
+    let added=0,skipped=0;
+    lines.slice(1).forEach((line,i)=>{
+      if(!line.trim())return;
+      const cols=line.split(',').map(c=>c.trim().replace(/^"|"$/g,''));
+      const plat=(cols[idx.plateforme]||'').toLowerCase().trim();
+      if(!NET_META[plat]){skipped++;return;}
+      const reach=parseInt(cols[idx.reach])||0,likes=parseInt(cols[idx.likes])||0,comments=parseInt(cols[idx.commentaires])||0,shares=parseInt(cols[idx.partages])||0,saves=parseInt(cols[idx.sauvegardes])||0;
+      importedStats.push({id:Date.now()+i,platform:plat,type:CT_META[(cols[idx.type]||'image').toLowerCase()]?(cols[idx.type]||'image').toLowerCase():'image',date:toISO(cols[idx.date]||''),title:cols[idx.titre]||'Post sans titre',reach,likes,comments,shares,saves,followers:0,engRate:reach>0?(likes+comments+shares+saves)/reach:0,isDemo:false});
+      added++;
+    });
+    saveImported();updateImportedCount();renderStats();
+    showCSVFeedback(`✅ ${added} post${added>1?'s':''} importé${added>1?'s':''}${skipped?' ('+skipped+' ignoré(s))':''}`, '#1D9E75');
+  };
+  reader.readAsText(file,'UTF-8');
+}
+function showCSVFeedback(msg,color){const el=document.getElementById('csv-feedback');el.textContent=msg;el.style.color=color;setTimeout(()=>el.textContent='',5000);}
+
+function addManualStat(){
+  const title=document.getElementById('im-title').value.trim();
+  if(!title){document.getElementById('manual-feedback').textContent='⚠ Titre requis';return;}
+  const reach=ni('im-reach'),likes=ni('im-likes'),comments=ni('im-comments'),shares=ni('im-shares'),saves=ni('im-saves');
+  importedStats.push({id:Date.now(),platform:document.getElementById('im-plat').value,type:document.getElementById('im-type').value,date:toISO(document.getElementById('im-date').value)||new Date().toISOString().slice(0,10),title,reach,likes,comments,shares,saves,followers:0,engRate:reach>0?(likes+comments+shares+saves)/reach:0,isDemo:false});
+  saveImported();updateImportedCount();renderStats();
+  document.getElementById('im-title').value='';
+  ['im-reach','im-likes','im-comments','im-shares','im-saves'].forEach(id=>document.getElementById(id).value='');
+  const fb=document.getElementById('manual-feedback');fb.textContent='✅ Ajouté !';setTimeout(()=>fb.textContent='',2500);
+}
+
+function updateImportedCount(){
+  document.getElementById('imported-count').textContent=importedStats.length;
+  const ind=document.getElementById('data-source-indicator');
+  ind.innerHTML=isUsingRealData()?`<span class="data-source-badge ds-real">✅ Données réelles (${importedStats.length} posts)</span>`:`<span class="data-source-badge ds-demo">🔶 Données de démonstration</span>`;
+}
+
+function renderImportList(){
+  const el=document.getElementById('stat-list'),lbl=document.getElementById('list-count-label');
+  lbl.textContent=importedStats.length+' post'+(importedStats.length>1?'s':'')+' importé'+(importedStats.length>1?'s':'');
+  if(!importedStats.length){el.innerHTML='<p style="color:var(--text2);font-size:12px;padding:8px">Aucun post importé.</p>';return;}
+  el.innerHTML=importedStats.map((p,i)=>{
+    const m=NET_META[p.platform]||{icon:'?'};
+    return`<div class="stat-row"><span class="sr-net">${m.icon}</span><span class="sr-title">${esc(p.title)}</span><span style="font-size:11px;color:var(--text2);flex-shrink:0">${p.date}</span><span style="font-size:11px;color:var(--text2);flex-shrink:0">Reach: ${fmt(p.reach)}</span><span class="sr-eng">${(p.engRate*100).toFixed(2)}%</span><button class="sr-del" onclick="deleteImported(${i})">×</button></div>`;
+  }).join('');
+}
+
+function deleteImported(i){importedStats.splice(i,1);saveImported();updateImportedCount();renderStats();}
+async function clearImported(){if(confirm('Supprimer tous les posts KPI importés ?')){importedStats=[];await saveImported();updateImportedCount();renderStats();}}
+async function resetToDemo(){importedStats=[];await saveImported();updateImportedCount();renderStats();}
+
+function switchImportTab(name,el){
+  document.querySelectorAll('.import-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');
+  document.getElementById('import-csv').style.display=name==='csv'?'block':'none';
+  document.getElementById('import-manual').style.display=name==='manual'?'block':'none';
+  document.getElementById('import-list').style.display=name==='list'?'block':'none';
+  if(name==='list')renderImportList();
+}
+
+// ══════════════════════════════════════════════════
+//  KPI FILTERS + RENDER
+// ══════════════════════════════════════════════════
+let kpiPlats=['all'];
+function kpiToggle(el){
+  const p=el.dataset.plat;
+  if(p==='all'){kpiPlats=['all'];document.querySelectorAll('.kpi-filter-bar .pill').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
+  else{
+    document.querySelector('.pill.p-all').classList.remove('active');el.classList.toggle('active');
+    kpiPlats=[...document.querySelectorAll('.kpi-filter-bar .pill:not(.p-all).active')].map(b=>b.dataset.plat);
+    if(!kpiPlats.length){kpiPlats=['all'];document.querySelector('.pill.p-all').classList.add('active');}
+  }
+  renderStats();renderRanking();
+}
+
+function getKpiFiltered(){
+  const period=document.getElementById('kpi-period').value,type=document.getElementById('kpi-type').value;
+  const now=new Date('2026-04-28');const posts=getActiveKpiPosts();
+  return posts.filter(p=>{
+    if(!kpiPlats.includes('all')&&!kpiPlats.includes(p.platform))return false;
+    if(type!=='all'&&p.type!==type)return false;
+    if(p.date){const pISO=toISO(p.date);const diff=pISO?(now-new Date(pISO+'T12:00:00'))/86400000:9999;
+      if(period==='week'&&diff>7)return false;
+      if(period==='month'&&diff>30)return false;
+      if(period==='quarter'&&diff>90)return false;
+    }
+    return true;
+  });
+}
+
+function renderStats(){
+  updateImportedCount();
+  const fp=getKpiFiltered();
+  const totReach=fp.reduce((s,p)=>s+p.reach,0),totPosts=fp.length,totFollowers=fp.reduce((s,p)=>s+p.followers,0),avgEng=fp.length?fp.reduce((s,p)=>s+p.engRate,0)/fp.length:0;
+  const usingReal=isUsingRealData();
+  document.getElementById('kpi-cards').innerHTML=`
+    <div class="kpi-card"><div class="kc-icon">👁</div><div class="kc-val">${fmt(totReach)}</div><div class="kc-lbl">Reach total</div><div class="kc-trend flat">${usingReal?'→ données réelles':'↑ +12% (démo)'}</div><div class="kc-bar" style="background:#378ADD"></div></div>
+    <div class="kpi-card"><div class="kc-icon">💬</div><div class="kc-val">${(avgEng*100).toFixed(2)}%</div><div class="kc-lbl">Engagement moyen</div><div class="kc-trend up">Formule : (likes+com+partages+saves)/reach</div><div class="kc-bar" style="background:#1D9E75"></div></div>
+    <div class="kpi-card"><div class="kc-icon">👥</div><div class="kc-val">${usingReal?'—':(totFollowers>=0?'+':'')+fmt(totFollowers)}</div><div class="kc-lbl">Abonnés gagnés</div><div class="kc-trend flat">${usingReal?'Non disponible via CSV':'Sur la période (démo)'}</div><div class="kc-bar" style="background:#D4537E"></div></div>
+    <div class="kpi-card"><div class="kc-icon">📝</div><div class="kc-val">${totPosts}</div><div class="kc-lbl">Posts analysés</div><div class="kc-trend flat">Sur la période sélectionnée</div><div class="kc-bar" style="background:#7F77DD"></div></div>`;
+
+  const platforms=kpiPlats.includes('all')?['instagram','linkedin','facebook','tiktok']:kpiPlats;
+  const ns=platforms.map(pl=>{
+    const pp=fp.filter(p=>p.platform===pl);
+    return{pl,posts:pp.length,reach:pp.reduce((s,p)=>s+p.reach,0),eng:pp.length?pp.reduce((s,p)=>s+p.engRate,0)/pp.length:0,likes:pp.reduce((s,p)=>s+p.likes,0),comments:pp.reduce((s,p)=>s+p.comments,0),shares:pp.reduce((s,p)=>s+p.shares,0),saves:pp.reduce((s,p)=>s+p.saves,0)};
+  });
+  const mxR=Math.max(...ns.map(n=>n.reach),1),mxE=Math.max(...ns.map(n=>n.eng),0.001);
+  document.getElementById('cmp-table').innerHTML=`
+    <thead><tr><th>Plateforme</th><th>Posts</th><th>Reach total</th><th>Engagement moyen</th><th>Likes</th><th>Commentaires</th><th>Partages</th><th>Sauvegardes</th></tr></thead>
+    <tbody>${ns.map(n=>{
+      const m=NET_META[n.pl],rp=Math.round(n.reach/mxR*100),ep=Math.round(n.eng/mxE*100);
+      const ec=n.eng>0.05?'eng-high':n.eng>0.02?'eng-mid':'eng-low';
+      return`<tr><td><div class="net-name"><span style="font-size:16px">${m.icon}</span>${m.label}</div></td><td>${n.posts}</td>
+        <td><div class="mini-bar-wrap"><span style="min-width:48px">${fmt(n.reach)}</span><div class="mini-bar-bg"><div class="mini-bar-fill" style="width:${rp}%;background:${m.color}"></div></div></div></td>
+        <td><div class="mini-bar-wrap"><span class="${ec}" style="min-width:44px">${(n.eng*100).toFixed(2)}%</span><div class="mini-bar-bg"><div class="mini-bar-fill" style="width:${ep}%;background:${m.color}"></div></div></div></td>
+        <td>${fmt(n.likes)}</td><td>${fmt(n.comments)}</td><td>${fmt(n.shares)}</td><td>${fmt(n.saves)}</td></tr>`;
+    }).join('')}</tbody>`;
+
+  renderRanking();
+
+  document.getElementById('ct-grid').innerHTML=Object.entries(CT_META).map(([type,ct])=>{
+    const pp=fp.filter(p=>p.type===type),avgR=pp.length?pp.reduce((s,p)=>s+p.reach,0)/pp.length:0,avgE=pp.length?pp.reduce((s,p)=>s+p.engRate,0)/pp.length:0;
+    return`<div class="ct-card"><div class="ct-icon">${ct.icon}</div><div class="ct-name">${ct.label}</div><div class="ct-posts">${pp.length}</div><div class="ct-posts-lbl">posts</div><div class="ct-reach">Reach moy. <strong>${fmt(avgR)}</strong></div><div class="ct-eng">${(avgE*100).toFixed(2)}% eng.</div></div>`;
+  }).join('');
+
+  const total=data.length;
+  document.getElementById('theme-bars').innerHTML=Object.entries(THEMES).map(([k,th])=>{
+    const c=data.filter(r=>r.theme===k).length,pct=total?Math.round(c/total*100):0;
+    return`<div class="bar-row"><div class="bar-top"><span>${th.label}</span><span style="color:var(--text2)">${c}</span></div><div class="bar-bg"><div class="bar-fill" style="background:${th.color};width:${pct}%"></div></div></div>`;
+  }).join('');
+  const resps={};
+  data.forEach(r=>toArr(r.responsable).forEach(n=>{if(n)resps[n]=(resps[n]||0)+1;}));
+  document.getElementById('resp-grid').innerHTML=Object.entries(resps).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<div class="resp-card"><div class="avatar" style="background:${avatarColor(n)}">${initials(n)}</div><span style="font-size:12px">${esc(n)}</span><span class="rc-count">${c}</span></div>`).join('')||'<p style="color:var(--text2);font-size:12px">Aucun responsable</p>';
+}
+
+// ══════════════════════════════════════════════════
+//  RANKING
+// ══════════════════════════════════════════════════
+let rankSortField='engRate';
+function setSortRank(field){
+  rankSortField=field;document.getElementById('rank-sort').value=field;
+  ['reach','likes','comments','shares','saves','engRate'].forEach(f=>{const th=document.getElementById('rth-'+f);if(th){th.classList.toggle('sorted',f===field);th.querySelector('.sort-arrow').textContent=f===field?'↓':'';}});
+  renderRanking();
+}
+function renderRanking(){
+  const sortField=document.getElementById('rank-sort')?.value||rankSortField;rankSortField=sortField;
+  const plat=document.getElementById('rank-plat')?.value||'all',type=document.getElementById('rank-type')?.value||'all',period=document.getElementById('rank-period')?.value||'all';
+  const q=(document.getElementById('rank-search')?.value||'').toLowerCase(),limitVal=document.getElementById('rank-limit')?.value||'10';
+  const now=new Date('2026-04-28');
+  let posts=getActiveKpiPosts().filter(p=>{
+    if(plat!=='all'&&p.platform!==plat)return false;if(type!=='all'&&p.type!==type)return false;
+    if(q&&!p.title.toLowerCase().includes(q))return false;
+    if(p.date){const pISO=toISO(p.date);const diff=pISO?(now-new Date(pISO+'T12:00:00'))/86400000:9999;if(period==='week'&&diff>7)return false;if(period==='month'&&diff>30)return false;if(period==='quarter'&&diff>90)return false;}
+    return true;
+  });
+  posts.sort((a,b)=>b[sortField]-a[sortField]);
+  const limited=limitVal==='all'?posts:posts.slice(0,parseInt(limitVal));
+  document.getElementById('ranking-count').textContent=limited.length+' / '+posts.length+' posts';
+  const medals=['🥇','🥈','🥉'];const maxVal=limited.length?limited[0][sortField]:1;
+  ['reach','likes','comments','shares','saves','engRate'].forEach(f=>{const th=document.getElementById('rth-'+f);if(th){th.classList.toggle('sorted',f===sortField);th.querySelector('.sort-arrow').textContent=f===sortField?'↓':'';}});
+  if(!limited.length){document.getElementById('rank-body').innerHTML=`<tr><td colspan="12" style="text-align:center;padding:24px;color:var(--text2)">Aucun post trouvé</td></tr>`;return;}
+  document.getElementById('rank-body').innerHTML=limited.map((p,i)=>{
+    const m=NET_META[p.platform]||{icon:'?',color:'#888',label:'?'},ct=CT_META[p.type]||{icon:'?',label:p.type};
+    const engPct=maxVal>0?Math.round(p[sortField]/maxVal*100):0,ec=p.engRate>0.05?'#1D9E75':p.engRate>0.02?'#BA7517':'#D85A30';
+    return`<tr>
+      <td><div style="display:flex;align-items:center;gap:4px"><span>${medals[i]||''}</span><span style="font-weight:700;font-size:13px;color:${i<3?'var(--blue)':'var(--text2)'}">${i+1}</span></div></td>
+      <td><div class="rank-title" title="${esc(p.title)}">${esc(p.title)}</div>${p.isDemo?'<span style="font-size:9px;color:var(--text2)">(démo)</span>':''}</td>
+      <td><span style="font-size:14px">${m.icon}</span> <span style="font-size:11px">${m.label}</span></td>
+      <td>${ct.icon} ${ct.label}</td><td style="font-size:11px;color:var(--text2);white-space:nowrap">${p.date||'—'}</td>
+      <td>${fmt(p.reach)}</td><td>${fmt(p.likes)}</td><td>${fmt(p.comments)}</td><td>${fmt(p.shares)}</td><td>${fmt(p.saves)}</td>
+      <td><div class="eng-bar"><span style="font-weight:700;color:${ec};min-width:44px;font-size:12px">${(p.engRate*100).toFixed(2)}%</span><div class="eng-bar-bg"><div class="eng-bar-fill" style="width:${engPct}%;background:${m.color}"></div></div></div></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deletePostRanking(${p.id})">×</button></td>
+    </tr>`;
+  }).join('');
+}
+function deletePostRanking(id){
+  const idx=importedStats.findIndex(p=>p.id===id);
+  if(idx>-1){importedStats.splice(idx,1);saveImported();updateImportedCount();renderStats();}
+  else alert('Les posts de démonstration ne peuvent pas être supprimés. Importez vos vraies données pour les remplacer.');
+}
+
+// ══════════════════════════════════════════════════
+//  TAB SWITCH
+// ══════════════════════════════════════════════════
+function switchTab(name,el){
+  currentTab=name;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');
+  document.getElementById('view-table').style.display=name==='table'?'block':'none';
+  document.getElementById('view-calendar').style.display=name==='calendar'?'block':'none';
+  document.getElementById('view-stats').style.display=name==='stats'?'block':'none';
+  if(name==='calendar')renderCalendar();
+  if(name==='stats')renderStats();
+}
+
+// ══════════════════════════════════════════════════
+//  IMAGE UPLOAD
+// ══════════════════════════════════════════════════
+function handleImgDrop(e){e.preventDefault();document.getElementById('img-drop-zone').classList.remove('drag');const file=e.dataTransfer.files[0];if(file&&file.type.startsWith('image/'))loadImgFile(file);}
+function handleImgFile(input){const file=input.files[0];if(file)loadImgFile(file);}
+function loadImgFile(file){
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const b64=e.target.result;
+    document.getElementById('f-image').value=b64;
+    const preview=document.getElementById('f-image-preview');
+    preview.src=b64;preview.style.display='block';
+    document.getElementById('f-image-name').textContent=file.name+' ('+Math.round(file.size/1024)+' Ko)';
+    document.getElementById('f-image-clear').style.display='inline-flex';
+    document.getElementById('img-drop-zone').style.display='none';
+  };
+  reader.readAsDataURL(file);
+}
+function clearImage(){
+  document.getElementById('f-image').value='';
+  document.getElementById('f-image-preview').style.display='none';
+  document.getElementById('f-image-preview').src='';
+  document.getElementById('f-image-name').textContent='';
+  document.getElementById('f-image-clear').style.display='none';
+  document.getElementById('img-drop-zone').style.display='block';
+  document.getElementById('f-image-file').value='';
+}
+function resetImageUI(img){
+  if(img){const p=document.getElementById('f-image-preview');p.src=img;p.style.display='block';document.getElementById('f-image-name').textContent='Image enregistrée';document.getElementById('f-image-clear').style.display='inline-flex';document.getElementById('img-drop-zone').style.display='none';}
+  else clearImage();
+}
+
+// ══════════════════════════════════════════════════
+//  MODAL
+// ══════════════════════════════════════════════════
+function openModal(id){
+  editId=id||null;
+  document.getElementById('modal-title').textContent=id?'Modifier':'Nouvelle publication';
+  if(id){
+    const r=data.find(d=>d.id===id);if(!r)return;
+    document.getElementById('f-event').value=r.event||'';setDateInput('f-date',r.date);
+    document.getElementById('f-comment').value=r.comment||'';document.getElementById('f-text').value=r.text||'';
+    document.getElementById('f-theme-form').value=r.theme||'conseil';document.getElementById('f-statut-form').value=r.statut||'creer';
+    document.getElementById('f-statut-final').value=r.statut_final||'';document.getElementById('f-canva').value=r.canva||'';
+    document.getElementById('f-image').value=r.image||'';document.getElementById('f-storie').checked=!!r.storie;
+    resetImageUI(r.image||'');
+    const ra=toArr(r.reseau);document.querySelectorAll('.f-reseau-cb').forEach(cb=>cb.checked=ra.includes(cb.value));
+    const pa=toArr(r.responsable);document.querySelectorAll('.f-resp-cb').forEach(cb=>cb.checked=pa.includes(cb.value));
+  } else {
+    ['f-event','f-comment','f-text','f-canva','f-image'].forEach(i=>document.getElementById(i).value='');
+    document.getElementById('f-date').value='';document.getElementById('f-theme-form').value='conseil';
+    document.getElementById('f-statut-form').value='creer';document.getElementById('f-statut-final').value='';
+    document.getElementById('f-storie').checked=false;resetImageUI('');
+    document.querySelectorAll('.f-reseau-cb,.f-resp-cb').forEach(cb=>cb.checked=false);
+  }
+  document.getElementById('modal').classList.add('open');
+  setTimeout(()=>document.getElementById('f-event').focus(),50);
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');editId=null;}
+
+async function saveEntry(){
+  const ev=document.getElementById('f-event').value.trim();if(!ev){alert('Événement obligatoire.');return;}
+  const btn=document.getElementById('save-btn');btn.disabled=true;btn.textContent='Sauvegarde…';
+  const entry={id:editId||Date.now(),event:ev,date:getDateInput('f-date'),comment:document.getElementById('f-comment').value,text:document.getElementById('f-text').value,theme:document.getElementById('f-theme-form').value,reseau:[...document.querySelectorAll('.f-reseau-cb:checked')].map(cb=>cb.value),storie:document.getElementById('f-storie').checked,responsable:[...document.querySelectorAll('.f-resp-cb:checked')].map(cb=>cb.value),statut:document.getElementById('f-statut-form').value,statut_final:document.getElementById('f-statut-final').value,canva:document.getElementById('f-canva').value,image:document.getElementById('f-image').value};
+  if(editId){const i=data.findIndex(d=>d.id===editId);if(i>-1)data[i]=entry;}else data.push(entry);
+  await save();
+  btn.disabled=false;btn.textContent='Enregistrer';
+  closeModal();renderTable();if(currentTab==='calendar')renderCalendar();if(currentTab==='stats')renderStats();
+}
+function editEntry(id){openModal(id);}
+async function deleteEntry(id){
+  if(!confirm('Supprimer cette publication ?'))return;
+  data=data.filter(d=>d.id!==id);
+  await save();
+  renderTable();
+}
+
+// ══════════════════════════════════════════════════
+//  EXPORT CSV
+// ══════════════════════════════════════════════════
+function exportCSV(){
+  const heads=['Événement','Réseau(x)','Storie','Commentaire','Date','Texte','Thème','Responsable(s)','Statut créa','Statut final','Lien Canva'];
+  const RM={instagram:'Instagram',linkedin:'LinkedIn',facebook:'Facebook',tiktok:'TikTok'};
+  const rows=data.map(r=>[r.event,toArr(r.reseau).map(x=>RM[x]||x).join(', '),r.storie?'Oui':'Non',r.comment,r.date,r.text,THEMES[r.theme]?.label||r.theme,toArr(r.responsable).join(', '),STATUTS[r.statut]?.label||r.statut,STATUTS_FINAL[r.statut_final]?.label||'',r.canva].map(v=>`"${(v||'').replace(/"/g,'""')}"`).join(','));
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent([heads.join(','),...rows].join('\n'));
+  a.download='calendrier_editorial.csv';a.click();
+}
+
+// ══════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════
+document.getElementById('modal').addEventListener('click',e=>{if(e.target===document.getElementById('modal'))closeModal();});
+document.getElementById('setup-modal').addEventListener('click',e=>{if(e.target===document.getElementById('setup-modal'))document.getElementById('setup-modal').classList.remove('open');});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeModal();document.getElementById('setup-modal').classList.remove('open');}
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&document.getElementById('modal').classList.contains('open'))saveEntry();
+});
+
+// Auto-refresh every 60 seconds
+setInterval(()=>{ if(!document.getElementById('modal').classList.contains('open')) loadAll(); }, 60000);
+
+// Initial load
+if(SCRIPT_URL){
+  loadAll();
+} else {
+  setSyncStatus('err','Non configuré — cliquez sur "Configurer la connexion"');
+  data=DEFAULT_DATA();
+  importedStats=[];
+  renderTable();updateImportedCount();
+  // Show setup hint after 1.5s
+  setTimeout(()=>openSetup(), 1500);
+}
+</script>
+</body>
+</html>
