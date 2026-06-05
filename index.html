@@ -103,7 +103,7 @@ tr:hover td{background:var(--bg2)}
 .pill.p-li.active{background:#e3f2fd;color:#1565c0;border-color:#1565c0}
 .pill.p-fb.active{background:#e8eaf6;color:#283593;border-color:#283593}
 .pill.p-tt.active{background:#f3e5f5;color:#6a1b9a;border-color:#6a1b9a}
-.kpi-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.kpi-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
 .kpi-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;position:relative;overflow:hidden}
 .kpi-card .kc-icon{font-size:20px;margin-bottom:6px}
 .kpi-card .kc-val{font-size:24px;font-weight:700;line-height:1;margin-bottom:3px}
@@ -191,7 +191,7 @@ tr:hover td{background:var(--bg2)}
 .setup-input-row input:focus{border-color:var(--blue)}
 
 @media(max-width:900px){.kpi-cards,.ct-grid{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:1}.import-manual-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.kpi-cards,.ct-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.kpi-cards,.ct-grid{grid-template-columns:1fr}}
 input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
 </style>
 </head>
@@ -257,7 +257,6 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
         <label class="ms-item"><input type="checkbox" value="instagram" onchange="msChange('reseau')"> 📸 Instagram</label>
         <label class="ms-item"><input type="checkbox" value="linkedin" onchange="msChange('reseau')"> 💼 LinkedIn</label>
         <label class="ms-item"><input type="checkbox" value="facebook" onchange="msChange('reseau')"> 👤 Facebook</label>
-        <label class="ms-item"><input type="checkbox" value="tiktok" onchange="msChange('reseau')"> 🎵 TikTok</label>
         <button class="ms-clear" onclick="msClear('reseau')">Tout effacer</button>
       </div>
     </div>
@@ -301,7 +300,6 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
       <button class="pill p-ig" data-plat="instagram" onclick="kpiToggle(this)">📸 Instagram</button>
       <button class="pill p-li" data-plat="linkedin" onclick="kpiToggle(this)">💼 LinkedIn</button>
       <button class="pill p-fb" data-plat="facebook" onclick="kpiToggle(this)">👤 Facebook</button>
-      <button class="pill p-tt" data-plat="tiktok" onclick="kpiToggle(this)">🎵 TikTok</button>
     </div>
     <div class="filter-sep"></div>
     <label>Période :</label>
@@ -337,7 +335,7 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
           <div class="iz-icon">📊</div>
           <h3>Glisser-déposer votre fichier CSV</h3>
           <p>ou cliquer pour sélectionner un fichier</p>
-          <div class="iz-hint">Colonnes : <strong>titre, plateforme, date, type, reach, likes, commentaires, partages, sauvegardes</strong></div>
+          <div class="iz-hint">Colonnes : <strong>titre, plateforme, date, type, reach, likes, commentaires, partages, sauvegardes, abonnes, nouveaux_abonnes, vues_page</strong></div>
         </div>
         <input type="file" id="csv-file" accept=".csv" style="display:none" onchange="handleCSVFile(this)">
         <div id="csv-feedback" style="font-size:12px;color:var(--text2);margin-top:8px"></div>
@@ -349,7 +347,7 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
       <div id="import-manual" style="display:none">
         <div class="import-manual-grid">
           <input id="im-title" placeholder="Titre du post *" style="grid-column:1/3">
-          <select id="im-plat"><option value="instagram">📸 Instagram</option><option value="linkedin">💼 LinkedIn</option><option value="facebook">👤 Facebook</option><option value="tiktok">🎵 TikTok</option></select>
+          <select id="im-plat"><option value="instagram">📸 Instagram</option><option value="linkedin">💼 LinkedIn</option><option value="facebook">👤 Facebook</option></select>
           <input id="im-date" type="date">
           <select id="im-type"><option value="video">🎬 Vidéo</option><option value="carrousel">🎠 Carrousel</option><option value="image">🖼 Image</option><option value="story">⏱ Story</option></select>
         </div>
@@ -359,6 +357,12 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
           <input id="im-comments" type="number" placeholder="Commentaires" min="0">
           <input id="im-shares" type="number" placeholder="Partages" min="0">
           <input id="im-saves" type="number" placeholder="Sauvegardes" min="0">
+        </div>
+        <div class="import-manual-grid">
+          <input id="im-abonnes" type="number" placeholder="Abonnés total" min="0">
+          <input id="im-nouveaux-abonnes" type="number" placeholder="Nouveaux abonnés" min="0">
+          <input id="im-vues-page" type="number" placeholder="Vues de la page" min="0">
+          <span></span><span></span>
         </div>
         <div style="display:flex;gap:8px;align-items:center">
           <button class="btn btn-primary" onclick="addManualStat()">+ Ajouter ce post</button>
@@ -382,7 +386,7 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
       <div class="rank-filters">
         <label style="font-size:11px;color:var(--text2);font-weight:500">Trier par :</label>
         <select id="rank-sort" onchange="renderRanking()"><option value="engRate">Taux d'engagement</option><option value="reach">Reach</option><option value="likes">Likes</option><option value="comments">Commentaires</option><option value="shares">Partages</option><option value="saves">Sauvegardes</option></select>
-        <select id="rank-plat" onchange="renderRanking()"><option value="all">Toutes les plateformes</option><option value="instagram">📸 Instagram</option><option value="linkedin">💼 LinkedIn</option><option value="facebook">👤 Facebook</option><option value="tiktok">🎵 TikTok</option></select>
+        <select id="rank-plat" onchange="renderRanking()"><option value="all">Toutes les plateformes</option><option value="instagram">📸 Instagram</option><option value="linkedin">💼 LinkedIn</option><option value="facebook">👤 Facebook</option></select>
         <select id="rank-type" onchange="renderRanking()"><option value="all">Tous les types</option><option value="video">🎬 Vidéo</option><option value="carrousel">🎠 Carrousel</option><option value="image">🖼 Image</option><option value="story">⏱ Story</option></select>
         <select id="rank-period" onchange="renderRanking()"><option value="all">Toute période</option><option value="week">7 derniers jours</option><option value="month">30 derniers jours</option><option value="quarter">90 derniers jours</option></select>
         <input id="rank-search" type="text" placeholder="🔍 Rechercher..." oninput="renderRanking()" style="width:150px">
@@ -470,7 +474,6 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
           <label class="cb-label"><input type="checkbox" class="f-reseau-cb" value="instagram"> 📸 Instagram</label>
           <label class="cb-label"><input type="checkbox" class="f-reseau-cb" value="linkedin"> 💼 LinkedIn</label>
           <label class="cb-label"><input type="checkbox" class="f-reseau-cb" value="facebook"> 👤 Facebook</label>
-          <label class="cb-label"><input type="checkbox" class="f-reseau-cb" value="tiktok"> 🎵 TikTok</label>
           <label class="cb-label"><input type="checkbox" id="f-storie"> 📲 Storie</label>
         </div>
       </div>
@@ -805,7 +808,7 @@ async function saveImported() {
 const THEMES={conseil:{label:'Conseil & pédagogie',cls:'theme-conseil',color:'#1D9E75'},offre:{label:'Offre & service',cls:'theme-offre',color:'#378ADD'},actu:{label:'Actu & coulisse',cls:'theme-actu',color:'#BA7517'},temoignage:{label:'Témoignage client',cls:'theme-temoignage',color:'#D4537E'},jeu:{label:'Jeu',cls:'theme-jeu',color:'#7F77DD'},prevention:{label:'Prévention',cls:'theme-prevention',color:'#C0392B'}};
 const STATUTS={creer:{label:'À créer',cls:'stat-creer'},valider:{label:'À valider',cls:'stat-valider'},pret:{label:'Prêt à programmer',cls:'stat-pret'},programme:{label:'Programmé',cls:'stat-prog'},modifier:{label:'À modifier',cls:'stat-modif'}};
 const STATUTS_FINAL={publie:{label:'Publié',cls:'stat-publie'},schedule:{label:'Programmé',cls:'stat-schedule'},attente:{label:'En attente',cls:'stat-attente'}};
-const NET_META={instagram:{label:'Instagram',icon:'📸',color:'#c2185b',bg:'#fce4ec'},linkedin:{label:'LinkedIn',icon:'💼',color:'#1565c0',bg:'#e3f2fd'},facebook:{label:'Facebook',icon:'👤',color:'#283593',bg:'#e8eaf6'},tiktok:{label:'TikTok',icon:'🎵',color:'#6a1b9a',bg:'#f3e5f5'}};
+const NET_META={instagram:{label:'Instagram',icon:'📸',color:'#c2185b',bg:'#fce4ec'},linkedin:{label:'LinkedIn',icon:'💼',color:'#1565c0',bg:'#e3f2fd'},facebook:{label:'Facebook',icon:'👤',color:'#283593',bg:'#e8eaf6'}};
 const CT_META={video:{label:'Vidéo',icon:'🎬'},carrousel:{label:'Carrousel',icon:'🎠'},image:{label:'Image',icon:'🖼'},story:{label:'Story',icon:'⏱'}};
 
 function DEFAULT_DATA() {
@@ -978,19 +981,21 @@ function goToday(){currentDate=new Date();renderCalendar();}
 // ══════════════════════════════════════════════════
 function seededRand(seed){let s=seed;return()=>{s=(s*1664525+1013904223)&0xffffffff;return(s>>>0)/4294967296;};}
 const DEMO_POSTS=(()=>{
-  const posts=[],platforms=['instagram','linkedin','facebook','tiktok'],types=['video','carrousel','image','story'];
+  const posts=[],platforms=['instagram','linkedin','facebook'],types=['video','carrousel','image','story'];
   const titles=['Lancement printemps','Astuces bien-être','Témoignage client','Jeu concours','Dans les coulisses','Webinaire','Conseil du lundi','Offre spéciale','Actu équipe','Story interactive','Tutoriel vidéo','Carrousel conseils','Live Q&A','Infographie','Bonne pratique'];
   const now=new Date('2026-04-28');let id=1;const r=seededRand(42);
   platforms.forEach(pl=>{
-    const base={instagram:3200,linkedin:2400,facebook:1800,tiktok:5500}[pl];
+    const base={instagram:3200,linkedin:2400,facebook:1800}[pl];
+    const baseFollowers={instagram:4200,linkedin:3100,facebook:2800}[pl];
     for(let i=0;i<18;i++){
       const dAgo=Math.floor(r()*90),d=new Date(now);d.setDate(d.getDate()-dAgo);
       const type=types[Math.floor(r()*types.length)];
       const reach=Math.floor(base*(0.45+r()*1.6));
-      const er={instagram:0.03+r()*0.09,linkedin:0.02+r()*0.06,facebook:0.01+r()*0.05,tiktok:0.04+r()*0.13}[pl];
+      const er={instagram:0.03+r()*0.09,linkedin:0.02+r()*0.06,facebook:0.01+r()*0.05}[pl];
       const inter=Math.round(reach*er);
       const likes=Math.floor(inter*(0.48+r()*0.18)),comments=Math.floor(inter*(0.06+r()*0.1)),shares=Math.floor(inter*(0.06+r()*0.1)),saves=Math.max(0,inter-likes-comments-shares);
-      posts.push({id:id++,platform:pl,type,date:d.toISOString().slice(0,10),title:titles[Math.floor(r()*titles.length)],reach,likes,comments,shares,saves,followers:Math.floor((r()-0.28)*90),engRate:(likes+comments+shares+saves)/reach,isDemo:true});
+      const nouveauxAbonnes=Math.floor(r()*45)+2;
+      posts.push({id:id++,platform:pl,type,date:d.toISOString().slice(0,10),title:titles[Math.floor(r()*titles.length)],reach,likes,comments,shares,saves,followers:Math.floor((r()-0.28)*90),abonnes:Math.floor(baseFollowers*(0.9+r()*0.2)),nouveauxAbonnes,vuesPage:Math.floor(reach*(0.8+r()*0.6)),engRate:(likes+comments+shares+saves)/reach,isDemo:true});
     }
   });
   return posts;
@@ -1004,7 +1009,7 @@ function isUsingRealData(){return importedStats.length>0;}
 // ══════════════════════════════════════════════════
 function downloadTemplate(){
   const a=document.createElement('a');
-  a.href='data:text/csv;charset=utf-8,\uFEFF'+'titre,plateforme,date,type,reach,likes,commentaires,partages,sauvegardes\nMon super post,instagram,2026-04-15,video,4500,320,45,28,95';
+  a.href='data:text/csv;charset=utf-8,\uFEFF'+'titre,plateforme,date,type,reach,likes,commentaires,partages,sauvegardes,abonnes,nouveaux_abonnes,vues_page\nMon super post,instagram,2026-04-15,video,4500,320,45,28,95,12400,38,6200';
   a.download='modele_statistiques.csv';a.click();
 }
 function handleDrop(e){e.preventDefault();document.getElementById('drop-zone').classList.remove('drag');const file=e.dataTransfer.files[0];if(file&&file.name.endsWith('.csv'))parseCSV(file);else showCSVFeedback('❌ Fichier .csv requis','#D85A30');}
@@ -1015,7 +1020,7 @@ function parseCSV(file){
     const lines=e.target.result.split(/\r?\n/).filter(l=>l.trim());
     if(lines.length<2){showCSVFeedback('❌ Fichier vide','#D85A30');return;}
     const headers=lines[0].split(',').map(h=>h.trim().toLowerCase().replace(/[éèê]/g,'e').replace(/[àâ]/g,'a'));
-    const map={titre:['titre','title','nom','post'],plateforme:['plateforme','platform','reseau'],date:['date'],type:['type','format'],reach:['reach','portee','vue'],likes:['likes','like'],commentaires:['commentaires','comments'],partages:['partages','shares'],sauvegardes:['sauvegardes','saves']};
+    const map={titre:['titre','title','nom','post'],plateforme:['plateforme','platform','reseau'],date:['date'],type:['type','format'],reach:['reach','portee','vue'],likes:['likes','like'],commentaires:['commentaires','comments'],partages:['partages','shares'],sauvegardes:['sauvegardes','saves'],abonnes:['abonnes','abonnés','followers','subscribers'],nouveauxAbonnes:['nouveaux_abonnes','nouveaux abonnes','new_followers','nouveaux'],vuesPage:['vues_page','vues de la page','page_views','vuespage']};
     const idx={};
     Object.entries(map).forEach(([key,aliases])=>{const i=headers.findIndex(h=>aliases.some(a=>h.includes(a)));if(i>-1)idx[key]=i;});
     if(idx.titre===undefined){showCSVFeedback('❌ Colonne "titre" requise','#D85A30');return;}
@@ -1026,7 +1031,8 @@ function parseCSV(file){
       const plat=(cols[idx.plateforme]||'').toLowerCase().trim();
       if(!NET_META[plat]){skipped++;return;}
       const reach=parseInt(cols[idx.reach])||0,likes=parseInt(cols[idx.likes])||0,comments=parseInt(cols[idx.commentaires])||0,shares=parseInt(cols[idx.partages])||0,saves=parseInt(cols[idx.sauvegardes])||0;
-      importedStats.push({id:Date.now()+i,platform:plat,type:CT_META[(cols[idx.type]||'image').toLowerCase()]?(cols[idx.type]||'image').toLowerCase():'image',date:toISO(cols[idx.date]||''),title:cols[idx.titre]||'Post sans titre',reach,likes,comments,shares,saves,followers:0,engRate:reach>0?(likes+comments+shares+saves)/reach:0,isDemo:false});
+      const abonnes=parseInt(cols[idx.abonnes])||0,nouveauxAbonnes=parseInt(cols[idx.nouveauxAbonnes])||0,vuesPage=parseInt(cols[idx.vuesPage])||0;
+      importedStats.push({id:Date.now()+i,platform:plat,type:CT_META[(cols[idx.type]||'image').toLowerCase()]?(cols[idx.type]||'image').toLowerCase():'image',date:toISO(cols[idx.date]||''),title:cols[idx.titre]||'Post sans titre',reach,likes,comments,shares,saves,abonnes,nouveauxAbonnes,vuesPage,followers:0,engRate:reach>0?(likes+comments+shares+saves)/reach:0,isDemo:false});
       added++;
     });
     saveImported();updateImportedCount();renderStats();
@@ -1040,10 +1046,11 @@ function addManualStat(){
   const title=document.getElementById('im-title').value.trim();
   if(!title){document.getElementById('manual-feedback').textContent='⚠ Titre requis';return;}
   const reach=ni('im-reach'),likes=ni('im-likes'),comments=ni('im-comments'),shares=ni('im-shares'),saves=ni('im-saves');
-  importedStats.push({id:Date.now(),platform:document.getElementById('im-plat').value,type:document.getElementById('im-type').value,date:toISO(document.getElementById('im-date').value)||new Date().toISOString().slice(0,10),title,reach,likes,comments,shares,saves,followers:0,engRate:reach>0?(likes+comments+shares+saves)/reach:0,isDemo:false});
+  const abonnes=ni('im-abonnes'),nouveauxAbonnes=ni('im-nouveaux-abonnes'),vuesPage=ni('im-vues-page');
+  importedStats.push({id:Date.now(),platform:document.getElementById('im-plat').value,type:document.getElementById('im-type').value,date:toISO(document.getElementById('im-date').value)||new Date().toISOString().slice(0,10),title,reach,likes,comments,shares,saves,abonnes,nouveauxAbonnes,vuesPage,followers:0,engRate:reach>0?(likes+comments+shares+saves)/reach:0,isDemo:false});
   saveImported();updateImportedCount();renderStats();
   document.getElementById('im-title').value='';
-  ['im-reach','im-likes','im-comments','im-shares','im-saves'].forEach(id=>document.getElementById(id).value='');
+  ['im-reach','im-likes','im-comments','im-shares','im-saves','im-abonnes','im-nouveaux-abonnes','im-vues-page'].forEach(id=>document.getElementById(id).value='');
   const fb=document.getElementById('manual-feedback');fb.textContent='✅ Ajouté !';setTimeout(()=>fb.textContent='',2500);
 }
 
@@ -1108,26 +1115,36 @@ function getKpiFiltered(){
 function renderStats(){
   updateImportedCount();
   const fp=getKpiFiltered();
-  const totReach=fp.reduce((s,p)=>s+p.reach,0),totPosts=fp.length,totFollowers=fp.reduce((s,p)=>s+p.followers,0),avgEng=fp.length?fp.reduce((s,p)=>s+p.engRate,0)/fp.length:0;
+  const totReach=fp.reduce((s,p)=>s+p.reach,0),totPosts=fp.length,avgEng=fp.length?fp.reduce((s,p)=>s+p.engRate,0)/fp.length:0;
+  const totAbonnes=fp.reduce((s,p)=>s+(p.abonnes||0),0),totNouveauxAbonnes=fp.reduce((s,p)=>s+(p.nouveauxAbonnes||0),0),totVuesPage=fp.reduce((s,p)=>s+(p.vuesPage||0),0);
   const usingReal=isUsingRealData();
+  // Abonnés : prendre le max par plateforme (dernier état)
+  const abonnesParPlat={};fp.forEach(p=>{if((p.abonnes||0)>0)abonnesParPlat[p.platform]=Math.max(abonnesParPlat[p.platform]||0,p.abonnes||0);});
+  const totalAbonnesAff=Object.values(abonnesParPlat).reduce((s,v)=>s+v,0)||totAbonnes;
   document.getElementById('kpi-cards').innerHTML=`
     <div class="kpi-card"><div class="kc-icon">👁</div><div class="kc-val">${fmt(totReach)}</div><div class="kc-lbl">Reach total</div><div class="kc-trend flat">${usingReal?'→ données réelles':'↑ +12% (démo)'}</div><div class="kc-bar" style="background:#378ADD"></div></div>
     <div class="kpi-card"><div class="kc-icon">💬</div><div class="kc-val">${(avgEng*100).toFixed(2)}%</div><div class="kc-lbl">Engagement moyen</div><div class="kc-trend up">Formule : (likes+com+partages+saves)/reach</div><div class="kc-bar" style="background:#1D9E75"></div></div>
-    <div class="kpi-card"><div class="kc-icon">👥</div><div class="kc-val">${usingReal?'—':(totFollowers>=0?'+':'')+fmt(totFollowers)}</div><div class="kc-lbl">Abonnés gagnés</div><div class="kc-trend flat">${usingReal?'Non disponible via CSV':'Sur la période (démo)'}</div><div class="kc-bar" style="background:#D4537E"></div></div>
-    <div class="kpi-card"><div class="kc-icon">📝</div><div class="kc-val">${totPosts}</div><div class="kc-lbl">Posts analysés</div><div class="kc-trend flat">Sur la période sélectionnée</div><div class="kc-bar" style="background:#7F77DD"></div></div>`;
+    <div class="kpi-card"><div class="kc-icon">👥</div><div class="kc-val">${totalAbonnesAff>0?fmt(totalAbonnesAff):'—'}</div><div class="kc-lbl">Abonnés</div><div class="kc-trend flat">${usingReal&&totalAbonnesAff>0?'Total cumulé':'Sur la période (démo)'}</div><div class="kc-bar" style="background:#D4537E"></div></div>
+    <div class="kpi-card"><div class="kc-icon">➕</div><div class="kc-val">${totNouveauxAbonnes>0?'+'+fmt(totNouveauxAbonnes):(usingReal?'—':'+'+fmt(fp.reduce((s,p)=>s+(p.nouveauxAbonnes||0),0)))}</div><div class="kc-lbl">Nouveaux abonnés</div><div class="kc-trend up">Sur la période</div><div class="kc-bar" style="background:#7F77DD"></div></div>
+    <div class="kpi-card"><div class="kc-icon">🖥</div><div class="kc-val">${totVuesPage>0?fmt(totVuesPage):(usingReal?'—':fmt(fp.reduce((s,p)=>s+(p.vuesPage||0),0)))}</div><div class="kc-lbl">Vues de la page</div><div class="kc-trend flat">Total sur la période</div><div class="kc-bar" style="background:#BA7517"></div></div>
+    <div class="kpi-card"><div class="kc-icon">📝</div><div class="kc-val">${totPosts}</div><div class="kc-lbl">Posts analysés</div><div class="kc-trend flat">Sur la période sélectionnée</div><div class="kc-bar" style="background:#D85A30"></div></div>`;
 
-  const platforms=kpiPlats.includes('all')?['instagram','linkedin','facebook','tiktok']:kpiPlats;
+  const platforms=kpiPlats.includes('all')?['instagram','linkedin','facebook']:kpiPlats;
   const ns=platforms.map(pl=>{
     const pp=fp.filter(p=>p.platform===pl);
-    return{pl,posts:pp.length,reach:pp.reduce((s,p)=>s+p.reach,0),eng:pp.length?pp.reduce((s,p)=>s+p.engRate,0)/pp.length:0,likes:pp.reduce((s,p)=>s+p.likes,0),comments:pp.reduce((s,p)=>s+p.comments,0),shares:pp.reduce((s,p)=>s+p.shares,0),saves:pp.reduce((s,p)=>s+p.saves,0)};
+    const abonnesMax=pp.reduce((max,p)=>Math.max(max,p.abonnes||0),0);
+    return{pl,posts:pp.length,reach:pp.reduce((s,p)=>s+p.reach,0),eng:pp.length?pp.reduce((s,p)=>s+p.engRate,0)/pp.length:0,likes:pp.reduce((s,p)=>s+p.likes,0),comments:pp.reduce((s,p)=>s+p.comments,0),shares:pp.reduce((s,p)=>s+p.shares,0),saves:pp.reduce((s,p)=>s+p.saves,0),abonnes:abonnesMax,nouveauxAbonnes:pp.reduce((s,p)=>s+(p.nouveauxAbonnes||0),0),vuesPage:pp.reduce((s,p)=>s+(p.vuesPage||0),0)};
   });
   const mxR=Math.max(...ns.map(n=>n.reach),1),mxE=Math.max(...ns.map(n=>n.eng),0.001);
   document.getElementById('cmp-table').innerHTML=`
-    <thead><tr><th>Plateforme</th><th>Posts</th><th>Reach total</th><th>Engagement moyen</th><th>Likes</th><th>Commentaires</th><th>Partages</th><th>Sauvegardes</th></tr></thead>
+    <thead><tr><th>Plateforme</th><th>Posts</th><th>Abonnés</th><th>Nouv. abonnés</th><th>Vues page</th><th>Reach total</th><th>Engagement moyen</th><th>Likes</th><th>Commentaires</th><th>Partages</th><th>Sauvegardes</th></tr></thead>
     <tbody>${ns.map(n=>{
       const m=NET_META[n.pl],rp=Math.round(n.reach/mxR*100),ep=Math.round(n.eng/mxE*100);
       const ec=n.eng>0.05?'eng-high':n.eng>0.02?'eng-mid':'eng-low';
       return`<tr><td><div class="net-name"><span style="font-size:16px">${m.icon}</span>${m.label}</div></td><td>${n.posts}</td>
+        <td><strong>${n.abonnes>0?fmt(n.abonnes):'—'}</strong></td>
+        <td style="color:#7F77DD;font-weight:600">${n.nouveauxAbonnes>0?'+'+fmt(n.nouveauxAbonnes):'—'}</td>
+        <td>${n.vuesPage>0?fmt(n.vuesPage):'—'}</td>
         <td><div class="mini-bar-wrap"><span style="min-width:48px">${fmt(n.reach)}</span><div class="mini-bar-bg"><div class="mini-bar-fill" style="width:${rp}%;background:${m.color}"></div></div></div></td>
         <td><div class="mini-bar-wrap"><span class="${ec}" style="min-width:44px">${(n.eng*100).toFixed(2)}%</span><div class="mini-bar-bg"><div class="mini-bar-fill" style="width:${ep}%;background:${m.color}"></div></div></div></td>
         <td>${fmt(n.likes)}</td><td>${fmt(n.comments)}</td><td>${fmt(n.shares)}</td><td>${fmt(n.saves)}</td></tr>`;
@@ -1291,7 +1308,7 @@ async function deleteEntry(id){
 // ══════════════════════════════════════════════════
 function exportCSV(){
   const heads=['Événement','Réseau(x)','Storie','Commentaire','Date','Texte','Thème','Responsable(s)','Statut créa','Statut final','Lien Canva'];
-  const RM={instagram:'Instagram',linkedin:'LinkedIn',facebook:'Facebook',tiktok:'TikTok'};
+  const RM={instagram:'Instagram',linkedin:'LinkedIn',facebook:'Facebook'};
   const rows=data.map(r=>[r.event,toArr(r.reseau).map(x=>RM[x]||x).join(', '),r.storie?'Oui':'Non',r.comment,r.date,r.text,THEMES[r.theme]?.label||r.theme,toArr(r.responsable).join(', '),STATUTS[r.statut]?.label||r.statut,STATUTS_FINAL[r.statut_final]?.label||'',r.canva].map(v=>`"${(v||'').replace(/"/g,'""')}"`).join(','));
   const a=document.createElement('a');
   a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent([heads.join(','),...rows].join('\n'));
