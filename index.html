@@ -983,7 +983,7 @@ function seededRand(seed){let s=seed;return()=>{s=(s*1664525+1013904223)&0xfffff
 const DEMO_POSTS=(()=>{
   const posts=[],platforms=['instagram','linkedin','facebook'],types=['video','carrousel','image','story'];
   const titles=['Lancement printemps','Astuces bien-être','Témoignage client','Jeu concours','Dans les coulisses','Webinaire','Conseil du lundi','Offre spéciale','Actu équipe','Story interactive','Tutoriel vidéo','Carrousel conseils','Live Q&A','Infographie','Bonne pratique'];
-  const now=new Date('2026-04-28');let id=1;const r=seededRand(42);
+  const now=new Date();let id=1;const r=seededRand(42);
   platforms.forEach(pl=>{
     const base={instagram:3200,linkedin:2400,facebook:1800}[pl];
     const baseFollowers={instagram:4200,linkedin:3100,facebook:2800}[pl];
@@ -1014,29 +1014,55 @@ function downloadTemplate(){
 }
 function handleDrop(e){e.preventDefault();document.getElementById('drop-zone').classList.remove('drag');const file=e.dataTransfer.files[0];if(file&&file.name.endsWith('.csv'))parseCSV(file);else showCSVFeedback('❌ Fichier .csv requis','#D85A30');}
 function handleCSVFile(input){const file=input.files[0];if(file)parseCSV(file);input.value='';}
+function parseFrDate(raw){
+  // Gère "28-avr", "04-mai", "12-juin" etc. → YYYY-MM-DD en supposant l'année courante
+  const MOIS={jan:1,fev:2,'fév':2,mar:3,avr:4,mai:5,juin:6,jul:7,juil:7,aou:8,'aoû':8,sep:9,oct:10,nov:11,dec:12,'déc':12};
+  const s=String(raw||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const m=s.match(/^(\d{1,2})[-\/]([a-z]{2,4})(?:[-\/](\d{2,4}))?$/);
+  if(m){
+    const d=parseInt(m[1]),mo=MOIS[m[2].slice(0,3)];
+    if(mo){
+      const y=m[3]?(m[3].length===2?2000+parseInt(m[3]):parseInt(m[3])):new Date().getFullYear();
+      return`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    }
+  }
+  return toISO(raw);
+}
 function parseCSV(file){
   const reader=new FileReader();
   reader.onload=e=>{
     const lines=e.target.result.split(/\r?\n/).filter(l=>l.trim());
     if(lines.length<2){showCSVFeedback('❌ Fichier vide','#D85A30');return;}
-    const headers=lines[0].split(',').map(h=>h.trim().toLowerCase().replace(/[éèê]/g,'e').replace(/[àâ]/g,'a'));
-    const map={titre:['titre','title','nom','post'],plateforme:['plateforme','platform','reseau'],date:['date'],type:['type','format'],reach:['reach','portee','vue'],likes:['likes','like'],commentaires:['commentaires','comments'],partages:['partages','shares'],sauvegardes:['sauvegardes','saves'],abonnes:['abonnes','abonnés','followers','subscribers'],nouveauxAbonnes:['nouveaux_abonnes','nouveaux abonnes','new_followers','nouveaux'],vuesPage:['vues_page','vues de la page','page_views','vuespage']};
+    // Auto-détection du séparateur : ; ou ,
+    const sep=(lines[0].split(';').length > lines[0].split(',').length) ? ';' : ',';
+    const splitLine=l=>{
+      // Gère les guillemets autour des champs
+      const res=[],re=sep===','?/(?:^|,)("(?:[^"]|"")*"|[^,]*)/g:/(?:^|;)("(?:[^"]|"")*"|[^;]*)/g;
+      let m2;while((m2=re.exec(l))!==null)res.push(m2[1].trim().replace(/^"|"$/g,'').replace(/""/g,'"'));
+      return res;
+    };
+    const headers=splitLine(lines[0]).map(h=>h.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''));
+    const map={titre:['titre','title','nom','post'],plateforme:['plateforme','platform','reseau'],date:['date'],type:['type','format'],reach:['reach','portee','vue'],likes:['likes','like'],commentaires:['commentaires','comments'],partages:['partages','shares'],sauvegardes:['sauvegardes','saves'],abonnes:['abonnes','followers','subscribers'],nouveauxAbonnes:['nouveaux_abonnes','nouveaux abonnes','new_followers','nouveaux'],vuesPage:['vues_page','vues de la page','page_views','vuespage']};
     const idx={};
     Object.entries(map).forEach(([key,aliases])=>{const i=headers.findIndex(h=>aliases.some(a=>h.includes(a)));if(i>-1)idx[key]=i;});
     if(idx.titre===undefined){showCSVFeedback('❌ Colonne "titre" requise','#D85A30');return;}
     let added=0,skipped=0;
     lines.slice(1).forEach((line,i)=>{
       if(!line.trim())return;
-      const cols=line.split(',').map(c=>c.trim().replace(/^"|"$/g,''));
+      const cols=splitLine(line);
       const plat=(cols[idx.plateforme]||'').toLowerCase().trim();
       if(!NET_META[plat]){skipped++;return;}
+      const rawDate=cols[idx.date]||'';
+      const dateISO=parseFrDate(rawDate)||toISO(rawDate);
+      const typeRaw=(cols[idx.type]||'image').toLowerCase().trim();
+      const typeVal=CT_META[typeRaw]?typeRaw:'image';
       const reach=parseInt(cols[idx.reach])||0,likes=parseInt(cols[idx.likes])||0,comments=parseInt(cols[idx.commentaires])||0,shares=parseInt(cols[idx.partages])||0,saves=parseInt(cols[idx.sauvegardes])||0;
       const abonnes=parseInt(cols[idx.abonnes])||0,nouveauxAbonnes=parseInt(cols[idx.nouveauxAbonnes])||0,vuesPage=parseInt(cols[idx.vuesPage])||0;
-      importedStats.push({id:Date.now()+i,platform:plat,type:CT_META[(cols[idx.type]||'image').toLowerCase()]?(cols[idx.type]||'image').toLowerCase():'image',date:toISO(cols[idx.date]||''),title:cols[idx.titre]||'Post sans titre',reach,likes,comments,shares,saves,abonnes,nouveauxAbonnes,vuesPage,followers:0,engRate:reach>0?(likes+comments+shares+saves)/reach:0,isDemo:false});
+      importedStats.push({id:Date.now()+i,platform:plat,type:typeVal,date:dateISO,title:cols[idx.titre]||'Post sans titre',reach,likes,comments,shares,saves,abonnes,nouveauxAbonnes,vuesPage,followers:0,engRate:reach>0?(likes+comments+shares+saves)/reach:0,isDemo:false});
       added++;
     });
     saveImported();updateImportedCount();renderStats();
-    showCSVFeedback(`✅ ${added} post${added>1?'s':''} importé${added>1?'s':''}${skipped?' ('+skipped+' ignoré(s))':''}`, '#1D9E75');
+    showCSVFeedback(`✅ ${added} post${added>1?'s':''} importé${added>1?'s':''}${skipped?' — '+skipped+' ignoré(s) (plateforme inconnue)':''}`, '#1D9E75');
   };
   reader.readAsText(file,'UTF-8');
 }
@@ -1099,7 +1125,7 @@ function kpiToggle(el){
 
 function getKpiFiltered(){
   const period=document.getElementById('kpi-period').value,type=document.getElementById('kpi-type').value;
-  const now=new Date('2026-04-28');const posts=getActiveKpiPosts();
+  const now=new Date();const posts=getActiveKpiPosts();
   return posts.filter(p=>{
     if(!kpiPlats.includes('all')&&!kpiPlats.includes(p.platform))return false;
     if(type!=='all'&&p.type!==type)return false;
@@ -1180,7 +1206,7 @@ function renderRanking(){
   const sortField=document.getElementById('rank-sort')?.value||rankSortField;rankSortField=sortField;
   const plat=document.getElementById('rank-plat')?.value||'all',type=document.getElementById('rank-type')?.value||'all',period=document.getElementById('rank-period')?.value||'all';
   const q=(document.getElementById('rank-search')?.value||'').toLowerCase(),limitVal=document.getElementById('rank-limit')?.value||'10';
-  const now=new Date('2026-04-28');
+  const now=new Date();
   let posts=getActiveKpiPosts().filter(p=>{
     if(plat!=='all'&&p.platform!==plat)return false;if(type!=='all'&&p.type!==type)return false;
     if(q&&!p.title.toLowerCase().includes(q))return false;
