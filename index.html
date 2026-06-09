@@ -103,6 +103,23 @@ tr:hover td{background:var(--bg2)}
 .pill.p-li.active{background:#e3f2fd;color:#1565c0;border-color:#1565c0}
 .pill.p-fb.active{background:#e8eaf6;color:#283593;border-color:#283593}
 .pill.p-tt.active{background:#f3e5f5;color:#6a1b9a;border-color:#6a1b9a}
+.net-counters{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.net-counter{border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.07);background:var(--bg)}
+.nc-header{display:flex;align-items:center;gap:10px;padding:14px 18px 12px}
+.nc-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.nc-name{font-size:14px;font-weight:700;color:var(--text)}
+.nc-handle{font-size:11px;color:var(--text2);margin-top:1px}
+.nc-followers{padding:0 18px 10px;display:flex;align-items:baseline;gap:6px}
+.nc-fval{font-size:28px;font-weight:800;line-height:1;letter-spacing:-.5px}
+.nc-flbl{font-size:11px;color:var(--text2);font-weight:500}
+.nc-divider{height:1px;background:var(--border);margin:0 18px}
+.nc-metrics{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.nc-metric{padding:10px 18px;display:flex;flex-direction:column;gap:2px}
+.nc-metric:first-child{border-right:1px solid var(--border)}
+.nc-mval{font-size:16px;font-weight:700;line-height:1}
+.nc-mlbl{font-size:10px;color:var(--text2);font-weight:500;text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
+.nc-badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px;margin-top:4px}
+@media(max-width:900px){.net-counters{grid-template-columns:1fr}}
 .kpi-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
 .kpi-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;position:relative;overflow:hidden}
 .kpi-card .kc-icon{font-size:20px;margin-bottom:6px}
@@ -378,6 +395,7 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
       </div>
     </div>
     <div class="section-title">Dashboard global</div>
+    <div class="net-counters" id="net-counters"></div>
     <div class="kpi-cards" id="kpi-cards"></div>
     <div class="section-title">Tableau comparatif par plateforme</div>
     <div class="chart-card" style="overflow-x:auto;margin-bottom:16px"><table class="cmp-table" id="cmp-table"></table></div>
@@ -1138,7 +1156,56 @@ function getKpiFiltered(){
   });
 }
 
+// ══════════════════════════════════════════════════
+//  NETWORK COUNTERS (followers / reach / vues page)
+// ══════════════════════════════════════════════════
+function renderNetCounters(){
+  const fp=getKpiFiltered();
+  const allPosts=getActiveKpiPosts(); // pour les abonnés : tous les posts (pas filtrés par période)
+  const NET_STYLE={
+    instagram:{grad:'linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366)',iconBg:'#f09433',handle:'@cargoflex'},
+    facebook:  {grad:'linear-gradient(135deg,#1877f2,#0a5fce)',            iconBg:'#1877f2',handle:'CarGo Flex'},
+    linkedin:  {grad:'linear-gradient(135deg,#0077b5,#005582)',            iconBg:'#0077b5',handle:'CarGo Flex'}
+  };
+  const html=['instagram','facebook','linkedin'].map(pl=>{
+    const m=NET_META[pl],st=NET_STYLE[pl];
+    // Abonnés = max dans TOUS les posts (valeur la plus récente)
+    const allPl=allPosts.filter(p=>p.platform===pl);
+    const followers=allPl.reduce((max,p)=>Math.max(max,p.abonnes||0),0);
+    // Reach et vues = somme sur la période filtrée
+    const periodPl=fp.filter(p=>p.platform===pl);
+    const reach=periodPl.reduce((s,p)=>s+p.reach,0);
+    const vues=periodPl.reduce((s,p)=>s+(p.vuesPage||0),0);
+    const nouveaux=periodPl.reduce((s,p)=>s+(p.nouveauxAbonnes||0),0);
+    return`<div class="net-counter">
+      <div class="nc-header">
+        <div class="nc-icon" style="background:${st.iconBg}20;color:${st.iconBg}">${m.icon}</div>
+        <div><div class="nc-name">${m.label}</div><div class="nc-handle">${st.handle}</div></div>
+        <div style="margin-left:auto;width:6px;height:36px;border-radius:3px;background:${st.iconBg};opacity:.25"></div>
+      </div>
+      <div class="nc-followers">
+        <span class="nc-fval" style="color:${m.color}">${followers>0?fmt(followers):'—'}</span>
+        <span class="nc-flbl">abonnés</span>
+        ${nouveaux>0?`<span class="nc-badge" style="background:${m.color}18;color:${m.color};margin-left:auto">+${fmt(nouveaux)} ce mois</span>`:''}
+      </div>
+      <div class="nc-divider"></div>
+      <div class="nc-metrics">
+        <div class="nc-metric">
+          <span class="nc-mval" style="color:var(--blue)">${reach>0?fmt(reach):'—'}</span>
+          <span class="nc-mlbl">👁 Reach total</span>
+        </div>
+        <div class="nc-metric">
+          <span class="nc-mval" style="color:var(--amber)">${vues>0?fmt(vues):'—'}</span>
+          <span class="nc-mlbl">🖥 Vues de la page</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('net-counters').innerHTML=html;
+}
+
 function renderStats(){
+  renderNetCounters();
   updateImportedCount();
   const fp=getKpiFiltered();
   const totReach=fp.reduce((s,p)=>s+p.reach,0),totPosts=fp.length,avgEng=fp.length?fp.reduce((s,p)=>s+p.engRate,0)/fp.length:0;
