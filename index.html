@@ -210,6 +210,36 @@ tr:hover td{background:var(--bg2)}
 @media(max-width:900px){.kpi-cards,.ct-grid{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:1}.import-manual-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.kpi-cards,.ct-grid{grid-template-columns:1fr}}
 input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
+
+/* ── IDEAS ── */
+.ideas-view{padding:20px;max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.ideas-form-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.ideas-form-header{display:flex;align-items:center;gap:14px;padding:18px 24px 14px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,#fffbeb 0%,var(--bg) 100%)}
+.ideas-form-icon{width:44px;height:44px;background:linear-gradient(135deg,#f59e0b,#d97706);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;box-shadow:0 2px 8px rgba(245,158,11,.25)}
+.ideas-form-title{font-size:15px;font-weight:700;color:var(--text)}
+.ideas-form-sub{font-size:12px;color:var(--text2);margin-top:2px}
+.ideas-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:20px 24px}
+.ideas-net-group{display:flex;gap:8px;flex-wrap:wrap;padding:4px 0}
+.idea-net-pill{display:flex;align-items:center;gap:6px;padding:7px 14px;border:1.5px solid var(--border);border-radius:20px;cursor:pointer;font-size:13px;font-weight:500;color:var(--text2);transition:all .15s;user-select:none;background:var(--bg)}
+.idea-net-pill input[type=checkbox]{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+.idea-net-pill:hover{border-color:var(--blue);color:var(--blue)}
+.idea-net-pill.selected[data-net="facebook"]{border-color:#3949AB;background:#3949AB;color:#fff}
+.idea-net-pill.selected[data-net="instagram"]{border-color:#C2185B;background:#C2185B;color:#fff}
+.idea-net-pill.selected[data-net="linkedin"]{border-color:#0277BD;background:#0277BD;color:#fff}
+.idea-net-pill.selected[data-net="tiktok"]{border-color:#6a1b9a;background:#6a1b9a;color:#fff}
+.ideas-form-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:14px 24px;border-top:1px solid var(--border);background:var(--bg2)}
+.ideas-table-section{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.ideas-table-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:10px}
+.ideas-table-title{font-size:14px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px}
+.ideas-count-badge{background:var(--blue);color:#fff;border-radius:12px;padding:2px 9px;font-size:11px;font-weight:700}
+.idea-nets{display:flex;gap:4px;flex-wrap:wrap}
+.idea-net-badge{padding:2px 7px;border-radius:12px;font-size:10px;font-weight:600;white-space:nowrap}
+.idea-desc-cell{font-size:12px;color:var(--text);line-height:1.5}
+.idea-obj-cell{font-size:11px;color:var(--text2);line-height:1.5;font-style:italic}
+.idea-visual-upload{width:72px;height:56px;border:2px dashed var(--border);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-size:9px;color:var(--text2);gap:2px;transition:border-color .15s;background:var(--bg2);text-align:center}
+.idea-visual-upload:hover{border-color:var(--blue);color:var(--blue)}
+.idea-visual-img{width:72px;height:56px;border-radius:8px;object-fit:cover;border:1px solid var(--border);cursor:pointer;display:block}
+@media(max-width:700px){.ideas-form-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -236,6 +266,7 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
   <div class="tab active" onclick="switchTab('table',this)">📋 Tableau</div>
   <div class="tab" onclick="switchTab('calendar',this)">📅 Calendrier</div>
   <div class="tab" onclick="switchTab('stats',this)">📊 Statistiques & KPI</div>
+  <div class="tab" onclick="switchTab('ideas',this)">💡 Idées de contenu</div>
 </div>
 
 <!-- TABLE -->
@@ -433,6 +464,138 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
       <div class="chart-card"><h3>Répartition par thème</h3><div id="theme-bars"></div></div>
       <div class="chart-card"><h3>Publications par responsable</h3><div class="resp-grid" id="resp-grid"></div></div>
     </div>
+  </div>
+</div>
+
+<!-- IDEAS -->
+<div id="view-ideas" style="display:none">
+  <div class="ideas-view">
+
+    <!-- HEADER : formulaire ajout -->
+    <div class="ideas-form-card">
+      <div class="ideas-form-header">
+        <span class="ideas-form-icon">💡</span>
+        <div>
+          <div class="ideas-form-title">Déposer une idée de contenu</div>
+          <div class="ideas-form-sub">Proposez une idée, elle sera ajoutée au tableau pour être planifiée.</div>
+        </div>
+      </div>
+
+      <div class="ideas-form-grid">
+        <!-- Ligne 1 -->
+        <div class="form-group">
+          <label>Catégorie *</label>
+          <select id="idea-cat">
+            <option value="conseil">💬 Conseils & pédagogie</option>
+            <option value="offre">🚗 Offre & service</option>
+            <option value="actu">🎬 Actu & coulisse</option>
+            <option value="temoignage">⭐ Témoignage client</option>
+            <option value="jeu">🎮 Jeu</option>
+            <option value="prevention">⚠️ Prévention & sensibilisation</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date souhaitée</label>
+          <input id="idea-date" type="date">
+        </div>
+
+        <!-- Ligne 2 : réseaux -->
+        <div class="form-group" style="grid-column:1/-1">
+          <label>Réseau(x) social * <span style="font-size:10px;color:var(--text2);font-weight:400">(plusieurs possibles)</span></label>
+          <div class="ideas-net-group">
+            <label class="idea-net-pill" data-net="facebook">
+              <input type="checkbox" value="facebook" class="idea-net-cb" onchange="toggleNetPill(this)">
+              <span>👤 Facebook</span>
+            </label>
+            <label class="idea-net-pill" data-net="instagram">
+              <input type="checkbox" value="instagram" class="idea-net-cb" onchange="toggleNetPill(this)">
+              <span>📸 Instagram</span>
+            </label>
+            <label class="idea-net-pill" data-net="linkedin">
+              <input type="checkbox" value="linkedin" class="idea-net-cb" onchange="toggleNetPill(this)">
+              <span>💼 LinkedIn</span>
+            </label>
+            <label class="idea-net-pill" data-net="tiktok">
+              <input type="checkbox" value="tiktok" class="idea-net-cb" onchange="toggleNetPill(this)">
+              <span>🎵 TikTok</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Ligne 3 -->
+        <div class="form-group" style="grid-column:1/-1">
+          <label>Description de l'idée *</label>
+          <textarea id="idea-desc" rows="3" placeholder="Décrivez l'idée de contenu : sujet, angle, format envisagé…"></textarea>
+        </div>
+        <div class="form-group" style="grid-column:1/-1">
+          <label>Objectif</label>
+          <textarea id="idea-obj" rows="2" placeholder="Ex : augmenter la notoriété, générer des leads, fidéliser la communauté…"></textarea>
+        </div>
+      </div>
+
+      <div class="ideas-form-actions">
+        <span id="idea-feedback" style="font-size:12px;color:var(--green)"></span>
+        <button class="btn btn-primary" style="padding:9px 22px;font-size:13px" onclick="submitIdea()">💡 Déposer l'idée</button>
+      </div>
+    </div>
+
+    <!-- TABLEAU des idées -->
+    <div class="ideas-table-section">
+      <div class="ideas-table-header">
+        <div class="ideas-table-title">📋 Idées déposées <span id="ideas-count" class="ideas-count-badge">0</span></div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <select id="idea-filter-cat" onchange="renderIdeas()" style="padding:5px 9px;border:1px solid var(--border);border-radius:var(--radius);font-size:12px;font-family:inherit;background:var(--bg);color:var(--text)">
+            <option value="">Toutes les catégories</option>
+            <option value="conseil">💬 Conseils & pédagogie</option>
+            <option value="offre">🚗 Offre & service</option>
+            <option value="actu">🎬 Actu & coulisse</option>
+            <option value="temoignage">⭐ Témoignage client</option>
+            <option value="jeu">🎮 Jeu</option>
+            <option value="prevention">⚠️ Prévention</option>
+          </select>
+          <select id="idea-filter-net" onchange="renderIdeas()" style="padding:5px 9px;border:1px solid var(--border);border-radius:var(--radius);font-size:12px;font-family:inherit;background:var(--bg);color:var(--text)">
+            <option value="">Tous les réseaux</option>
+            <option value="facebook">👤 Facebook</option>
+            <option value="instagram">📸 Instagram</option>
+            <option value="linkedin">💼 LinkedIn</option>
+            <option value="tiktok">🎵 TikTok</option>
+          </select>
+          <select id="idea-filter-statut" onchange="renderIdeas()" style="padding:5px 9px;border:1px solid var(--border);border-radius:var(--radius);font-size:12px;font-family:inherit;background:var(--bg);color:var(--text)">
+            <option value="">Tous les statuts</option>
+            <option value="idee">💡 Idée</option>
+            <option value="en_cours">🔄 En cours</option>
+            <option value="publie">✅ Publié</option>
+          </select>
+          <select id="idea-sort" onchange="renderIdeas()" style="padding:5px 9px;border:1px solid var(--border);border-radius:var(--radius);font-size:12px;font-family:inherit;background:var(--bg);color:var(--text)">
+            <option value="date">Trier par date</option>
+            <option value="cat">Trier par catégorie</option>
+            <option value="added">Trier par ajout</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="ideas-table">
+          <thead><tr>
+            <th style="width:110px">Date</th>
+            <th style="width:150px">Catégorie</th>
+            <th style="width:160px">Réseau(x)</th>
+            <th>Idée de contenu</th>
+            <th style="width:180px">Objectif</th>
+            <th style="width:130px">Statut</th>
+            <th style="width:100px">Aperçu visuel</th>
+            <th style="width:50px"></th>
+          </tr></thead>
+          <tbody id="ideas-body"></tbody>
+        </table>
+      </div>
+      <div id="ideas-empty" class="empty-state" style="display:none">
+        <div style="font-size:40px;margin-bottom:12px">💡</div>
+        <div style="font-weight:600;margin-bottom:6px">Aucune idée déposée</div>
+        <div style="font-size:12px">Utilisez le formulaire ci-dessus pour proposer votre première idée de contenu.</div>
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -1315,8 +1478,190 @@ function switchTab(name,el){
   document.getElementById('view-table').style.display=name==='table'?'block':'none';
   document.getElementById('view-calendar').style.display=name==='calendar'?'block':'none';
   document.getElementById('view-stats').style.display=name==='stats'?'block':'none';
+  document.getElementById('view-ideas').style.display=name==='ideas'?'block':'none';
   if(name==='calendar')renderCalendar();
   if(name==='stats')renderStats();
+  if(name==='ideas')renderIdeas();
+}
+
+// ══════════════════════════════════════════════════
+//  IDEAS — données & sauvegarde
+// ══════════════════════════════════════════════════
+let ideasData = JSON.parse(localStorage.getItem('ideas_data') || '[]');
+
+function saveIdeas(){
+  localStorage.setItem('ideas_data', JSON.stringify(ideasData));
+  // Sync Google Sheets si connecté
+  if(SCRIPT_URL){
+    const rows = ideasData.map(idea => [
+      idea.id, idea.date||'', idea.cat||'', (idea.nets||[]).join(','),
+      idea.desc||'', idea.obj||'', idea.image||'', idea.addedAt||''
+    ]);
+    const payload = {
+      sheet:'idees',
+      headers:['id','date','categorie','reseaux','description','objectif','image','ajoute_le'],
+      rows
+    };
+    fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'write',...payload})}).catch(()=>{});
+  }
+}
+
+// ── Constantes catégories ──
+const IDEA_CATS = {
+  conseil:    {label:'Conseils & pédagogie', icon:'💬', bg:'#E1F5EE', color:'#085041'},
+  offre:      {label:'Offre & service',       icon:'🚗', bg:'#E6F1FB', color:'#0C447C'},
+  actu:       {label:'Actu & coulisse',        icon:'🎬', bg:'#FAEEDA', color:'#633806'},
+  temoignage: {label:'Témoignage client',      icon:'⭐', bg:'#FBEAF0', color:'#72243E'},
+  jeu:        {label:'Jeu',                    icon:'🎮', bg:'#EEEDFE', color:'#3C3489'},
+  prevention: {label:'Prévention',             icon:'⚠️', bg:'#FDE8E8', color:'#7B1C1C'},
+};
+const IDEA_NETS = {
+  facebook: {icon:'👤', bg:'#E8EAF6', color:'#283593'},
+  instagram:{icon:'📸', bg:'#FCE4EC', color:'#C2185B'},
+  linkedin: {icon:'💼', bg:'#E3F2FD', color:'#1565C0'},
+  tiktok:   {icon:'🎵', bg:'#F3E5F5', color:'#6A1B9A'},
+};
+
+// ── Toggle pill réseau (via onchange sur checkbox) ──
+function toggleNetPill(cb){
+  cb.closest('.idea-net-pill').classList.toggle('selected', cb.checked);
+}
+
+// ── Soumettre une idée ──
+function submitIdea(){
+  const desc = document.getElementById('idea-desc').value.trim();
+  if(!desc){
+    const fb=document.getElementById('idea-feedback');
+    fb.textContent='⚠ La description est obligatoire.';fb.style.color='var(--coral)';
+    setTimeout(()=>fb.textContent='',3000); return;
+  }
+  const nets = [...document.querySelectorAll('.idea-net-cb:checked')].map(c=>c.value);
+  if(!nets.length){
+    const fb=document.getElementById('idea-feedback');
+    fb.textContent='⚠ Sélectionnez au moins un réseau.';fb.style.color='var(--coral)';
+    setTimeout(()=>fb.textContent='',3000); return;
+  }
+  const idea = {
+    id: Date.now(),
+    date: document.getElementById('idea-date').value || '',
+    cat:  document.getElementById('idea-cat').value,
+    nets,
+    desc,
+    obj:  document.getElementById('idea-obj').value.trim(),
+    statut: 'idee',
+    image:'',
+    addedAt: new Date().toISOString().slice(0,10)
+  };
+  ideasData.unshift(idea);
+  saveIdeas();
+  // Reset form
+  document.getElementById('idea-date').value='';
+  document.getElementById('idea-cat').value='conseil';
+  document.getElementById('idea-desc').value='';
+  document.getElementById('idea-obj').value='';
+  document.querySelectorAll('.idea-net-pill').forEach(p=>{
+    p.classList.remove('selected');
+    p.querySelector('input').checked=false;
+  });
+  const fb=document.getElementById('idea-feedback');
+  fb.style.color='var(--green)';fb.textContent='✅ Idée déposée avec succès !';
+  setTimeout(()=>fb.textContent='',3000);
+  renderIdeas();
+}
+
+// ── Statuts ──
+const IDEA_STATUTS = {
+  idee:     {label:'💡 Idée',     bg:'#FFF9C4',color:'#7B6000'},
+  en_cours: {label:'🔄 En cours', bg:'#E3F2FD',color:'#0C447C'},
+  publie:   {label:'✅ Publié',   bg:'#E8F5E9',color:'#1B5E20'},
+};
+
+function changeIdeaStatut(id, val){
+  const idx=ideasData.findIndex(i=>i.id===id);
+  if(idx>-1){ideasData[idx].statut=val;saveIdeas();renderIdeas();}
+}
+
+// ── Rendre le tableau ──
+function renderIdeas(){
+  const filterCat    = document.getElementById('idea-filter-cat')?.value||'';
+  const filterNet    = document.getElementById('idea-filter-net')?.value||'';
+  const filterStatut = document.getElementById('idea-filter-statut')?.value||'';
+  const sortBy       = document.getElementById('idea-sort')?.value||'date';
+
+  let list = [...ideasData];
+  if(filterCat)    list=list.filter(i=>i.cat===filterCat);
+  if(filterNet)    list=list.filter(i=>(i.nets||[]).includes(filterNet));
+  if(filterStatut) list=list.filter(i=>(i.statut||'idee')===filterStatut);
+
+  list.sort((a,b)=>{
+    if(sortBy==='date') return (b.date||'0').localeCompare(a.date||'0');
+    if(sortBy==='cat')  return (a.cat||'').localeCompare(b.cat||'');
+    return b.id - a.id;
+  });
+
+  document.getElementById('ideas-count').textContent = ideasData.length;
+  const empty = document.getElementById('ideas-empty');
+  const wrap  = document.getElementById('ideas-table').parentElement;
+
+  if(!list.length){
+    empty.style.display='block'; wrap.style.display='none'; return;
+  }
+  empty.style.display='none'; wrap.style.display='';
+
+  document.getElementById('ideas-body').innerHTML = list.map(idea=>{
+    const cat    = IDEA_CATS[idea.cat]||{label:idea.cat,icon:'',bg:'#eee',color:'#333'};
+    const statut = IDEA_STATUTS[idea.statut||'idee'];
+    const nets   = (idea.nets||[]).map(n=>{
+      const nm=IDEA_NETS[n]||{icon:'',bg:'#eee',color:'#333'};
+      return `<span class="idea-net-badge" style="background:${nm.bg};color:${nm.color}">${nm.icon} ${n}</span>`;
+    }).join('');
+    const dateStr = idea.date ? fmtDate(idea.date) : '<span style="color:var(--text2)">—</span>';
+
+    // Select statut inline
+    const statutSelect = `<select class="idea-statut-select" data-statut="${idea.statut||'idee'}"
+      style="border:none;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;
+             background:${statut.bg};color:${statut.color};outline:none;font-family:inherit"
+      onchange="changeIdeaStatut(${idea.id},this.value);this.style.background=IDEA_STATUTS[this.value].bg;this.style.color=IDEA_STATUTS[this.value].color">
+      <option value="idee"     ${(idea.statut||'idee')==='idee'    ?'selected':''}>💡 Idée</option>
+      <option value="en_cours" ${(idea.statut||'')==='en_cours'?'selected':''}>🔄 En cours</option>
+      <option value="publie"   ${(idea.statut||'')==='publie'  ?'selected':''}>✅ Publié</option>
+    </select>`;
+
+    const visualCell = idea.image
+      ? `<img class="idea-visual-img" src="${esc(idea.image)}" onclick="document.getElementById('img-idea-${idea.id}').click()" title="Changer l'image">
+         <input type="file" accept="image/*" style="display:none" id="img-idea-${idea.id}" onchange="ideaImgChange(this,${idea.id})">`
+      : `<label class="idea-visual-upload" for="img-idea-${idea.id}" title="Ajouter un aperçu">
+           <span style="font-size:18px">🖼</span><span>Aperçu</span>
+         </label>
+         <input type="file" accept="image/*" style="display:none" id="img-idea-${idea.id}" onchange="ideaImgChange(this,${idea.id})">`;
+
+    return`<tr>
+      <td style="white-space:nowrap;font-size:12px;color:var(--text2)">${dateStr}</td>
+      <td><span class="idea-cat-badge" style="background:${cat.bg};color:${cat.color}">${cat.icon} ${cat.label}</span></td>
+      <td><div class="idea-nets">${nets}</div></td>
+      <td><div class="idea-desc-cell">${esc(idea.desc)}</div></td>
+      <td><div class="idea-obj-cell">${idea.obj?esc(idea.obj):'—'}</div></td>
+      <td>${statutSelect}</td>
+      <td class="idea-visual-cell">${visualCell}</td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteIdea(${idea.id})" title="Supprimer">×</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function deleteIdea(id){
+  if(!confirm('Supprimer cette idée ?'))return;
+  ideasData=ideasData.filter(i=>i.id!==id);
+  saveIdeas(); renderIdeas();
+}
+
+function ideaImgChange(input,id){
+  const file=input.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const idx=ideasData.findIndex(i=>i.id===id);
+    if(idx>-1){ideasData[idx].image=e.target.result;saveIdeas();renderIdeas();}
+  };
+  reader.readAsDataURL(file);
 }
 
 // ══════════════════════════════════════════════════
