@@ -1613,7 +1613,6 @@ async function changeIdeaStatut(id, val){
       };
       data.push(entry);
       save().then(()=>{
-        // Notification visuelle discrète
         const fb = document.createElement('div');
         fb.textContent = '✅ Idée transférée dans le Tableau !';
         Object.assign(fb.style, {
@@ -1626,7 +1625,13 @@ async function changeIdeaStatut(id, val){
         setTimeout(()=>{fb.style.opacity='0';setTimeout(()=>fb.remove(),400);},3000);
       });
     }
+    // Supprimer l'idée du tableau idées
+    ideasData = ideasData.filter(i => i.id !== id);
+    await saveIdeas();
+    renderIdeas();
+    return;
   }
+  await saveIdeas();
   renderIdeas();
 }
 
