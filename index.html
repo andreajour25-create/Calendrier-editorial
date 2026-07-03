@@ -930,28 +930,40 @@ function setSyncStatus(state, msg) {
 async function loadAll() {
   if (!SCRIPT_URL) {
     setSyncStatus('err', 'Non connecté — cliquez sur "Configurer la connexion"');
-    // Fallback to localStorage for offline work
     data = normalizeDates(JSON.parse(localStorage.getItem('edito_data_offline') || '[]'));
     importedStats = normalizeDates(JSON.parse(localStorage.getItem('kpi_imported_offline') || '[]'));
+    ideasData = JSON.parse(localStorage.getItem('ideas_data_offline') || '[]');
     if (!data.length) data = DEFAULT_DATA();
     renderTable(); updateImportedCount();
+    if (currentTab === 'ideas') renderIdeas();
     return;
   }
   setSyncStatus('loading', 'Chargement des données…');
   try {
-    const [edito, kpi] = await Promise.all([gsRead('edito'), gsRead('kpi')]);
+    const [edito, kpi, idees] = await Promise.all([gsRead('edito'), gsRead('kpi'), gsRead('idees').catch(()=>[])]);
     data = normalizeDates(edito.length ? edito : DEFAULT_DATA());
     importedStats = normalizeDates(kpi);
+    // Normaliser les idées : nets peut être une string "a,b" depuis Sheets
+    ideasData = (idees||[]).map(i=>({
+      ...i,
+      nets: Array.isArray(i.nets) ? i.nets : (i.nets||'').split(',').filter(Boolean),
+      statut: i.statut||'idee',
+      id: Number(i.id)||Date.now(),
+    }));
+    try { localStorage.setItem('ideas_data_offline', JSON.stringify(ideasData)); } catch(e){}
     renderTable(); updateImportedCount();
     if (currentTab === 'calendar') renderCalendar();
     if (currentTab === 'stats') renderStats();
+    if (currentTab === 'ideas') renderIdeas();
     setSyncStatus('ok', 'Synchronisé — ' + new Date().toLocaleTimeString('fr-FR'));
   } catch(e) {
     setSyncStatus('err', 'Erreur : ' + e.message + ' — Données locales utilisées');
     data = normalizeDates(JSON.parse(localStorage.getItem('edito_data_offline') || '[]'));
     importedStats = normalizeDates(JSON.parse(localStorage.getItem('kpi_imported_offline') || '[]'));
+    ideasData = JSON.parse(localStorage.getItem('ideas_data_offline') || '[]');
     if (!data.length) data = DEFAULT_DATA();
     renderTable(); updateImportedCount();
+    if (currentTab === 'ideas') renderIdeas();
   }
 }
 
@@ -1481,28 +1493,23 @@ function switchTab(name,el){
   document.getElementById('view-ideas').style.display=name==='ideas'?'block':'none';
   if(name==='calendar')renderCalendar();
   if(name==='stats')renderStats();
-  if(name==='ideas')renderIdeas();
+  if(name==='ideas'){ renderIdeas(); }
 }
 
 // ══════════════════════════════════════════════════
 //  IDEAS — données & sauvegarde
 // ══════════════════════════════════════════════════
-let ideasData = JSON.parse(localStorage.getItem('ideas_data') || '[]');
+let ideasData = JSON.parse(localStorage.getItem('ideas_data_offline') || '[]');
 
-function saveIdeas(){
-  localStorage.setItem('ideas_data', JSON.stringify(ideasData));
-  // Sync Google Sheets si connecté
-  if(SCRIPT_URL){
-    const rows = ideasData.map(idea => [
-      idea.id, idea.date||'', idea.cat||'', (idea.nets||[]).join(','),
-      idea.desc||'', idea.obj||'', idea.image||'', idea.addedAt||''
-    ]);
-    const payload = {
-      sheet:'idees',
-      headers:['id','date','categorie','reseaux','description','objectif','image','ajoute_le'],
-      rows
-    };
-    fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'write',...payload})}).catch(()=>{});
+async function saveIdeas(){
+  try { localStorage.setItem('ideas_data_offline', JSON.stringify(ideasData)); } catch(e) {}
+  if(!SCRIPT_URL) return;
+  setSyncStatus('loading', 'Sauvegarde idées…');
+  try {
+    await gsWriteAll('idees', ideasData);
+    setSyncStatus('ok', 'Idées sauvegardées — ' + new Date().toLocaleTimeString('fr-FR'));
+  } catch(e) {
+    setSyncStatus('err', 'Erreur idées : ' + e.message);
   }
 }
 
@@ -1528,7 +1535,7 @@ function toggleNetPill(cb){
 }
 
 // ── Soumettre une idée ──
-function submitIdea(){
+async function submitIdea(){
   const desc = document.getElementById('idea-desc').value.trim();
   if(!desc){
     const fb=document.getElementById('idea-feedback');
@@ -1553,7 +1560,7 @@ function submitIdea(){
     addedAt: new Date().toISOString().slice(0,10)
   };
   ideasData.unshift(idea);
-  saveIdeas();
+  await saveIdeas();
   // Reset form
   document.getElementById('idea-date').value='';
   document.getElementById('idea-cat').value='conseil';
@@ -1576,9 +1583,51 @@ const IDEA_STATUTS = {
   publie:   {label:'✅ Publié',   bg:'#E8F5E9',color:'#1B5E20'},
 };
 
-function changeIdeaStatut(id, val){
-  const idx=ideasData.findIndex(i=>i.id===id);
-  if(idx>-1){ideasData[idx].statut=val;saveIdeas();renderIdeas();}
+async function changeIdeaStatut(id, val){
+  const idx = ideasData.findIndex(i=>i.id===id);
+  if(idx === -1) return;
+  const idea = ideasData[idx];
+  const prev = idea.statut || 'idee';
+  idea.statut = val;
+  await saveIdeas();
+
+  // ── Passage à "En cours" → création automatique dans le Tableau ──
+  if(val === 'en_cours' && prev === 'idee'){
+    const alreadyExists = data.some(d => d._fromIdea === id);
+    if(!alreadyExists){
+      const entry = {
+        id: Date.now(),
+        _fromIdea: id,                         // lien pour éviter les doublons
+        event: idea.desc,                      // description de l'idée → titre du post
+        date: idea.date || '',
+        theme: idea.cat || 'conseil',          // même catégorie
+        reseau: idea.nets || [],               // même(s) réseau(x)
+        text: idea.obj || '',                  // objectif → champ texte
+        comment: '',
+        storie: false,
+        responsable: [],
+        statut: 'creer',                       // statut créa : "À créer"
+        statut_final: '',
+        canva: '',
+        image: idea.image || '',
+      };
+      data.push(entry);
+      save().then(()=>{
+        // Notification visuelle discrète
+        const fb = document.createElement('div');
+        fb.textContent = '✅ Idée transférée dans le Tableau !';
+        Object.assign(fb.style, {
+          position:'fixed',bottom:'24px',right:'24px',zIndex:'9999',
+          background:'#1D9E75',color:'#fff',padding:'10px 18px',
+          borderRadius:'10px',fontSize:'13px',fontWeight:'600',
+          boxShadow:'0 4px 16px rgba(0,0,0,.15)',transition:'opacity .4s'
+        });
+        document.body.appendChild(fb);
+        setTimeout(()=>{fb.style.opacity='0';setTimeout(()=>fb.remove(),400);},3000);
+      });
+    }
+  }
+  renderIdeas();
 }
 
 // ── Rendre le tableau ──
@@ -1648,18 +1697,18 @@ function renderIdeas(){
   }).join('');
 }
 
-function deleteIdea(id){
+async function deleteIdea(id){
   if(!confirm('Supprimer cette idée ?'))return;
   ideasData=ideasData.filter(i=>i.id!==id);
-  saveIdeas(); renderIdeas();
+  await saveIdeas(); renderIdeas();
 }
 
 function ideaImgChange(input,id){
   const file=input.files[0]; if(!file)return;
   const reader=new FileReader();
-  reader.onload=e=>{
+  reader.onload=async e=>{
     const idx=ideasData.findIndex(i=>i.id===id);
-    if(idx>-1){ideasData[idx].image=e.target.result;saveIdeas();renderIdeas();}
+    if(idx>-1){ideasData[idx].image=e.target.result; await saveIdeas(); renderIdeas();}
   };
   reader.readAsDataURL(file);
 }
