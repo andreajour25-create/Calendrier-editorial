@@ -102,7 +102,6 @@ tr:hover td{background:var(--bg2)}
 .pill.p-ig.active{background:#fce4ec;color:#c2185b;border-color:#c2185b}
 .pill.p-li.active{background:#e3f2fd;color:#1565c0;border-color:#1565c0}
 .pill.p-fb.active{background:#e8eaf6;color:#283593;border-color:#283593}
-.pill.p-tt.active{background:#f3e5f5;color:#6a1b9a;border-color:#6a1b9a}
 .net-counters{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
 .net-counter{border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.07);background:var(--bg)}
 .nc-header{display:flex;align-items:center;gap:10px;padding:14px 18px 12px}
@@ -188,16 +187,12 @@ tr:hover td{background:var(--bg2)}
 .img-upload-zone{border:2px dashed var(--border);border-radius:var(--radius);padding:16px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
 .img-upload-zone:hover,.img-upload-zone.drag{border-color:var(--blue);background:#f0f7ff}
 .img-preview-thumb{width:100%;max-height:180px;object-fit:contain;border-radius:var(--radius);border:1px solid var(--border);display:block;margin-top:8px}
-
-/* ── Sync status bar ── */
 .sync-bar{display:flex;align-items:center;gap:8px;padding:6px 20px;background:var(--bg);border-bottom:1px solid var(--border);font-size:11px;color:var(--text2)}
 .sync-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
 .sync-dot.ok{background:#1D9E75}.sync-dot.err{background:#D85A30}.sync-dot.loading{background:#BA7517;animation:pulse 1s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 .sync-bar a{color:var(--blue);text-decoration:none;font-size:11px}
 .sync-bar a:hover{text-decoration:underline}
-
-/* ── Setup banner ── */
 .setup-banner{background:#fff8e1;border:1px solid #ffe082;border-radius:var(--radius-lg);padding:20px;margin:20px;font-size:13px;line-height:1.7}
 .setup-banner h2{font-size:15px;font-weight:700;margin-bottom:12px;color:#5d4037}
 .setup-banner code{background:#fff3cd;padding:2px 6px;border-radius:4px;font-family:monospace;font-size:12px;word-break:break-all}
@@ -206,11 +201,9 @@ tr:hover td{background:var(--bg2)}
 .setup-input-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .setup-input-row input{flex:1;min-width:280px;border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;font-size:13px;font-family:inherit;color:var(--text);background:var(--bg);outline:none}
 .setup-input-row input:focus{border-color:var(--blue)}
-
 @media(max-width:900px){.kpi-cards,.ct-grid{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:1}.import-manual-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.kpi-cards,.ct-grid{grid-template-columns:1fr}}
 input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
-
 /* ── IDEAS ── */
 .ideas-view{padding:20px;max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
 .ideas-form-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)}
@@ -232,10 +225,12 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
 .ideas-table-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:10px}
 .ideas-table-title{font-size:14px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px}
 .ideas-count-badge{background:var(--blue);color:#fff;border-radius:12px;padding:2px 9px;font-size:11px;font-weight:700}
-.idea-nets{display:flex;gap:4px;flex-wrap:wrap}
-.idea-net-badge{padding:2px 7px;border-radius:12px;font-size:10px;font-weight:600;white-space:nowrap}
+/* ── FIX 1: icône réseau seule, sans texte ── */
+.idea-nets{display:flex;gap:3px;flex-wrap:wrap}
+.idea-net-badge{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:15px;cursor:default}
 .idea-desc-cell{font-size:12px;color:var(--text);line-height:1.5}
 .idea-obj-cell{font-size:11px;color:var(--text2);line-height:1.5;font-style:italic}
+.idea-cat-badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:500;white-space:nowrap}
 .idea-visual-upload{width:72px;height:56px;border:2px dashed var(--border);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-size:9px;color:var(--text2);gap:2px;transition:border-color .15s;background:var(--bg2);text-align:center}
 .idea-visual-upload:hover{border-color:var(--blue);color:var(--blue)}
 .idea-visual-img{width:72px;height:56px;border-radius:8px;object-fit:cover;border:1px solid var(--border);cursor:pointer;display:block}
@@ -244,7 +239,6 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
 </head>
 <body>
 <div class="app">
-
 <div class="topbar">
   <div class="logo">CE</div>
   <h1>Calendrier Éditorial</h1>
@@ -252,16 +246,11 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
   <button class="btn" onclick="loadAll()" title="Recharger les données">🔄 Sync</button>
   <button class="btn btn-primary" onclick="openModal()">+ Nouvelle publication</button>
 </div>
-
-<!-- Sync status -->
 <div class="sync-bar" id="sync-bar">
   <div class="sync-dot loading" id="sync-dot"></div>
   <span id="sync-msg">Connexion à Google Sheets…</span>
-  <span style="margin-left:auto">
-    <a href="#" onclick="openSetup();return false">⚙ Configurer la connexion</a>
-  </span>
+  <span style="margin-left:auto"><a href="#" onclick="openSetup();return false">⚙ Configurer la connexion</a></span>
 </div>
-
 <div class="tabs">
   <div class="tab active" onclick="switchTab('table',this)">📋 Tableau</div>
   <div class="tab" onclick="switchTab('calendar',this)">📅 Calendrier</div>
@@ -328,10 +317,7 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
 <div id="view-calendar" style="display:none">
   <div class="cal-view">
     <div class="cal-header">
-      <div class="cal-nav">
-        <button onclick="prevMonth()">‹</button>
-        <button onclick="nextMonth()">›</button>
-      </div>
+      <div class="cal-nav"><button onclick="prevMonth()">‹</button><button onclick="nextMonth()">›</button></div>
       <span class="cal-title" id="cal-title"></span>
       <button class="btn" onclick="goToday()">Aujourd'hui</button>
     </div>
@@ -339,7 +325,7 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
   </div>
 </div>
 
-<!-- STATS / KPI -->
+<!-- STATS -->
 <div id="view-stats" style="display:none">
   <div class="kpi-filter-bar">
     <label>Plateforme :</label>
@@ -470,8 +456,6 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
 <!-- IDEAS -->
 <div id="view-ideas" style="display:none">
   <div class="ideas-view">
-
-    <!-- HEADER : formulaire ajout -->
     <div class="ideas-form-card">
       <div class="ideas-form-header">
         <span class="ideas-form-icon">💡</span>
@@ -480,9 +464,7 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
           <div class="ideas-form-sub">Proposez une idée, elle sera ajoutée au tableau pour être planifiée.</div>
         </div>
       </div>
-
       <div class="ideas-form-grid">
-        <!-- Ligne 1 -->
         <div class="form-group">
           <label>Catégorie *</label>
           <select id="idea-cat">
@@ -498,31 +480,15 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
           <label>Date souhaitée</label>
           <input id="idea-date" type="date">
         </div>
-
-        <!-- Ligne 2 : réseaux -->
         <div class="form-group" style="grid-column:1/-1">
           <label>Réseau(x) social * <span style="font-size:10px;color:var(--text2);font-weight:400">(plusieurs possibles)</span></label>
           <div class="ideas-net-group">
-            <label class="idea-net-pill" data-net="facebook">
-              <input type="checkbox" value="facebook" class="idea-net-cb" onchange="toggleNetPill(this)">
-              <span>👤 Facebook</span>
-            </label>
-            <label class="idea-net-pill" data-net="instagram">
-              <input type="checkbox" value="instagram" class="idea-net-cb" onchange="toggleNetPill(this)">
-              <span>📸 Instagram</span>
-            </label>
-            <label class="idea-net-pill" data-net="linkedin">
-              <input type="checkbox" value="linkedin" class="idea-net-cb" onchange="toggleNetPill(this)">
-              <span>💼 LinkedIn</span>
-            </label>
-            <label class="idea-net-pill" data-net="tiktok">
-              <input type="checkbox" value="tiktok" class="idea-net-cb" onchange="toggleNetPill(this)">
-              <span>🎵 TikTok</span>
-            </label>
+            <label class="idea-net-pill" data-net="facebook"><input type="checkbox" value="facebook" class="idea-net-cb" onchange="toggleNetPill(this)"><span>👤 Facebook</span></label>
+            <label class="idea-net-pill" data-net="instagram"><input type="checkbox" value="instagram" class="idea-net-cb" onchange="toggleNetPill(this)"><span>📸 Instagram</span></label>
+            <label class="idea-net-pill" data-net="linkedin"><input type="checkbox" value="linkedin" class="idea-net-cb" onchange="toggleNetPill(this)"><span>💼 LinkedIn</span></label>
+            <label class="idea-net-pill" data-net="tiktok"><input type="checkbox" value="tiktok" class="idea-net-cb" onchange="toggleNetPill(this)"><span>🎵 TikTok</span></label>
           </div>
         </div>
-
-        <!-- Ligne 3 -->
         <div class="form-group" style="grid-column:1/-1">
           <label>Description de l'idée *</label>
           <textarea id="idea-desc" rows="3" placeholder="Décrivez l'idée de contenu : sujet, angle, format envisagé…"></textarea>
@@ -532,14 +498,11 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
           <textarea id="idea-obj" rows="2" placeholder="Ex : augmenter la notoriété, générer des leads, fidéliser la communauté…"></textarea>
         </div>
       </div>
-
       <div class="ideas-form-actions">
         <span id="idea-feedback" style="font-size:12px;color:var(--green)"></span>
         <button class="btn btn-primary" style="padding:9px 22px;font-size:13px" onclick="submitIdea()">💡 Déposer l'idée</button>
       </div>
     </div>
-
-    <!-- TABLEAU des idées -->
     <div class="ideas-table-section">
       <div class="ideas-table-header">
         <div class="ideas-table-title">📋 Idées déposées <span id="ideas-count" class="ideas-count-badge">0</span></div>
@@ -573,17 +536,16 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
           </select>
         </div>
       </div>
-
       <div class="table-wrap">
         <table id="ideas-table">
           <thead><tr>
             <th style="width:110px">Date</th>
             <th style="width:150px">Catégorie</th>
-            <th style="width:160px">Réseau(x)</th>
+            <th style="width:120px">Réseau(x)</th>
             <th>Idée de contenu</th>
             <th style="width:180px">Objectif</th>
             <th style="width:130px">Statut</th>
-            <th style="width:100px">Aperçu visuel</th>
+            <th style="width:100px">Aperçu</th>
             <th style="width:50px"></th>
           </tr></thead>
           <tbody id="ideas-body"></tbody>
@@ -595,13 +557,11 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
         <div style="font-size:12px">Utilisez le formulaire ci-dessus pour proposer votre première idée de contenu.</div>
       </div>
     </div>
-
   </div>
 </div>
-
 </div><!-- /.app -->
 
-<!-- MODAL édition -->
+<!-- MODAL publication -->
 <div class="modal-overlay" id="modal">
   <div class="modal">
     <button class="close-btn" onclick="closeModal()">×</button>
@@ -682,7 +642,7 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
   </div>
 </div>
 
-<!-- MODAL configuration Google Sheets -->
+<!-- MODAL setup -->
 <div class="modal-overlay" id="setup-modal">
   <div class="modal" style="max-width:780px">
     <button class="close-btn" onclick="document.getElementById('setup-modal').classList.remove('open')">×</button>
@@ -690,7 +650,7 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
     <div class="setup-banner">
       <h2>📋 Guide de configuration en 5 étapes</h2>
       <ol>
-        <li><strong>Créez un Google Sheet</strong> — allez sur <a href="https://sheets.google.com" target="_blank">sheets.google.com</a> et créez un nouveau classeur. Nommez les deux feuilles : <code>edito</code> et <code>kpi</code></li>
+        <li><strong>Créez un Google Sheet</strong> — allez sur <a href="https://sheets.google.com" target="_blank">sheets.google.com</a>. Nommez les feuilles : <code>edito</code>, <code>kpi</code> et <code>idees</code></li>
         <li><strong>Ouvrez Apps Script</strong> — dans le Sheet : <em>Extensions → Apps Script</em></li>
         <li><strong>Copiez ce code Apps Script</strong> dans l'éditeur et cliquez <em>Enregistrer</em> :<br>
           <div style="margin-top:8px">
@@ -698,37 +658,31 @@ input[type=checkbox]{cursor:pointer;accent-color:var(--blue)}
             <span id="copy-feedback" style="font-size:11px;color:#1D9E75;margin-left:8px"></span>
           </div>
         </li>
-        <li><strong>Déployez en Web App</strong> — <em>Déployer → Nouveau déploiement</em> → Type : <em>Application Web</em> → Exécuter en tant que : <em>Moi</em> → Accès : <em>Tout le monde</em> → Déployer. Copiez l'URL générée.</li>
+        <li><strong>Déployez en Web App</strong> — <em>Déployer → Nouveau déploiement</em> → Type : <em>Application Web</em> → Exécuter en tant que : <em>Moi</em> → Accès : <em>Tout le monde</em> → Déployer.</li>
         <li><strong>Collez l'URL ci-dessous</strong> et cliquez Connecter :</li>
       </ol>
       <div class="setup-input-row">
-        <input type="url" id="apps-script-url" placeholder="https://script.google.com/macros/s/VOTRE_ID/exec" value="">
+        <input type="url" id="apps-script-url" placeholder="https://script.google.com/macros/s/VOTRE_ID/exec">
         <button class="btn btn-primary" onclick="connectGoogleSheets()">🔗 Connecter</button>
         <button class="btn" onclick="testConnection()">🧪 Tester</button>
       </div>
       <div id="setup-feedback" style="margin-top:10px;font-size:12px"></div>
     </div>
-    <p style="font-size:12px;color:var(--text2);margin-top:8px">
-      💡 Une fois connecté, toutes les modifications sont sauvegardées automatiquement dans Google Sheets et visibles par tous les utilisateurs qui ont ce fichier HTML.
-      L'URL Apps Script est partageable — partagez ce fichier HTML + donnez la même URL à vos 3 utilisateurs.
-    </p>
   </div>
 </div>
 
 <script>
-// ══════════════════════════════════════════════════════════════════
-//  APPS SCRIPT CODE (à copier dans Google Apps Script)
-// ══════════════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════════
+//  APPS SCRIPT
+// ══════════════════════════════════════════════════
 const APPS_SCRIPT_CODE = `
 const SHEET_ID = SpreadsheetApp.getActiveSpreadsheet().getId();
 
 function doGet(e) {
-  const action = e.parameter.action;
   const sheet = e.parameter.sheet || 'edito';
   const ss = SpreadsheetApp.openById(SHEET_ID);
   const ws = ss.getSheetByName(sheet) || ss.insertSheet(sheet);
-
-  if (action === 'read') {
+  if (e.parameter.action === 'read') {
     const rows = ws.getDataRange().getValues();
     if (rows.length <= 1) return json([]);
     const headers = rows[0];
@@ -741,13 +695,13 @@ function doGet(e) {
         }
         obj[h] = val;
       });
-      ['reseau','responsable'].forEach(k => {
+      ['reseau','responsable','nets'].forEach(k => {
         if (obj[k] && typeof obj[k] === 'string') {
           try { obj[k] = JSON.parse(obj[k]); } catch(e) { obj[k] = obj[k] ? [obj[k]] : [] }
         }
       });
       obj.storie = obj.storie === 'true' || obj.storie === true;
-      obj.id = obj.id || Date.now();
+      obj.id = Number(obj.id) || Date.now();
       return obj;
     });
     return json(data);
@@ -760,7 +714,6 @@ function doPost(e) {
   const { action, sheet, data, id } = payload;
   const ss = SpreadsheetApp.openById(SHEET_ID);
   const ws = ss.getSheetByName(sheet) || ss.insertSheet(sheet);
-
   if (action === 'write_all') {
     ws.clearContents();
     if (!data || data.length === 0) return json({ok: true});
@@ -771,254 +724,194 @@ function doPost(e) {
         const v = row[h];
         if (Array.isArray(v)) return JSON.stringify(v);
         if (v === null || v === undefined) return '';
-        return parseDate(v);
+        if (typeof v === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(v)) {
+          const [y,m,d] = v.split('-').map(Number);
+          return new Date(y, m-1, d, 12, 0, 0);
+        }
+        return v;
       }));
     });
     return json({ok: true});
   }
-
-  if (action === 'append') {
-    const rows = ws.getDataRange().getValues();
-    if (rows.length === 0) {
-      const headers = Object.keys(data);
-      ws.appendRow(headers);
-    }
-    const headers = ws.getRange(1,1,1,ws.getLastColumn()).getValues()[0];
-    ws.appendRow(headers.map(h => {
-      const v = data[h];
-      if (Array.isArray(v)) return JSON.stringify(v);
-      if (v === undefined) return '';
-      return parseDate(v);
-    }));
-    return json({ok: true});
-  }
-
   if (action === 'delete') {
     const rows = ws.getDataRange().getValues();
     if (rows.length <= 1) return json({ok: true});
-    const headers = rows[0];
-    const idIdx = headers.indexOf('id');
+    const idIdx = rows[0].indexOf('id');
     for (let i = rows.length - 1; i >= 1; i--) {
-      if (String(rows[i][idIdx]) === String(id)) {
-        ws.deleteRow(i + 1);
-        break;
-      }
+      if (String(rows[i][idIdx]) === String(id)) { ws.deleteRow(i + 1); break; }
     }
     return json({ok: true});
   }
-
   return json({error: 'Unknown action'});
 }
 
-function parseDate(value) {
-  if (typeof value === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(value)) {
-    const [y, m, d] = value.split('-').map(Number);
-    return new Date(y, m - 1, d, 12, 0, 0);
-  }
-  return value;
-}
-
 function json(data) {
-  return ContentService.createTextOutput(JSON.stringify(data))
-    .setMimeType(ContentService.MimeType.JSON);
+  return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
 }
 `;
 
-function copyAppsScript() {
-  navigator.clipboard.writeText(APPS_SCRIPT_CODE.trim()).then(() => {
-    document.getElementById('copy-feedback').textContent = '✅ Copié !';
-    setTimeout(() => document.getElementById('copy-feedback').textContent = '', 3000);
+function copyAppsScript(){
+  navigator.clipboard.writeText(APPS_SCRIPT_CODE.trim()).then(()=>{
+    document.getElementById('copy-feedback').textContent='✅ Copié !';
+    setTimeout(()=>document.getElementById('copy-feedback').textContent='',3000);
   });
 }
 
 // ══════════════════════════════════════════════════
-//  CONFIGURATION STOCKÉE EN localStorage (juste l'URL)
+//  CONFIG
 // ══════════════════════════════════════════════════
 let SCRIPT_URL = localStorage.getItem('gs_script_url') || '';
 
-function openSetup() {
-  document.getElementById('apps-script-url').value = SCRIPT_URL;
-  document.getElementById('setup-modal').classList.add('open');
-}
+function openSetup(){document.getElementById('apps-script-url').value=SCRIPT_URL;document.getElementById('setup-modal').classList.add('open');}
+function setSetupFeedback(msg,color){const el=document.getElementById('setup-feedback');el.textContent=msg;el.style.color=color;}
 
-async function connectGoogleSheets() {
-  const url = document.getElementById('apps-script-url').value.trim();
-  if (!url) { setSetupFeedback('❌ Veuillez entrer une URL', '#D85A30'); return; }
-  setSetupFeedback('🔄 Test de connexion…', '#BA7517');
-  try {
-    const res = await gsRead('edito');
-    SCRIPT_URL = url;
-    localStorage.setItem('gs_script_url', url);
-    setSetupFeedback('✅ Connexion réussie ! ' + res.length + ' entrée(s) trouvée(s).', '#1D9E75');
-    setSyncStatus('ok', 'Connecté à Google Sheets');
+async function connectGoogleSheets(){
+  const url=document.getElementById('apps-script-url').value.trim();
+  if(!url){setSetupFeedback('❌ URL requise','#D85A30');return;}
+  setSetupFeedback('🔄 Test…','#BA7517');
+  try{
+    const res=await gsRead('edito');
+    SCRIPT_URL=url;localStorage.setItem('gs_script_url',url);
+    setSetupFeedback('✅ Connecté ! '+res.length+' entrée(s)','#1D9E75');
+    setSyncStatus('ok','Connecté à Google Sheets');
     document.getElementById('setup-modal').classList.remove('open');
     await loadAll();
-  } catch(e) {
-    setSetupFeedback('❌ Erreur : ' + e.message + ' — Vérifiez l\'URL et les droits de déploiement.', '#D85A30');
-  }
+  }catch(e){setSetupFeedback('❌ '+e.message,'#D85A30');}
 }
 
-async function testConnection() {
-  const url = document.getElementById('apps-script-url').value.trim();
-  if (!url) { setSetupFeedback('❌ Entrez d\'abord une URL', '#D85A30'); return; }
-  const saved = SCRIPT_URL;
-  SCRIPT_URL = url;
-  setSetupFeedback('🔄 Test en cours…', '#BA7517');
-  try {
-    const res = await gsRead('edito');
-    setSetupFeedback('✅ Connexion OK — ' + res.length + ' ligne(s) sur la feuille "edito"', '#1D9E75');
-  } catch(e) {
-    setSetupFeedback('❌ ' + e.message, '#D85A30');
-    SCRIPT_URL = saved;
-  }
-}
-
-function setSetupFeedback(msg, color) {
-  const el = document.getElementById('setup-feedback');
-  el.textContent = msg; el.style.color = color;
+async function testConnection(){
+  const url=document.getElementById('apps-script-url').value.trim();
+  if(!url){setSetupFeedback('❌ URL requise','#D85A30');return;}
+  const saved=SCRIPT_URL;SCRIPT_URL=url;setSetupFeedback('🔄 Test…','#BA7517');
+  try{const res=await gsRead('edito');setSetupFeedback('✅ OK — '+res.length+' ligne(s)','#1D9E75');}
+  catch(e){setSetupFeedback('❌ '+e.message,'#D85A30');SCRIPT_URL=saved;}
 }
 
 // ══════════════════════════════════════════════════
-//  GOOGLE SHEETS API CALLS
+//  GOOGLE SHEETS API
 // ══════════════════════════════════════════════════
-async function gsRead(sheet) {
-  if (!SCRIPT_URL) throw new Error('URL Apps Script non configurée');
-  const url = SCRIPT_URL + '?action=read&sheet=' + sheet + '&t=' + Date.now();
-  const res = await fetch(url, { redirect: 'follow' });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  const json = await res.json();
-  if (json.error) throw new Error(json.error);
-  return json;
+async function gsRead(sheet){
+  if(!SCRIPT_URL)throw new Error('URL non configurée');
+  const res=await fetch(SCRIPT_URL+'?action=read&sheet='+sheet+'&t='+Date.now(),{redirect:'follow'});
+  if(!res.ok)throw new Error('HTTP '+res.status);
+  const j=await res.json();if(j.error)throw new Error(j.error);return j;
 }
-
-async function gsWriteAll(sheet, data) {
-  if (!SCRIPT_URL) throw new Error('URL Apps Script non configurée');
-  const res = await fetch(SCRIPT_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain' },
-    body: JSON.stringify({ action: 'write_all', sheet, data }),
-    redirect: 'follow'
-  });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  return res.json();
-}
-
-async function gsDelete(sheet, id) {
-  if (!SCRIPT_URL) throw new Error('URL Apps Script non configurée');
-  const res = await fetch(SCRIPT_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain' },
-    body: JSON.stringify({ action: 'delete', sheet, id }),
-    redirect: 'follow'
-  });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  return res.json();
+async function gsWriteAll(sheet,data){
+  if(!SCRIPT_URL)throw new Error('URL non configurée');
+  const res=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'write_all',sheet,data}),redirect:'follow'});
+  if(!res.ok)throw new Error('HTTP '+res.status);return res.json();
 }
 
 // ══════════════════════════════════════════════════
 //  SYNC STATUS
 // ══════════════════════════════════════════════════
-function setSyncStatus(state, msg) {
-  const dot = document.getElementById('sync-dot');
-  dot.className = 'sync-dot ' + state;
-  document.getElementById('sync-msg').textContent = msg;
+function setSyncStatus(state,msg){
+  document.getElementById('sync-dot').className='sync-dot '+state;
+  document.getElementById('sync-msg').textContent=msg;
 }
 
 // ══════════════════════════════════════════════════
-//  LOAD ALL DATA
+//  LOAD ALL
 // ══════════════════════════════════════════════════
-async function loadAll() {
-  if (!SCRIPT_URL) {
-    setSyncStatus('err', 'Non connecté — cliquez sur "Configurer la connexion"');
-    data = normalizeDates(JSON.parse(localStorage.getItem('edito_data_offline') || '[]'));
-    importedStats = normalizeDates(JSON.parse(localStorage.getItem('kpi_imported_offline') || '[]'));
-    ideasData = JSON.parse(localStorage.getItem('ideas_data_offline') || '[]');
-    if (!data.length) data = DEFAULT_DATA();
-    renderTable(); updateImportedCount();
-    if (currentTab === 'ideas') renderIdeas();
+async function loadAll(){
+  if(!SCRIPT_URL){
+    setSyncStatus('err','Non configuré — cliquez sur "Configurer la connexion"');
+    data=normalizeDates(JSON.parse(localStorage.getItem('edito_data_offline')||'[]'));
+    importedStats=normalizeDates(JSON.parse(localStorage.getItem('kpi_imported_offline')||'[]'));
+    // ── FIX 2 : charger les idées depuis localStorage offline ──
+    ideasData=JSON.parse(localStorage.getItem('ideas_data_offline')||'[]');
+    if(!Array.isArray(ideasData))ideasData=[];
+    if(!data.length)data=DEFAULT_DATA();
+    renderTable();updateImportedCount();
+    if(currentTab==='ideas')renderIdeas();
     return;
   }
-  setSyncStatus('loading', 'Chargement des données…');
-  try {
-    const [edito, kpi, idees] = await Promise.all([gsRead('edito'), gsRead('kpi'), gsRead('idees').catch(()=>[])]);
-    data = normalizeDates(edito.length ? edito : DEFAULT_DATA());
-    importedStats = normalizeDates(kpi);
-    // Normaliser les idées : nets peut être une string "a,b" depuis Sheets
-    ideasData = (idees||[]).map(i=>({
+  setSyncStatus('loading','Chargement des données…');
+  try{
+    const [edito,kpi,idees]=await Promise.all([gsRead('edito'),gsRead('kpi'),gsRead('idees').catch(()=>[])]);
+    data=normalizeDates(edito.length?edito:DEFAULT_DATA());
+    importedStats=normalizeDates(kpi);
+    // ── FIX 2 : assigner ideasData directement, pas via let ──
+    ideasData=(Array.isArray(idees)?idees:[]).map(i=>({
       ...i,
-      nets: Array.isArray(i.nets) ? i.nets : (i.nets||'').split(',').filter(Boolean),
-      statut: i.statut||'idee',
-      id: Number(i.id)||Date.now(),
+      nets:Array.isArray(i.nets)?i.nets:(typeof i.nets==='string'&&i.nets?i.nets.split(',').filter(Boolean):[]),
+      statut:i.statut||'idee',
+      id:Number(i.id)||Date.now(),
     }));
-    try { localStorage.setItem('ideas_data_offline', JSON.stringify(ideasData)); } catch(e){}
-    renderTable(); updateImportedCount();
-    if (currentTab === 'calendar') renderCalendar();
-    if (currentTab === 'stats') renderStats();
-    if (currentTab === 'ideas') renderIdeas();
-    setSyncStatus('ok', 'Synchronisé — ' + new Date().toLocaleTimeString('fr-FR'));
-  } catch(e) {
-    setSyncStatus('err', 'Erreur : ' + e.message + ' — Données locales utilisées');
-    data = normalizeDates(JSON.parse(localStorage.getItem('edito_data_offline') || '[]'));
-    importedStats = normalizeDates(JSON.parse(localStorage.getItem('kpi_imported_offline') || '[]'));
-    ideasData = JSON.parse(localStorage.getItem('ideas_data_offline') || '[]');
-    if (!data.length) data = DEFAULT_DATA();
-    renderTable(); updateImportedCount();
-    if (currentTab === 'ideas') renderIdeas();
+    try{localStorage.setItem('ideas_data_offline',JSON.stringify(ideasData));}catch(e){}
+    renderTable();updateImportedCount();
+    if(currentTab==='calendar')renderCalendar();
+    if(currentTab==='stats')renderStats();
+    if(currentTab==='ideas')renderIdeas();
+    setSyncStatus('ok','Synchronisé — '+new Date().toLocaleTimeString('fr-FR'));
+  }catch(e){
+    setSyncStatus('err','Erreur : '+e.message+' — Données locales utilisées');
+    data=normalizeDates(JSON.parse(localStorage.getItem('edito_data_offline')||'[]'));
+    importedStats=normalizeDates(JSON.parse(localStorage.getItem('kpi_imported_offline')||'[]'));
+    ideasData=JSON.parse(localStorage.getItem('ideas_data_offline')||'[]');
+    if(!Array.isArray(ideasData))ideasData=[];
+    if(!data.length)data=DEFAULT_DATA();
+    renderTable();updateImportedCount();
+    if(currentTab==='ideas')renderIdeas();
   }
 }
 
 // ══════════════════════════════════════════════════
-//  SAVE — toujours vers Google Sheets
+//  SAVE
 // ══════════════════════════════════════════════════
-async function save() {
-  // Backup local in case of network failure
-  try { localStorage.setItem('edito_data_offline', JSON.stringify(data)); } catch(e) {}
-  if (!SCRIPT_URL) return;
-  setSyncStatus('loading', 'Sauvegarde en cours…');
-  try {
-    await gsWriteAll('edito', data);
-    setSyncStatus('ok', 'Sauvegardé — ' + new Date().toLocaleTimeString('fr-FR'));
-  } catch(e) {
-    setSyncStatus('err', 'Erreur sauvegarde : ' + e.message);
-  }
+async function save(){
+  try{localStorage.setItem('edito_data_offline',JSON.stringify(data));}catch(e){}
+  if(!SCRIPT_URL)return;
+  setSyncStatus('loading','Sauvegarde…');
+  try{await gsWriteAll('edito',data);setSyncStatus('ok','Sauvegardé — '+new Date().toLocaleTimeString('fr-FR'));}
+  catch(e){setSyncStatus('err','Erreur sauvegarde : '+e.message);}
 }
-
-async function saveImported() {
-  try { localStorage.setItem('kpi_imported_offline', JSON.stringify(importedStats)); } catch(e) {}
-  if (!SCRIPT_URL) return;
-  setSyncStatus('loading', 'Sauvegarde KPI…');
-  try {
-    await gsWriteAll('kpi', importedStats);
-    setSyncStatus('ok', 'KPI sauvegardés — ' + new Date().toLocaleTimeString('fr-FR'));
-  } catch(e) {
-    setSyncStatus('err', 'Erreur KPI : ' + e.message);
-  }
+async function saveImported(){
+  try{localStorage.setItem('kpi_imported_offline',JSON.stringify(importedStats));}catch(e){}
+  if(!SCRIPT_URL)return;
+  setSyncStatus('loading','Sauvegarde KPI…');
+  try{await gsWriteAll('kpi',importedStats);setSyncStatus('ok','KPI sauvegardés — '+new Date().toLocaleTimeString('fr-FR'));}
+  catch(e){setSyncStatus('err','Erreur KPI : '+e.message);}
+}
+async function saveIdeas(){
+  try{localStorage.setItem('ideas_data_offline',JSON.stringify(ideasData));}catch(e){}
+  if(!SCRIPT_URL)return;
+  setSyncStatus('loading','Sauvegarde idées…');
+  try{await gsWriteAll('idees',ideasData);setSyncStatus('ok','Idées sauvegardées — '+new Date().toLocaleTimeString('fr-FR'));}
+  catch(e){setSyncStatus('err','Erreur idées : '+e.message);}
 }
 
 // ══════════════════════════════════════════════════
-//  CONSTANTS + DATA
+//  CONSTANTS
 // ══════════════════════════════════════════════════
 const THEMES={conseil:{label:'Conseil & pédagogie',cls:'theme-conseil',color:'#1D9E75'},offre:{label:'Offre & service',cls:'theme-offre',color:'#378ADD'},actu:{label:'Actu & coulisse',cls:'theme-actu',color:'#BA7517'},temoignage:{label:'Témoignage client',cls:'theme-temoignage',color:'#D4537E'},jeu:{label:'Jeu',cls:'theme-jeu',color:'#7F77DD'},prevention:{label:'Prévention',cls:'theme-prevention',color:'#C0392B'}};
 const STATUTS={creer:{label:'À créer',cls:'stat-creer'},valider:{label:'À valider',cls:'stat-valider'},pret:{label:'Prêt à programmer',cls:'stat-pret'},programme:{label:'Programmé',cls:'stat-prog'},modifier:{label:'À modifier',cls:'stat-modif'}};
 const STATUTS_FINAL={publie:{label:'Publié',cls:'stat-publie'},schedule:{label:'Programmé',cls:'stat-schedule'},attente:{label:'En attente',cls:'stat-attente'}};
 const NET_META={instagram:{label:'Instagram',icon:'📸',color:'#c2185b',bg:'#fce4ec'},linkedin:{label:'LinkedIn',icon:'💼',color:'#1565c0',bg:'#e3f2fd'},facebook:{label:'Facebook',icon:'👤',color:'#283593',bg:'#e8eaf6'}};
 const CT_META={video:{label:'Vidéo',icon:'🎬'},carrousel:{label:'Carrousel',icon:'🎠'},image:{label:'Image',icon:'🖼'},story:{label:'Story',icon:'⏱'}};
+const IDEA_CATS={conseil:{label:'Conseils & pédagogie',icon:'💬',bg:'#E1F5EE',color:'#085041'},offre:{label:'Offre & service',icon:'🚗',bg:'#E6F1FB',color:'#0C447C'},actu:{label:'Actu & coulisse',icon:'🎬',bg:'#FAEEDA',color:'#633806'},temoignage:{label:'Témoignage client',icon:'⭐',bg:'#FBEAF0',color:'#72243E'},jeu:{label:'Jeu',icon:'🎮',bg:'#EEEDFE',color:'#3C3489'},prevention:{label:'Prévention',icon:'⚠️',bg:'#FDE8E8',color:'#7B1C1C'}};
+// ── FIX 1 : IDEA_NETS contient icône + couleurs pour badge rond (pas de texte) ──
+const IDEA_NETS={facebook:{icon:'👤',bg:'#E8EAF6',color:'#283593'},instagram:{icon:'📸',bg:'#FCE4EC',color:'#C2185B'},linkedin:{icon:'💼',bg:'#E3F2FD',color:'#1565C0'},tiktok:{icon:'🎵',bg:'#F3E5F5',color:'#6A1B9A'}};
+const IDEA_STATUTS={idee:{label:'💡 Idée',bg:'#FFF9C4',color:'#7B6000'},en_cours:{label:'🔄 En cours',bg:'#E3F2FD',color:'#0C447C'},publie:{label:'✅ Publié',bg:'#E8F5E9',color:'#1B5E20'}};
 
-function DEFAULT_DATA() {
-  return [
-    {id:1,event:'Lancement printemps',comment:'Campagne saison',date:'2026-05-05',text:'Découvrez notre nouvelle collection printemps ! 🌸',theme:'offre',reseau:['instagram','linkedin'],responsable:['Sandy B.'],statut:'programme',statut_final:'schedule',canva:'',image:'',storie:false},
-    {id:2,event:'Astuces bien-être',comment:'Post récurrent',date:'2026-05-08',text:'3 astuces simples pour bien commencer votre journée.',theme:'conseil',reseau:['linkedin'],responsable:['Andréa J.'],statut:'pret',statut_final:'',canva:'',image:'',storie:false},
-    {id:3,event:'Témoignage Sophie M.',comment:'Vérifier validation',date:'2026-05-12',text:'"Grâce à eux, j\'ai transformé mon activité !" — Sophie M.',theme:'temoignage',reseau:['instagram'],responsable:['Edouard P.'],statut:'valider',statut_final:'',canva:'',image:'',storie:true},
-    {id:4,event:'Jeu concours mai',comment:'Lots à confirmer',date:'2026-05-15',text:'🎉 CONCOURS ! Taguez un ami et likez !',theme:'jeu',reseau:['tiktok','instagram'],responsable:['Sandy B.','Andréa J.'],statut:'programme',statut_final:'publie',canva:'',image:'',storie:false},
-    {id:5,event:'Dans les coulisses',comment:'Photos à prendre jeudi',date:'2026-05-19',text:'Découvrez les coulisses de notre atelier !',theme:'actu',reseau:['tiktok','facebook'],responsable:['Andréa J.'],statut:'creer',statut_final:'',canva:'',image:'',storie:false},
-    {id:6,event:'Webinaire juin',comment:'Préparer la communication',date:'2026-06-03',text:'Rejoignez notre prochain webinaire gratuit !',theme:'offre',reseau:['linkedin','facebook'],responsable:['Edouard P.'],statut:'creer',statut_final:'',canva:'',image:'',storie:false}
-  ];
-}
+function DEFAULT_DATA(){return[
+  {id:1,event:'Lancement printemps',comment:'Campagne saison',date:'2026-05-05',text:'Découvrez notre nouvelle collection printemps ! 🌸',theme:'offre',reseau:['instagram','linkedin'],responsable:['Sandy B.'],statut:'programme',statut_final:'schedule',canva:'',image:'',storie:false},
+  {id:2,event:'Astuces bien-être',comment:'Post récurrent',date:'2026-05-08',text:'3 astuces simples pour bien commencer votre journée.',theme:'conseil',reseau:['linkedin'],responsable:['Andréa J.'],statut:'pret',statut_final:'',canva:'',image:'',storie:false},
+  {id:3,event:'Témoignage Sophie M.',comment:'Vérifier validation',date:'2026-05-12',text:'"Grâce à eux, j\'ai transformé mon activité !" — Sophie M.',theme:'temoignage',reseau:['instagram'],responsable:['Edouard P.'],statut:'valider',statut_final:'',canva:'',image:'',storie:true},
+  {id:4,event:'Jeu concours mai',comment:'Lots à confirmer',date:'2026-05-15',text:'🎉 CONCOURS !',theme:'jeu',reseau:['instagram'],responsable:['Sandy B.','Andréa J.'],statut:'programme',statut_final:'publie',canva:'',image:'',storie:false},
+  {id:5,event:'Dans les coulisses',comment:'Photos à prendre jeudi',date:'2026-05-19',text:'Découvrez les coulisses de notre atelier !',theme:'actu',reseau:['facebook'],responsable:['Andréa J.'],statut:'creer',statut_final:'',canva:'',image:'',storie:false},
+  {id:6,event:'Webinaire juin',comment:'Préparer la communication',date:'2026-06-03',text:'Rejoignez notre prochain webinaire gratuit !',theme:'offre',reseau:['linkedin','facebook'],responsable:['Edouard P.'],statut:'creer',statut_final:'',canva:'',image:'',storie:false}
+];}
 
-let data = [];
-let importedStats = [];
-let editId = null, currentDate = new Date(), currentTab = 'table';
+// ── FIX 2 : déclarations globales EN HAUT, ideasData inclus ──
+let data=[];
+let importedStats=[];
+let ideasData=[];  // ← déclaré ici une seule fois, jamais redéclaré plus bas
+let editId=null,currentDate=new Date(),currentTab='table';
 
+// ══════════════════════════════════════════════════
+//  UTILS
+// ══════════════════════════════════════════════════
 function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function avatarColor(n){const c=['#378ADD','#1D9E75','#D4537E','#7F77DD','#BA7517','#D85A30'];let h=0;for(let x of(n||''))h=(h+x.charCodeAt(0))%c.length;return c[h];}
 function initials(n){return(n||'?').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)||'?';}
@@ -1026,64 +919,43 @@ function fmt(n){if(n>=1e6)return(n/1e6).toFixed(1)+'M';if(n>=1000)return(n/1000)
 function toArr(v){return Array.isArray(v)?v:v?[v]:[];}
 function ni(id){return parseInt(document.getElementById(id)?.value)||0;}
 
-// ── Gestion des dates (robuste, fuseau Europe/Paris) ──
-function toISO(raw) {
-  if (raw === null || raw === undefined || raw === '') return '';
-  const s = String(raw).trim();
-  if (!s || s === 'Invalid Date') return '';
-  // Déjà YYYY-MM-DD
-  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-  // Format français JJ/MM/AAAA ou JJ-MM-AAAA
-  const fr = s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
-  if (fr) return `${fr[3]}-${fr[2].padStart(2,'0')}-${fr[1].padStart(2,'0')}`;
-  // Timestamp numérique
-  if (/^\d+(\.\d+)?$/.test(s)) {
-    const n = Number(s);
-    // Google Sheets serial date (jours depuis 1899-12-30)
-    if (n > 0 && n < 100000) {
-      const d = new Date(Date.UTC(1899,11,30) + Math.round(n) * 86400000);
-      if (!isNaN(d)) return d.toISOString().slice(0,10);
-    }
-    // Millisecondes JS
-    if (n > 1e11) { const d = new Date(n); if (!isNaN(d)) return d.toISOString().slice(0,10); }
+function toISO(raw){
+  if(raw===null||raw===undefined||raw==='')return'';
+  const s=String(raw).trim();
+  if(!s||s==='Invalid Date')return'';
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+  const fr=s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+  if(fr)return`${fr[3]}-${fr[2].padStart(2,'0')}-${fr[1].padStart(2,'0')}`;
+  if(/^\d+(\.\d+)?$/.test(s)){
+    const n=Number(s);
+    if(n>0&&n<100000){const d=new Date(Date.UTC(1899,11,30)+Math.round(n)*86400000);if(!isNaN(d))return d.toISOString().slice(0,10);}
+    if(n>1e11){const d=new Date(n);if(!isNaN(d))return d.toISOString().slice(0,10);}
   }
-  // Format ISO complet avec heure — ex: "2026-04-27T22:00:00.000Z"
-  // Ajoute 2h (Paris UTC+2) pour corriger le décalage
-  if (/^\d{4}-\d{2}-\d{2}T/.test(s)) {
-    const d = new Date(new Date(s).getTime() + 2 * 60 * 60 * 1000);
-    return d.toISOString().slice(0, 10);
+  if(/^\d{4}-\d{2}-\d{2}T/.test(s)){
+    const d=new Date(new Date(s).getTime()+2*60*60*1000);return d.toISOString().slice(0,10);
   }
-  // Dernier recours : parsing natif forcé à midi UTC
-  try {
-    const p = s.replace(/[\/ ]/g,'-').split('T')[0];
-    const parts = p.split('-');
-    if (parts.length === 3) {
-      // Détecte JJ-MM-YYYY vs YYYY-MM-DD selon la longueur du premier segment
+  try{
+    const p=s.replace(/[\/ ]/g,'-').split('T')[0],parts=p.split('-');
+    if(parts.length===3){
       let y,m,d;
-      if (parts[0].length === 4) { [y,m,d] = parts; }
-      else { [d,m,y] = parts; }
-      const iso = `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-      if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+      if(parts[0].length===4){[y,m,d]=parts;}else{[d,m,y]=parts;}
+      const iso=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      if(/^\d{4}-\d{2}-\d{2}$/.test(iso))return iso;
     }
-  } catch(e) {}
-  return '';
+  }catch(e){}
+  return'';
 }
-function fmtDate(raw) {
-  const s = toISO(raw);
-  if (!s) return '—';
-  const parts = s.split('-');
-  if (parts.length !== 3) return '—';
-  const [y,m,d] = parts.map(Number);
-  if (isNaN(y)||isNaN(m)||isNaN(d)||m<1||m>12||d<1||d>31) return '—';
+function fmtDate(raw){
+  const s=toISO(raw);if(!s)return'—';
+  const parts=s.split('-');if(parts.length!==3)return'—';
+  const[y,m,d]=parts.map(Number);
+  if(isNaN(y)||isNaN(m)||isNaN(d)||m<1||m>12||d<1||d>31)return'—';
   const months=['jan.','fév.','mar.','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
-  return `${d} ${months[m-1]} ${String(y).slice(2)}`;
+  return`${d} ${months[m-1]} ${String(y).slice(2)}`;
 }
-function getDateInput(id) { return toISO(document.getElementById(id)?.value||''); }
-function setDateInput(id, raw) { const el=document.getElementById(id); if(el) el.value=toISO(raw)||''; }
-function normalizeDates(arr) {
-  return arr.map(r => ({...r, date: toISO(r.date)}));
-}
-
+function getDateInput(id){return toISO(document.getElementById(id)?.value||'');}
+function setDateInput(id,raw){const el=document.getElementById(id);if(el)el.value=toISO(raw)||'';}
+function normalizeDates(arr){return(Array.isArray(arr)?arr:[]).map(r=>({...r,date:toISO(r.date)}));}
 
 // ══════════════════════════════════════════════════
 //  MULTI-SELECT
@@ -1115,19 +987,16 @@ function getFiltered(){
     return true;
   });
 }
-
 function renderTable(){
   const rows=getFiltered(),tb=document.getElementById('table-body');
   if(!rows.length){tb.innerHTML=`<tr><td colspan="13"><div class="empty-state"><p>Aucune publication trouvée</p><button class="btn btn-primary" onclick="openModal()">+ Créer</button></div></td></tr>`;return;}
   const RI={instagram:'📸',linkedin:'💼',facebook:'👤',tiktok:'🎵'};
   tb.innerHTML=rows.map(r=>{
     const th=THEMES[r.theme]||{label:r.theme,cls:''},st=STATUTS[r.statut]||{label:r.statut,cls:''},sf=STATUTS_FINAL[r.statut_final]||null;
-    const ds=fmtDate(r.date);
-    const tx=(r.text||'').slice(0,60)||'—';
+    const ds=fmtDate(r.date),tx=(r.text||'').slice(0,60)||'—';
     const rH=toArr(r.reseau).map(x=>`<span title="${x}">${RI[x]||x}</span>`).join(' ')||'—';
     const pH=toArr(r.responsable).map(n=>`<div style="display:flex;align-items:center;gap:3px;margin:1px 0"><div class="avatar" style="background:${avatarColor(n)}">${initials(n)}</div><span style="font-size:11px">${esc(n.split(' ')[0])}</span></div>`).join('')||'—';
     const imgThumb=r.image?`<img src="${esc(r.image)}" class="preview-img" alt="" onerror="this.style.display='none'">`:`<div class="preview-placeholder">—</div>`;
-    const storieIcon=r.storie?'<span title="Storie">📲</span>':'—';
     return`<tr>
       <td><input type="checkbox" data-id="${r.id}"></td>
       <td class="td-event" title="${esc(r.event)}">${esc(r.event)}</td>
@@ -1135,7 +1004,7 @@ function renderTable(){
       <td class="td-text" title="${esc(r.text)}">${esc(tx)}${(r.text||'').length>60?'…':''}</td>
       <td><span class="badge ${th.cls}">${th.label}</span></td>
       <td>${pH}</td>
-      <td style="text-align:center">${storieIcon}</td>
+      <td style="text-align:center">${r.storie?'📲':'—'}</td>
       <td>${imgThumb}</td>
       <td><span class="badge ${st.cls}">${st.label}</span></td>
       <td>${r.canva?`<a href="${esc(r.canva)}" class="canva-link" target="_blank">Ouvrir ↗</a>`:'—'}</td>
@@ -1170,7 +1039,7 @@ function nextMonth(){currentDate.setMonth(currentDate.getMonth()+1);renderCalend
 function goToday(){currentDate=new Date();renderCalendar();}
 
 // ══════════════════════════════════════════════════
-//  KPI — DEMO DATA
+//  KPI DEMO DATA
 // ══════════════════════════════════════════════════
 function seededRand(seed){let s=seed;return()=>{s=(s*1664525+1013904223)&0xffffffff;return(s>>>0)/4294967296;};}
 const DEMO_POSTS=(()=>{
@@ -1187,75 +1056,46 @@ const DEMO_POSTS=(()=>{
       const er={instagram:0.03+r()*0.09,linkedin:0.02+r()*0.06,facebook:0.01+r()*0.05}[pl];
       const inter=Math.round(reach*er);
       const likes=Math.floor(inter*(0.48+r()*0.18)),comments=Math.floor(inter*(0.06+r()*0.1)),shares=Math.floor(inter*(0.06+r()*0.1)),saves=Math.max(0,inter-likes-comments-shares);
-      const nouveauxAbonnes=Math.floor(r()*45)+2;
-      posts.push({id:id++,platform:pl,type,date:d.toISOString().slice(0,10),title:titles[Math.floor(r()*titles.length)],reach,likes,comments,shares,saves,followers:Math.floor((r()-0.28)*90),abonnes:Math.floor(baseFollowers*(0.9+r()*0.2)),nouveauxAbonnes,vuesPage:Math.floor(reach*(0.8+r()*0.6)),engRate:(likes+comments+shares+saves)/reach,isDemo:true});
+      posts.push({id:id++,platform:pl,type,date:d.toISOString().slice(0,10),title:titles[Math.floor(r()*titles.length)],reach,likes,comments,shares,saves,followers:Math.floor((r()-0.28)*90),abonnes:Math.floor(baseFollowers*(0.9+r()*0.2)),nouveauxAbonnes:Math.floor(r()*45)+2,vuesPage:Math.floor(reach*(0.8+r()*0.6)),engRate:(likes+comments+shares+saves)/reach,isDemo:true});
     }
   });
   return posts;
 })();
-
 function getActiveKpiPosts(){return importedStats.length>0?importedStats:DEMO_POSTS;}
 function isUsingRealData(){return importedStats.length>0;}
 
 // ══════════════════════════════════════════════════
-//  IMPORT CSV / MANUAL KPI
+//  IMPORT KPI
 // ══════════════════════════════════════════════════
 function downloadTemplate(){
   const a=document.createElement('a');
   a.href='data:text/csv;charset=utf-8,\uFEFF'+'titre,plateforme,date,type,reach,likes,commentaires,partages,sauvegardes,abonnes,nouveaux_abonnes,vues_page\nMon super post,instagram,2026-04-15,video,4500,320,45,28,95,12400,38,6200';
   a.download='modele_statistiques.csv';a.click();
 }
-function handleDrop(e){e.preventDefault();document.getElementById('drop-zone').classList.remove('drag');const file=e.dataTransfer.files[0];if(file&&file.name.endsWith('.csv'))parseCSV(file);else showCSVFeedback('❌ Fichier .csv requis','#D85A30');}
+function handleDrop(e){e.preventDefault();document.getElementById('drop-zone').classList.remove('drag');const file=e.dataTransfer.files[0];if(file&&file.name.endsWith('.csv'))parseCSV(file);else showCSVFeedback('❌ .csv requis','#D85A30');}
 function handleCSVFile(input){const file=input.files[0];if(file)parseCSV(file);input.value='';}
-function parseFrDate(raw){
-  // Gère "28-avr", "04-mai", "12-juin" etc. → YYYY-MM-DD en supposant l'année courante
-  const MOIS={jan:1,fev:2,'fév':2,mar:3,avr:4,mai:5,juin:6,jul:7,juil:7,aou:8,'aoû':8,sep:9,oct:10,nov:11,dec:12,'déc':12};
-  const s=String(raw||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  const m=s.match(/^(\d{1,2})[-\/]([a-z]{2,4})(?:[-\/](\d{2,4}))?$/);
-  if(m){
-    const d=parseInt(m[1]),mo=MOIS[m[2].slice(0,3)];
-    if(mo){
-      const y=m[3]?(m[3].length===2?2000+parseInt(m[3]):parseInt(m[3])):new Date().getFullYear();
-      return`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    }
-  }
-  return toISO(raw);
-}
 function parseCSV(file){
   const reader=new FileReader();
   reader.onload=e=>{
     const lines=e.target.result.split(/\r?\n/).filter(l=>l.trim());
     if(lines.length<2){showCSVFeedback('❌ Fichier vide','#D85A30');return;}
-    // Auto-détection du séparateur : ; ou ,
-    const sep=(lines[0].split(';').length > lines[0].split(',').length) ? ';' : ',';
-    const splitLine=l=>{
-      // Gère les guillemets autour des champs
-      const res=[],re=sep===','?/(?:^|,)("(?:[^"]|"")*"|[^,]*)/g:/(?:^|;)("(?:[^"]|"")*"|[^;]*)/g;
-      let m2;while((m2=re.exec(l))!==null)res.push(m2[1].trim().replace(/^"|"$/g,'').replace(/""/g,'"'));
-      return res;
-    };
-    const headers=splitLine(lines[0]).map(h=>h.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''));
-    const map={titre:['titre','title','nom','post'],plateforme:['plateforme','platform','reseau'],date:['date'],type:['type','format'],reach:['reach','portee','vue'],likes:['likes','like'],commentaires:['commentaires','comments'],partages:['partages','shares'],sauvegardes:['sauvegardes','saves'],abonnes:['abonnes','followers','subscribers'],nouveauxAbonnes:['nouveaux_abonnes','nouveaux abonnes','new_followers','nouveaux'],vuesPage:['vues_page','vues de la page','page_views','vuespage']};
-    const idx={};
-    Object.entries(map).forEach(([key,aliases])=>{const i=headers.findIndex(h=>aliases.some(a=>h.includes(a)));if(i>-1)idx[key]=i;});
+    const sep=(lines[0].split(';').length>lines[0].split(',').length)?';':',';
+    const split=l=>{const res=[],re=sep===','?/(?:^|,)("(?:[^"]|"")*"|[^,]*)/g:/(?:^|;)("(?:[^"]|"")*"|[^;]*)/g;let m;while((m=re.exec(l))!==null)res.push(m[1].trim().replace(/^"|"$/g,'').replace(/""/g,'"'));return res;};
+    const headers=split(lines[0]).map(h=>h.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''));
+    const map={titre:['titre','title','nom'],plateforme:['plateforme','platform'],date:['date'],type:['type','format'],reach:['reach','portee'],likes:['likes'],commentaires:['commentaires','comments'],partages:['partages','shares'],sauvegardes:['sauvegardes','saves'],abonnes:['abonnes','followers'],nouveauxAbonnes:['nouveaux_abonnes','nouveaux'],vuesPage:['vues_page','page_views']};
+    const idx={};Object.entries(map).forEach(([k,a])=>{const i=headers.findIndex(h=>a.some(x=>h.includes(x)));if(i>-1)idx[k]=i;});
     if(idx.titre===undefined){showCSVFeedback('❌ Colonne "titre" requise','#D85A30');return;}
     let added=0,skipped=0;
     lines.slice(1).forEach((line,i)=>{
       if(!line.trim())return;
-      const cols=splitLine(line);
-      const plat=(cols[idx.plateforme]||'').toLowerCase().trim();
+      const cols=split(line),plat=(cols[idx.plateforme]||'').toLowerCase().trim();
       if(!NET_META[plat]){skipped++;return;}
-      const rawDate=cols[idx.date]||'';
-      const dateISO=parseFrDate(rawDate)||toISO(rawDate);
-      const typeRaw=(cols[idx.type]||'image').toLowerCase().trim();
-      const typeVal=CT_META[typeRaw]?typeRaw:'image';
       const reach=parseInt(cols[idx.reach])||0,likes=parseInt(cols[idx.likes])||0,comments=parseInt(cols[idx.commentaires])||0,shares=parseInt(cols[idx.partages])||0,saves=parseInt(cols[idx.sauvegardes])||0;
-      const abonnes=parseInt(cols[idx.abonnes])||0,nouveauxAbonnes=parseInt(cols[idx.nouveauxAbonnes])||0,vuesPage=parseInt(cols[idx.vuesPage])||0;
-      importedStats.push({id:Date.now()+i,platform:plat,type:typeVal,date:dateISO,title:cols[idx.titre]||'Post sans titre',reach,likes,comments,shares,saves,abonnes,nouveauxAbonnes,vuesPage,followers:0,engRate:reach>0?(likes+comments+shares+saves)/reach:0,isDemo:false});
+      importedStats.push({id:Date.now()+i,platform:plat,type:CT_META[(cols[idx.type]||'image').toLowerCase()]?(cols[idx.type]||'image').toLowerCase():'image',date:toISO(cols[idx.date]||''),title:cols[idx.titre]||'Post sans titre',reach,likes,comments,shares,saves,abonnes:parseInt(cols[idx.abonnes])||0,nouveauxAbonnes:parseInt(cols[idx.nouveauxAbonnes])||0,vuesPage:parseInt(cols[idx.vuesPage])||0,followers:0,engRate:reach>0?(likes+comments+shares+saves)/reach:0,isDemo:false});
       added++;
     });
     saveImported();updateImportedCount();renderStats();
-    showCSVFeedback(`✅ ${added} post${added>1?'s':''} importé${added>1?'s':''}${skipped?' — '+skipped+' ignoré(s) (plateforme inconnue)':''}`, '#1D9E75');
+    showCSVFeedback(`✅ ${added} post${added>1?'s':''}${skipped?' — '+skipped+' ignoré(s)':''}`, '#1D9E75');
   };
   reader.readAsText(file,'UTF-8');
 }
@@ -1265,34 +1105,26 @@ function addManualStat(){
   const title=document.getElementById('im-title').value.trim();
   if(!title){document.getElementById('manual-feedback').textContent='⚠ Titre requis';return;}
   const reach=ni('im-reach'),likes=ni('im-likes'),comments=ni('im-comments'),shares=ni('im-shares'),saves=ni('im-saves');
-  const abonnes=ni('im-abonnes'),nouveauxAbonnes=ni('im-nouveaux-abonnes'),vuesPage=ni('im-vues-page');
-  importedStats.push({id:Date.now(),platform:document.getElementById('im-plat').value,type:document.getElementById('im-type').value,date:toISO(document.getElementById('im-date').value)||new Date().toISOString().slice(0,10),title,reach,likes,comments,shares,saves,abonnes,nouveauxAbonnes,vuesPage,followers:0,engRate:reach>0?(likes+comments+shares+saves)/reach:0,isDemo:false});
+  importedStats.push({id:Date.now(),platform:document.getElementById('im-plat').value,type:document.getElementById('im-type').value,date:toISO(document.getElementById('im-date').value)||new Date().toISOString().slice(0,10),title,reach,likes,comments,shares,saves,abonnes:ni('im-abonnes'),nouveauxAbonnes:ni('im-nouveaux-abonnes'),vuesPage:ni('im-vues-page'),followers:0,engRate:reach>0?(likes+comments+shares+saves)/reach:0,isDemo:false});
   saveImported();updateImportedCount();renderStats();
   document.getElementById('im-title').value='';
   ['im-reach','im-likes','im-comments','im-shares','im-saves','im-abonnes','im-nouveaux-abonnes','im-vues-page'].forEach(id=>document.getElementById(id).value='');
   const fb=document.getElementById('manual-feedback');fb.textContent='✅ Ajouté !';setTimeout(()=>fb.textContent='',2500);
 }
-
 function updateImportedCount(){
   document.getElementById('imported-count').textContent=importedStats.length;
   const ind=document.getElementById('data-source-indicator');
   ind.innerHTML=isUsingRealData()?`<span class="data-source-badge ds-real">✅ Données réelles (${importedStats.length} posts)</span>`:`<span class="data-source-badge ds-demo">🔶 Données de démonstration</span>`;
 }
-
 function renderImportList(){
   const el=document.getElementById('stat-list'),lbl=document.getElementById('list-count-label');
-  lbl.textContent=importedStats.length+' post'+(importedStats.length>1?'s':'')+' importé'+(importedStats.length>1?'s':'');
+  lbl.textContent=importedStats.length+' post'+(importedStats.length>1?'s':'');
   if(!importedStats.length){el.innerHTML='<p style="color:var(--text2);font-size:12px;padding:8px">Aucun post importé.</p>';return;}
-  el.innerHTML=importedStats.map((p,i)=>{
-    const m=NET_META[p.platform]||{icon:'?'};
-    return`<div class="stat-row"><span class="sr-net">${m.icon}</span><span class="sr-title">${esc(p.title)}</span><span style="font-size:11px;color:var(--text2);flex-shrink:0">${p.date}</span><span style="font-size:11px;color:var(--text2);flex-shrink:0">Reach: ${fmt(p.reach)}</span><span class="sr-eng">${(p.engRate*100).toFixed(2)}%</span><button class="sr-del" onclick="deleteImported(${i})">×</button></div>`;
-  }).join('');
+  el.innerHTML=importedStats.map((p,i)=>{const m=NET_META[p.platform]||{icon:'?'};return`<div class="stat-row"><span class="sr-net">${m.icon}</span><span class="sr-title">${esc(p.title)}</span><span style="font-size:11px;color:var(--text2);flex-shrink:0">${p.date}</span><span style="font-size:11px;color:var(--text2);flex-shrink:0">Reach: ${fmt(p.reach)}</span><span class="sr-eng">${(p.engRate*100).toFixed(2)}%</span><button class="sr-del" onclick="deleteImported(${i})">×</button></div>`;}).join('');
 }
-
 function deleteImported(i){importedStats.splice(i,1);saveImported();updateImportedCount();renderStats();}
-async function clearImported(){if(confirm('Supprimer tous les posts KPI importés ?')){importedStats=[];await saveImported();updateImportedCount();renderStats();}}
+async function clearImported(){if(confirm('Supprimer tous les posts KPI ?')){importedStats=[];await saveImported();updateImportedCount();renderStats();}}
 async function resetToDemo(){importedStats=[];await saveImported();updateImportedCount();renderStats();}
-
 function switchImportTab(name,el){
   document.querySelectorAll('.import-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');
   document.getElementById('import-csv').style.display=name==='csv'?'block':'none';
@@ -1302,136 +1134,63 @@ function switchImportTab(name,el){
 }
 
 // ══════════════════════════════════════════════════
-//  KPI FILTERS + RENDER
+//  KPI RENDER
 // ══════════════════════════════════════════════════
 let kpiPlats=['all'];
 function kpiToggle(el){
   const p=el.dataset.plat;
   if(p==='all'){kpiPlats=['all'];document.querySelectorAll('.kpi-filter-bar .pill').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
-  else{
-    document.querySelector('.pill.p-all').classList.remove('active');el.classList.toggle('active');
-    kpiPlats=[...document.querySelectorAll('.kpi-filter-bar .pill:not(.p-all).active')].map(b=>b.dataset.plat);
-    if(!kpiPlats.length){kpiPlats=['all'];document.querySelector('.pill.p-all').classList.add('active');}
-  }
+  else{document.querySelector('.pill.p-all').classList.remove('active');el.classList.toggle('active');kpiPlats=[...document.querySelectorAll('.kpi-filter-bar .pill:not(.p-all).active')].map(b=>b.dataset.plat);if(!kpiPlats.length){kpiPlats=['all'];document.querySelector('.pill.p-all').classList.add('active');}}
   renderStats();renderRanking();
 }
-
 function getKpiFiltered(){
-  const period=document.getElementById('kpi-period').value,type=document.getElementById('kpi-type').value;
-  const now=new Date();const posts=getActiveKpiPosts();
-  return posts.filter(p=>{
+  const period=document.getElementById('kpi-period').value,type=document.getElementById('kpi-type').value,now=new Date();
+  return getActiveKpiPosts().filter(p=>{
     if(!kpiPlats.includes('all')&&!kpiPlats.includes(p.platform))return false;
     if(type!=='all'&&p.type!==type)return false;
-    if(p.date){const pISO=toISO(p.date);const diff=pISO?(now-new Date(pISO+'T12:00:00'))/86400000:9999;
-      if(period==='week'&&diff>7)return false;
-      if(period==='month'&&diff>30)return false;
-      if(period==='quarter'&&diff>90)return false;
-    }
+    if(p.date){const pISO=toISO(p.date);const diff=pISO?(now-new Date(pISO+'T12:00:00'))/86400000:9999;if(period==='week'&&diff>7)return false;if(period==='month'&&diff>30)return false;if(period==='quarter'&&diff>90)return false;}
     return true;
   });
 }
-
-// ══════════════════════════════════════════════════
-//  NETWORK COUNTERS (followers / reach / vues page)
-// ══════════════════════════════════════════════════
 function renderNetCounters(){
-  const fp=getKpiFiltered();
-  const allPosts=getActiveKpiPosts(); // pour les abonnés : tous les posts (pas filtrés par période)
-  const NET_STYLE={
-    instagram:{grad:'linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366)',iconBg:'#f09433',handle:'@cargoflex'},
-    facebook:  {grad:'linear-gradient(135deg,#1877f2,#0a5fce)',            iconBg:'#1877f2',handle:'CarGo Flex'},
-    linkedin:  {grad:'linear-gradient(135deg,#0077b5,#005582)',            iconBg:'#0077b5',handle:'CarGo Flex'}
-  };
-  const html=['instagram','facebook','linkedin'].map(pl=>{
+  const fp=getKpiFiltered(),allPosts=getActiveKpiPosts();
+  const NET_STYLE={instagram:{iconBg:'#f09433',handle:'@votre_compte'},facebook:{iconBg:'#1877f2',handle:'Votre Page'},linkedin:{iconBg:'#0077b5',handle:'Votre Profil'}};
+  document.getElementById('net-counters').innerHTML=['instagram','facebook','linkedin'].map(pl=>{
     const m=NET_META[pl],st=NET_STYLE[pl];
-    // Abonnés = max dans TOUS les posts (valeur la plus récente)
     const allPl=allPosts.filter(p=>p.platform===pl);
     const followers=allPl.reduce((max,p)=>Math.max(max,p.abonnes||0),0);
-    // Reach et vues = somme sur la période filtrée
     const periodPl=fp.filter(p=>p.platform===pl);
-    const reach=periodPl.reduce((s,p)=>s+p.reach,0);
-    const vues=periodPl.reduce((s,p)=>s+(p.vuesPage||0),0);
-    const nouveaux=periodPl.reduce((s,p)=>s+(p.nouveauxAbonnes||0),0);
+    const reach=periodPl.reduce((s,p)=>s+p.reach,0),vues=periodPl.reduce((s,p)=>s+(p.vuesPage||0),0),nouveaux=periodPl.reduce((s,p)=>s+(p.nouveauxAbonnes||0),0);
     return`<div class="net-counter">
-      <div class="nc-header">
-        <div class="nc-icon" style="background:${st.iconBg}20;color:${st.iconBg}">${m.icon}</div>
-        <div><div class="nc-name">${m.label}</div><div class="nc-handle">${st.handle}</div></div>
-        <div style="margin-left:auto;width:6px;height:36px;border-radius:3px;background:${st.iconBg};opacity:.25"></div>
-      </div>
-      <div class="nc-followers">
-        <span class="nc-fval" style="color:${m.color}">${followers>0?fmt(followers):'—'}</span>
-        <span class="nc-flbl">abonnés</span>
-        ${nouveaux>0?`<span class="nc-badge" style="background:${m.color}18;color:${m.color};margin-left:auto">+${fmt(nouveaux)} ce mois</span>`:''}
-      </div>
+      <div class="nc-header"><div class="nc-icon" style="background:${st.iconBg}20;color:${st.iconBg}">${m.icon}</div><div><div class="nc-name">${m.label}</div><div class="nc-handle">${st.handle}</div></div></div>
+      <div class="nc-followers"><span class="nc-fval" style="color:${m.color}">${followers>0?fmt(followers):'—'}</span><span class="nc-flbl">abonnés</span>${nouveaux>0?`<span class="nc-badge" style="background:${m.color}18;color:${m.color};margin-left:auto">+${fmt(nouveaux)} ce mois</span>`:''}</div>
       <div class="nc-divider"></div>
-      <div class="nc-metrics">
-        <div class="nc-metric">
-          <span class="nc-mval" style="color:var(--blue)">${reach>0?fmt(reach):'—'}</span>
-          <span class="nc-mlbl">👁 Reach total</span>
-        </div>
-        <div class="nc-metric">
-          <span class="nc-mval" style="color:var(--amber)">${vues>0?fmt(vues):'—'}</span>
-          <span class="nc-mlbl">🖥 Vues de la page</span>
-        </div>
-      </div>
+      <div class="nc-metrics"><div class="nc-metric"><span class="nc-mval" style="color:var(--blue)">${reach>0?fmt(reach):'—'}</span><span class="nc-mlbl">👁 Reach</span></div><div class="nc-metric"><span class="nc-mval" style="color:var(--amber)">${vues>0?fmt(vues):'—'}</span><span class="nc-mlbl">🖥 Vues page</span></div></div>
     </div>`;
   }).join('');
-  document.getElementById('net-counters').innerHTML=html;
 }
-
 function renderStats(){
-  renderNetCounters();
-  updateImportedCount();
-  const fp=getKpiFiltered();
-  const totReach=fp.reduce((s,p)=>s+p.reach,0),totPosts=fp.length,avgEng=fp.length?fp.reduce((s,p)=>s+p.engRate,0)/fp.length:0;
-  const totAbonnes=fp.reduce((s,p)=>s+(p.abonnes||0),0),totNouveauxAbonnes=fp.reduce((s,p)=>s+(p.nouveauxAbonnes||0),0),totVuesPage=fp.reduce((s,p)=>s+(p.vuesPage||0),0);
+  renderNetCounters();updateImportedCount();
+  const fp=getKpiFiltered(),totReach=fp.reduce((s,p)=>s+p.reach,0),totPosts=fp.length,avgEng=fp.length?fp.reduce((s,p)=>s+p.engRate,0)/fp.length:0,totNouveaux=fp.reduce((s,p)=>s+(p.nouveauxAbonnes||0),0),totVues=fp.reduce((s,p)=>s+(p.vuesPage||0),0);
   const usingReal=isUsingRealData();
-  // Abonnés : prendre le max par plateforme (dernier état)
-  const abonnesParPlat={};fp.forEach(p=>{if((p.abonnes||0)>0)abonnesParPlat[p.platform]=Math.max(abonnesParPlat[p.platform]||0,p.abonnes||0);});
-  const totalAbonnesAff=Object.values(abonnesParPlat).reduce((s,v)=>s+v,0)||totAbonnes;
+  const abParPlat={};fp.forEach(p=>{if(p.abonnes>0)abParPlat[p.platform]=Math.max(abParPlat[p.platform]||0,p.abonnes);});
+  const totAb=Object.values(abParPlat).reduce((s,v)=>s+v,0);
   document.getElementById('kpi-cards').innerHTML=`
-    <div class="kpi-card"><div class="kc-icon">👁</div><div class="kc-val">${fmt(totReach)}</div><div class="kc-lbl">Reach total</div><div class="kc-trend flat">${usingReal?'→ données réelles':'↑ +12% (démo)'}</div><div class="kc-bar" style="background:#378ADD"></div></div>
-    <div class="kpi-card"><div class="kc-icon">💬</div><div class="kc-val">${(avgEng*100).toFixed(2)}%</div><div class="kc-lbl">Engagement moyen</div><div class="kc-trend up">Formule : (likes+com+partages+saves)/reach</div><div class="kc-bar" style="background:#1D9E75"></div></div>
-    <div class="kpi-card"><div class="kc-icon">👥</div><div class="kc-val">${totalAbonnesAff>0?fmt(totalAbonnesAff):'—'}</div><div class="kc-lbl">Abonnés</div><div class="kc-trend flat">${usingReal&&totalAbonnesAff>0?'Total cumulé':'Sur la période (démo)'}</div><div class="kc-bar" style="background:#D4537E"></div></div>
-    <div class="kpi-card"><div class="kc-icon">➕</div><div class="kc-val">${totNouveauxAbonnes>0?'+'+fmt(totNouveauxAbonnes):(usingReal?'—':'+'+fmt(fp.reduce((s,p)=>s+(p.nouveauxAbonnes||0),0)))}</div><div class="kc-lbl">Nouveaux abonnés</div><div class="kc-trend up">Sur la période</div><div class="kc-bar" style="background:#7F77DD"></div></div>
-    <div class="kpi-card"><div class="kc-icon">🖥</div><div class="kc-val">${totVuesPage>0?fmt(totVuesPage):(usingReal?'—':fmt(fp.reduce((s,p)=>s+(p.vuesPage||0),0)))}</div><div class="kc-lbl">Vues de la page</div><div class="kc-trend flat">Total sur la période</div><div class="kc-bar" style="background:#BA7517"></div></div>
-    <div class="kpi-card"><div class="kc-icon">📝</div><div class="kc-val">${totPosts}</div><div class="kc-lbl">Posts analysés</div><div class="kc-trend flat">Sur la période sélectionnée</div><div class="kc-bar" style="background:#D85A30"></div></div>`;
-
+    <div class="kpi-card"><div class="kc-icon">👁</div><div class="kc-val">${fmt(totReach)}</div><div class="kc-lbl">Reach total</div><div class="kc-trend flat">${usingReal?'→ données réelles':'(démo)'}</div><div class="kc-bar" style="background:#378ADD"></div></div>
+    <div class="kpi-card"><div class="kc-icon">💬</div><div class="kc-val">${(avgEng*100).toFixed(2)}%</div><div class="kc-lbl">Engagement moyen</div><div class="kc-trend up">(likes+com+partages+saves)/reach</div><div class="kc-bar" style="background:#1D9E75"></div></div>
+    <div class="kpi-card"><div class="kc-icon">👥</div><div class="kc-val">${totAb>0?fmt(totAb):'—'}</div><div class="kc-lbl">Abonnés</div><div class="kc-trend flat">Total cumulé</div><div class="kc-bar" style="background:#D4537E"></div></div>
+    <div class="kpi-card"><div class="kc-icon">➕</div><div class="kc-val">${totNouveaux>0?'+'+fmt(totNouveaux):'—'}</div><div class="kc-lbl">Nouveaux abonnés</div><div class="kc-trend up">Sur la période</div><div class="kc-bar" style="background:#7F77DD"></div></div>
+    <div class="kpi-card"><div class="kc-icon">🖥</div><div class="kc-val">${totVues>0?fmt(totVues):'—'}</div><div class="kc-lbl">Vues de la page</div><div class="kc-trend flat">Total sur la période</div><div class="kc-bar" style="background:#BA7517"></div></div>
+    <div class="kpi-card"><div class="kc-icon">📝</div><div class="kc-val">${totPosts}</div><div class="kc-lbl">Posts analysés</div><div class="kc-trend flat">Période sélectionnée</div><div class="kc-bar" style="background:#D85A30"></div></div>`;
   const platforms=kpiPlats.includes('all')?['instagram','linkedin','facebook']:kpiPlats;
-  const ns=platforms.map(pl=>{
-    const pp=fp.filter(p=>p.platform===pl);
-    const abonnesMax=pp.reduce((max,p)=>Math.max(max,p.abonnes||0),0);
-    return{pl,posts:pp.length,reach:pp.reduce((s,p)=>s+p.reach,0),eng:pp.length?pp.reduce((s,p)=>s+p.engRate,0)/pp.length:0,likes:pp.reduce((s,p)=>s+p.likes,0),comments:pp.reduce((s,p)=>s+p.comments,0),shares:pp.reduce((s,p)=>s+p.shares,0),saves:pp.reduce((s,p)=>s+p.saves,0),abonnes:abonnesMax,nouveauxAbonnes:pp.reduce((s,p)=>s+(p.nouveauxAbonnes||0),0),vuesPage:pp.reduce((s,p)=>s+(p.vuesPage||0),0)};
-  });
+  const ns=platforms.map(pl=>{const pp=fp.filter(p=>p.platform===pl);return{pl,posts:pp.length,reach:pp.reduce((s,p)=>s+p.reach,0),eng:pp.length?pp.reduce((s,p)=>s+p.engRate,0)/pp.length:0,likes:pp.reduce((s,p)=>s+p.likes,0),comments:pp.reduce((s,p)=>s+p.comments,0),shares:pp.reduce((s,p)=>s+p.shares,0),saves:pp.reduce((s,p)=>s+p.saves,0),abonnes:pp.reduce((max,p)=>Math.max(max,p.abonnes||0),0),nouveaux:pp.reduce((s,p)=>s+(p.nouveauxAbonnes||0),0),vues:pp.reduce((s,p)=>s+(p.vuesPage||0),0)};});
   const mxR=Math.max(...ns.map(n=>n.reach),1),mxE=Math.max(...ns.map(n=>n.eng),0.001);
-  document.getElementById('cmp-table').innerHTML=`
-    <thead><tr><th>Plateforme</th><th>Posts</th><th>Abonnés</th><th>Nouv. abonnés</th><th>Vues page</th><th>Reach total</th><th>Engagement moyen</th><th>Likes</th><th>Commentaires</th><th>Partages</th><th>Sauvegardes</th></tr></thead>
-    <tbody>${ns.map(n=>{
-      const m=NET_META[n.pl],rp=Math.round(n.reach/mxR*100),ep=Math.round(n.eng/mxE*100);
-      const ec=n.eng>0.05?'eng-high':n.eng>0.02?'eng-mid':'eng-low';
-      return`<tr><td><div class="net-name"><span style="font-size:16px">${m.icon}</span>${m.label}</div></td><td>${n.posts}</td>
-        <td><strong>${n.abonnes>0?fmt(n.abonnes):'—'}</strong></td>
-        <td style="color:#7F77DD;font-weight:600">${n.nouveauxAbonnes>0?'+'+fmt(n.nouveauxAbonnes):'—'}</td>
-        <td>${n.vuesPage>0?fmt(n.vuesPage):'—'}</td>
-        <td><div class="mini-bar-wrap"><span style="min-width:48px">${fmt(n.reach)}</span><div class="mini-bar-bg"><div class="mini-bar-fill" style="width:${rp}%;background:${m.color}"></div></div></div></td>
-        <td><div class="mini-bar-wrap"><span class="${ec}" style="min-width:44px">${(n.eng*100).toFixed(2)}%</span><div class="mini-bar-bg"><div class="mini-bar-fill" style="width:${ep}%;background:${m.color}"></div></div></div></td>
-        <td>${fmt(n.likes)}</td><td>${fmt(n.comments)}</td><td>${fmt(n.shares)}</td><td>${fmt(n.saves)}</td></tr>`;
-    }).join('')}</tbody>`;
-
+  document.getElementById('cmp-table').innerHTML=`<thead><tr><th>Plateforme</th><th>Posts</th><th>Abonnés</th><th>Nouv.</th><th>Vues page</th><th>Reach</th><th>Engagement</th><th>Likes</th><th>Commentaires</th><th>Partages</th><th>Saves</th></tr></thead><tbody>${ns.map(n=>{const m=NET_META[n.pl],rp=Math.round(n.reach/mxR*100),ep=Math.round(n.eng/mxE*100),ec=n.eng>0.05?'eng-high':n.eng>0.02?'eng-mid':'eng-low';return`<tr><td><div class="net-name"><span style="font-size:16px">${m.icon}</span>${m.label}</div></td><td>${n.posts}</td><td>${n.abonnes>0?fmt(n.abonnes):'—'}</td><td style="color:#7F77DD;font-weight:600">${n.nouveaux>0?'+'+fmt(n.nouveaux):'—'}</td><td>${n.vues>0?fmt(n.vues):'—'}</td><td><div class="mini-bar-wrap"><span style="min-width:48px">${fmt(n.reach)}</span><div class="mini-bar-bg"><div class="mini-bar-fill" style="width:${rp}%;background:${m.color}"></div></div></div></td><td><div class="mini-bar-wrap"><span class="${ec}" style="min-width:44px">${(n.eng*100).toFixed(2)}%</span><div class="mini-bar-bg"><div class="mini-bar-fill" style="width:${ep}%;background:${m.color}"></div></div></div></td><td>${fmt(n.likes)}</td><td>${fmt(n.comments)}</td><td>${fmt(n.shares)}</td><td>${fmt(n.saves)}</td></tr>`;}).join('')}</tbody>`;
   renderRanking();
-
-  document.getElementById('ct-grid').innerHTML=Object.entries(CT_META).map(([type,ct])=>{
-    const pp=fp.filter(p=>p.type===type),avgR=pp.length?pp.reduce((s,p)=>s+p.reach,0)/pp.length:0,avgE=pp.length?pp.reduce((s,p)=>s+p.engRate,0)/pp.length:0;
-    return`<div class="ct-card"><div class="ct-icon">${ct.icon}</div><div class="ct-name">${ct.label}</div><div class="ct-posts">${pp.length}</div><div class="ct-posts-lbl">posts</div><div class="ct-reach">Reach moy. <strong>${fmt(avgR)}</strong></div><div class="ct-eng">${(avgE*100).toFixed(2)}% eng.</div></div>`;
-  }).join('');
-
+  document.getElementById('ct-grid').innerHTML=Object.entries(CT_META).map(([type,ct])=>{const pp=fp.filter(p=>p.type===type),avgR=pp.length?pp.reduce((s,p)=>s+p.reach,0)/pp.length:0,avgE=pp.length?pp.reduce((s,p)=>s+p.engRate,0)/pp.length:0;return`<div class="ct-card"><div class="ct-icon">${ct.icon}</div><div class="ct-name">${ct.label}</div><div class="ct-posts">${pp.length}</div><div class="ct-posts-lbl">posts</div><div class="ct-reach">Reach moy. <strong>${fmt(avgR)}</strong></div><div class="ct-eng">${(avgE*100).toFixed(2)}% eng.</div></div>`;}).join('');
   const total=data.length;
-  document.getElementById('theme-bars').innerHTML=Object.entries(THEMES).map(([k,th])=>{
-    const c=data.filter(r=>r.theme===k).length,pct=total?Math.round(c/total*100):0;
-    return`<div class="bar-row"><div class="bar-top"><span>${th.label}</span><span style="color:var(--text2)">${c}</span></div><div class="bar-bg"><div class="bar-fill" style="background:${th.color};width:${pct}%"></div></div></div>`;
-  }).join('');
-  const resps={};
-  data.forEach(r=>toArr(r.responsable).forEach(n=>{if(n)resps[n]=(resps[n]||0)+1;}));
+  document.getElementById('theme-bars').innerHTML=Object.entries(THEMES).map(([k,th])=>{const c=data.filter(r=>r.theme===k).length,pct=total?Math.round(c/total*100):0;return`<div class="bar-row"><div class="bar-top"><span>${th.label}</span><span style="color:var(--text2)">${c}</span></div><div class="bar-bg"><div class="bar-fill" style="background:${th.color};width:${pct}%"></div></div></div>`;}).join('');
+  const resps={};data.forEach(r=>toArr(r.responsable).forEach(n=>{if(n)resps[n]=(resps[n]||0)+1;}));
   document.getElementById('resp-grid').innerHTML=Object.entries(resps).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<div class="resp-card"><div class="avatar" style="background:${avatarColor(n)}">${initials(n)}</div><span style="font-size:12px">${esc(n)}</span><span class="rc-count">${c}</span></div>`).join('')||'<p style="color:var(--text2);font-size:12px">Aucun responsable</p>';
 }
 
@@ -1439,16 +1198,11 @@ function renderStats(){
 //  RANKING
 // ══════════════════════════════════════════════════
 let rankSortField='engRate';
-function setSortRank(field){
-  rankSortField=field;document.getElementById('rank-sort').value=field;
-  ['reach','likes','comments','shares','saves','engRate'].forEach(f=>{const th=document.getElementById('rth-'+f);if(th){th.classList.toggle('sorted',f===field);th.querySelector('.sort-arrow').textContent=f===field?'↓':'';}});
-  renderRanking();
-}
+function setSortRank(field){rankSortField=field;document.getElementById('rank-sort').value=field;['reach','likes','comments','shares','saves','engRate'].forEach(f=>{const th=document.getElementById('rth-'+f);if(th){th.classList.toggle('sorted',f===field);th.querySelector('.sort-arrow').textContent=f===field?'↓':'';}});renderRanking();}
 function renderRanking(){
   const sortField=document.getElementById('rank-sort')?.value||rankSortField;rankSortField=sortField;
   const plat=document.getElementById('rank-plat')?.value||'all',type=document.getElementById('rank-type')?.value||'all',period=document.getElementById('rank-period')?.value||'all';
-  const q=(document.getElementById('rank-search')?.value||'').toLowerCase(),limitVal=document.getElementById('rank-limit')?.value||'10';
-  const now=new Date();
+  const q=(document.getElementById('rank-search')?.value||'').toLowerCase(),limitVal=document.getElementById('rank-limit')?.value||'10',now=new Date();
   let posts=getActiveKpiPosts().filter(p=>{
     if(plat!=='all'&&p.platform!==plat)return false;if(type!=='all'&&p.type!==type)return false;
     if(q&&!p.title.toLowerCase().includes(q))return false;
@@ -1458,28 +1212,16 @@ function renderRanking(){
   posts.sort((a,b)=>b[sortField]-a[sortField]);
   const limited=limitVal==='all'?posts:posts.slice(0,parseInt(limitVal));
   document.getElementById('ranking-count').textContent=limited.length+' / '+posts.length+' posts';
-  const medals=['🥇','🥈','🥉'];const maxVal=limited.length?limited[0][sortField]:1;
+  const medals=['🥇','🥈','🥉'],maxVal=limited.length?limited[0][sortField]:1;
   ['reach','likes','comments','shares','saves','engRate'].forEach(f=>{const th=document.getElementById('rth-'+f);if(th){th.classList.toggle('sorted',f===sortField);th.querySelector('.sort-arrow').textContent=f===sortField?'↓':'';}});
   if(!limited.length){document.getElementById('rank-body').innerHTML=`<tr><td colspan="12" style="text-align:center;padding:24px;color:var(--text2)">Aucun post trouvé</td></tr>`;return;}
   document.getElementById('rank-body').innerHTML=limited.map((p,i)=>{
     const m=NET_META[p.platform]||{icon:'?',color:'#888',label:'?'},ct=CT_META[p.type]||{icon:'?',label:p.type};
     const engPct=maxVal>0?Math.round(p[sortField]/maxVal*100):0,ec=p.engRate>0.05?'#1D9E75':p.engRate>0.02?'#BA7517':'#D85A30';
-    return`<tr>
-      <td><div style="display:flex;align-items:center;gap:4px"><span>${medals[i]||''}</span><span style="font-weight:700;font-size:13px;color:${i<3?'var(--blue)':'var(--text2)'}">${i+1}</span></div></td>
-      <td><div class="rank-title" title="${esc(p.title)}">${esc(p.title)}</div>${p.isDemo?'<span style="font-size:9px;color:var(--text2)">(démo)</span>':''}</td>
-      <td><span style="font-size:14px">${m.icon}</span> <span style="font-size:11px">${m.label}</span></td>
-      <td>${ct.icon} ${ct.label}</td><td style="font-size:11px;color:var(--text2);white-space:nowrap">${p.date||'—'}</td>
-      <td>${fmt(p.reach)}</td><td>${fmt(p.likes)}</td><td>${fmt(p.comments)}</td><td>${fmt(p.shares)}</td><td>${fmt(p.saves)}</td>
-      <td><div class="eng-bar"><span style="font-weight:700;color:${ec};min-width:44px;font-size:12px">${(p.engRate*100).toFixed(2)}%</span><div class="eng-bar-bg"><div class="eng-bar-fill" style="width:${engPct}%;background:${m.color}"></div></div></div></td>
-      <td><button class="btn btn-sm btn-danger" onclick="deletePostRanking(${p.id})">×</button></td>
-    </tr>`;
+    return`<tr><td><div style="display:flex;align-items:center;gap:4px"><span>${medals[i]||''}</span><span style="font-weight:700;font-size:13px;color:${i<3?'var(--blue)':'var(--text2)'}">${i+1}</span></div></td><td><div class="rank-title" title="${esc(p.title)}">${esc(p.title)}</div>${p.isDemo?'<span style="font-size:9px;color:var(--text2)">(démo)</span>':''}</td><td><span style="font-size:14px">${m.icon}</span> <span style="font-size:11px">${m.label}</span></td><td>${ct.icon} ${ct.label}</td><td style="font-size:11px;color:var(--text2);white-space:nowrap">${p.date||'—'}</td><td>${fmt(p.reach)}</td><td>${fmt(p.likes)}</td><td>${fmt(p.comments)}</td><td>${fmt(p.shares)}</td><td>${fmt(p.saves)}</td><td><div class="eng-bar"><span style="font-weight:700;color:${ec};min-width:44px;font-size:12px">${(p.engRate*100).toFixed(2)}%</span><div class="eng-bar-bg"><div class="eng-bar-fill" style="width:${engPct}%;background:${m.color}"></div></div></div></td><td><button class="btn btn-sm btn-danger" onclick="delRankPost(${p.id})">×</button></td></tr>`;
   }).join('');
 }
-function deletePostRanking(id){
-  const idx=importedStats.findIndex(p=>p.id===id);
-  if(idx>-1){importedStats.splice(idx,1);saveImported();updateImportedCount();renderStats();}
-  else alert('Les posts de démonstration ne peuvent pas être supprimés. Importez vos vraies données pour les remplacer.');
-}
+function delRankPost(id){const idx=importedStats.findIndex(p=>p.id===id);if(idx>-1){importedStats.splice(idx,1);saveImported();updateImportedCount();renderStats();}else alert('Posts de démo non supprimables.');}
 
 // ══════════════════════════════════════════════════
 //  TAB SWITCH
@@ -1487,207 +1229,92 @@ function deletePostRanking(id){
 function switchTab(name,el){
   currentTab=name;
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');
-  document.getElementById('view-table').style.display=name==='table'?'block':'none';
-  document.getElementById('view-calendar').style.display=name==='calendar'?'block':'none';
-  document.getElementById('view-stats').style.display=name==='stats'?'block':'none';
-  document.getElementById('view-ideas').style.display=name==='ideas'?'block':'none';
+  ['table','calendar','stats','ideas'].forEach(v=>document.getElementById('view-'+v).style.display=v===name?'block':'none');
   if(name==='calendar')renderCalendar();
   if(name==='stats')renderStats();
-  if(name==='ideas'){ renderIdeas(); }
+  if(name==='ideas')renderIdeas();
 }
 
 // ══════════════════════════════════════════════════
-//  IDEAS — données & sauvegarde
+//  IDEAS
 // ══════════════════════════════════════════════════
-let ideasData = JSON.parse(localStorage.getItem('ideas_data_offline') || '[]');
+// ── ideasData est déjà déclaré en haut avec `let ideasData = []` ──
+// ── Ne PAS redéclarer ici avec `let` ──
 
-async function saveIdeas(){
-  try { localStorage.setItem('ideas_data_offline', JSON.stringify(ideasData)); } catch(e) {}
-  if(!SCRIPT_URL) return;
-  setSyncStatus('loading', 'Sauvegarde idées…');
-  try {
-    await gsWriteAll('idees', ideasData);
-    setSyncStatus('ok', 'Idées sauvegardées — ' + new Date().toLocaleTimeString('fr-FR'));
-  } catch(e) {
-    setSyncStatus('err', 'Erreur idées : ' + e.message);
-  }
-}
+function toggleNetPill(cb){cb.closest('.idea-net-pill').classList.toggle('selected',cb.checked);}
 
-// ── Constantes catégories ──
-const IDEA_CATS = {
-  conseil:    {label:'Conseils & pédagogie', icon:'💬', bg:'#E1F5EE', color:'#085041'},
-  offre:      {label:'Offre & service',       icon:'🚗', bg:'#E6F1FB', color:'#0C447C'},
-  actu:       {label:'Actu & coulisse',        icon:'🎬', bg:'#FAEEDA', color:'#633806'},
-  temoignage: {label:'Témoignage client',      icon:'⭐', bg:'#FBEAF0', color:'#72243E'},
-  jeu:        {label:'Jeu',                    icon:'🎮', bg:'#EEEDFE', color:'#3C3489'},
-  prevention: {label:'Prévention',             icon:'⚠️', bg:'#FDE8E8', color:'#7B1C1C'},
-};
-const IDEA_NETS = {
-  facebook: {icon:'👤', bg:'#E8EAF6', color:'#283593'},
-  instagram:{icon:'📸', bg:'#FCE4EC', color:'#C2185B'},
-  linkedin: {icon:'💼', bg:'#E3F2FD', color:'#1565C0'},
-  tiktok:   {icon:'🎵', bg:'#F3E5F5', color:'#6A1B9A'},
-};
-
-// ── Toggle pill réseau (via onchange sur checkbox) ──
-function toggleNetPill(cb){
-  cb.closest('.idea-net-pill').classList.toggle('selected', cb.checked);
-}
-
-// ── Soumettre une idée ──
 async function submitIdea(){
-  const desc = document.getElementById('idea-desc').value.trim();
-  if(!desc){
-    const fb=document.getElementById('idea-feedback');
-    fb.textContent='⚠ La description est obligatoire.';fb.style.color='var(--coral)';
-    setTimeout(()=>fb.textContent='',3000); return;
-  }
-  const nets = [...document.querySelectorAll('.idea-net-cb:checked')].map(c=>c.value);
-  if(!nets.length){
-    const fb=document.getElementById('idea-feedback');
-    fb.textContent='⚠ Sélectionnez au moins un réseau.';fb.style.color='var(--coral)';
-    setTimeout(()=>fb.textContent='',3000); return;
-  }
-  const idea = {
-    id: Date.now(),
-    date: document.getElementById('idea-date').value || '',
-    cat:  document.getElementById('idea-cat').value,
-    nets,
-    desc,
-    obj:  document.getElementById('idea-obj').value.trim(),
-    statut: 'idee',
-    image:'',
-    addedAt: new Date().toISOString().slice(0,10)
-  };
+  const desc=document.getElementById('idea-desc').value.trim();
+  if(!desc){const fb=document.getElementById('idea-feedback');fb.textContent='⚠ Description obligatoire.';fb.style.color='var(--coral)';setTimeout(()=>fb.textContent='',3000);return;}
+  const nets=[...document.querySelectorAll('.idea-net-cb:checked')].map(c=>c.value);
+  if(!nets.length){const fb=document.getElementById('idea-feedback');fb.textContent='⚠ Sélectionnez au moins un réseau.';fb.style.color='var(--coral)';setTimeout(()=>fb.textContent='',3000);return;}
+  const idea={id:Date.now(),date:document.getElementById('idea-date').value||'',cat:document.getElementById('idea-cat').value,nets,desc,obj:document.getElementById('idea-obj').value.trim(),statut:'idee',image:'',addedAt:new Date().toISOString().slice(0,10)};
   ideasData.unshift(idea);
   await saveIdeas();
-  // Reset form
-  document.getElementById('idea-date').value='';
-  document.getElementById('idea-cat').value='conseil';
-  document.getElementById('idea-desc').value='';
-  document.getElementById('idea-obj').value='';
-  document.querySelectorAll('.idea-net-pill').forEach(p=>{
-    p.classList.remove('selected');
-    p.querySelector('input').checked=false;
-  });
-  const fb=document.getElementById('idea-feedback');
-  fb.style.color='var(--green)';fb.textContent='✅ Idée déposée avec succès !';
-  setTimeout(()=>fb.textContent='',3000);
+  document.getElementById('idea-date').value='';document.getElementById('idea-cat').value='conseil';document.getElementById('idea-desc').value='';document.getElementById('idea-obj').value='';
+  document.querySelectorAll('.idea-net-pill').forEach(p=>{p.classList.remove('selected');p.querySelector('input').checked=false;});
+  const fb=document.getElementById('idea-feedback');fb.style.color='var(--green)';fb.textContent='✅ Idée déposée !';setTimeout(()=>fb.textContent='',3000);
   renderIdeas();
 }
 
-// ── Statuts ──
-const IDEA_STATUTS = {
-  idee:     {label:'💡 Idée',     bg:'#FFF9C4',color:'#7B6000'},
-  en_cours: {label:'🔄 En cours', bg:'#E3F2FD',color:'#0C447C'},
-  publie:   {label:'✅ Publié',   bg:'#E8F5E9',color:'#1B5E20'},
-};
-
-async function changeIdeaStatut(id, val){
-  const idx = ideasData.findIndex(i=>i.id===id);
-  if(idx === -1) return;
-  const idea = ideasData[idx];
-  const prev = idea.statut || 'idee';
-  idea.statut = val;
-  await saveIdeas();
-
-  // ── Passage à "En cours" → création automatique dans le Tableau ──
-  if(val === 'en_cours' && prev === 'idee'){
-    const alreadyExists = data.some(d => d._fromIdea === id);
-    if(!alreadyExists){
-      const entry = {
-        id: Date.now(),
-        _fromIdea: id,                         // lien pour éviter les doublons
-        event: idea.desc,                      // description de l'idée → titre du post
-        date: idea.date || '',
-        theme: idea.cat || 'conseil',          // même catégorie
-        reseau: idea.nets || [],               // même(s) réseau(x)
-        text: idea.obj || '',                  // objectif → champ texte
-        comment: '',
-        storie: false,
-        responsable: [],
-        statut: 'creer',                       // statut créa : "À créer"
-        statut_final: '',
-        canva: '',
-        image: idea.image || '',
-      };
-      data.push(entry);
+async function changeIdeaStatut(id,val){
+  const idx=ideasData.findIndex(i=>i.id===id);if(idx===-1)return;
+  const idea=ideasData[idx],prev=idea.statut||'idee';
+  idea.statut=val;
+  if(val==='en_cours'&&prev==='idee'){
+    if(!data.some(d=>d._fromIdea===id)){
+      data.push({id:Date.now(),_fromIdea:id,event:idea.desc,date:idea.date||'',theme:idea.cat||'conseil',reseau:idea.nets||[],text:idea.obj||'',comment:'',storie:false,responsable:[],statut:'creer',statut_final:'',canva:'',image:idea.image||''});
       save().then(()=>{
-        const fb = document.createElement('div');
-        fb.textContent = '✅ Idée transférée dans le Tableau !';
-        Object.assign(fb.style, {
-          position:'fixed',bottom:'24px',right:'24px',zIndex:'9999',
-          background:'#1D9E75',color:'#fff',padding:'10px 18px',
-          borderRadius:'10px',fontSize:'13px',fontWeight:'600',
-          boxShadow:'0 4px 16px rgba(0,0,0,.15)',transition:'opacity .4s'
-        });
-        document.body.appendChild(fb);
-        setTimeout(()=>{fb.style.opacity='0';setTimeout(()=>fb.remove(),400);},3000);
+        const fb=document.createElement('div');fb.textContent='✅ Idée transférée dans le Tableau !';
+        Object.assign(fb.style,{position:'fixed',bottom:'24px',right:'24px',zIndex:'9999',background:'#1D9E75',color:'#fff',padding:'10px 18px',borderRadius:'10px',fontSize:'13px',fontWeight:'600',boxShadow:'0 4px 16px rgba(0,0,0,.15)'});
+        document.body.appendChild(fb);setTimeout(()=>{fb.style.opacity='0';setTimeout(()=>fb.remove(),400);},3000);
       });
     }
-    // Supprimer l'idée du tableau idées
-    ideasData = ideasData.filter(i => i.id !== id);
-    await saveIdeas();
-    renderIdeas();
-    return;
+    ideasData=ideasData.filter(i=>i.id!==id);await saveIdeas();renderIdeas();return;
   }
-  await saveIdeas();
-  renderIdeas();
+  await saveIdeas();renderIdeas();
 }
 
-// ── Rendre le tableau ──
 function renderIdeas(){
-  const filterCat    = document.getElementById('idea-filter-cat')?.value||'';
-  const filterNet    = document.getElementById('idea-filter-net')?.value||'';
-  const filterStatut = document.getElementById('idea-filter-statut')?.value||'';
-  const sortBy       = document.getElementById('idea-sort')?.value||'date';
+  // ── FIX 2 : garde de sécurité ──
+  if(!Array.isArray(ideasData))ideasData=[];
 
-  let list = [...ideasData];
-  if(filterCat)    list=list.filter(i=>i.cat===filterCat);
-  if(filterNet)    list=list.filter(i=>(i.nets||[]).includes(filterNet));
-  if(filterStatut) list=list.filter(i=>(i.statut||'idee')===filterStatut);
+  const filterCat=document.getElementById('idea-filter-cat')?.value||'';
+  const filterNet=document.getElementById('idea-filter-net')?.value||'';
+  const filterStatut=document.getElementById('idea-filter-statut')?.value||'';
+  const sortBy=document.getElementById('idea-sort')?.value||'date';
 
-  list.sort((a,b)=>{
-    if(sortBy==='date') return (b.date||'0').localeCompare(a.date||'0');
-    if(sortBy==='cat')  return (a.cat||'').localeCompare(b.cat||'');
-    return b.id - a.id;
-  });
+  let list=[...ideasData];
+  if(filterCat)list=list.filter(i=>i.cat===filterCat);
+  if(filterNet)list=list.filter(i=>(i.nets||[]).includes(filterNet));
+  if(filterStatut)list=list.filter(i=>(i.statut||'idee')===filterStatut);
+  list.sort((a,b)=>sortBy==='date'?(b.date||'0').localeCompare(a.date||'0'):sortBy==='cat'?(a.cat||'').localeCompare(b.cat||''):b.id-a.id);
 
-  document.getElementById('ideas-count').textContent = ideasData.length;
-  const empty = document.getElementById('ideas-empty');
-  const wrap  = document.getElementById('ideas-table').parentElement;
+  document.getElementById('ideas-count').textContent=ideasData.length;
+  const empty=document.getElementById('ideas-empty'),wrap=document.getElementById('ideas-table').parentElement;
+  if(!list.length){empty.style.display='block';wrap.style.display='none';return;}
+  empty.style.display='none';wrap.style.display='';
 
-  if(!list.length){
-    empty.style.display='block'; wrap.style.display='none'; return;
-  }
-  empty.style.display='none'; wrap.style.display='';
+  document.getElementById('ideas-body').innerHTML=list.map(idea=>{
+    const cat=IDEA_CATS[idea.cat]||{label:idea.cat,icon:'',bg:'#eee',color:'#333'};
+    const statut=IDEA_STATUTS[idea.statut||'idee'];
+    const dateStr=idea.date?fmtDate(idea.date):'<span style="color:var(--text2)">—</span>';
 
-  document.getElementById('ideas-body').innerHTML = list.map(idea=>{
-    const cat    = IDEA_CATS[idea.cat]||{label:idea.cat,icon:'',bg:'#eee',color:'#333'};
-    const statut = IDEA_STATUTS[idea.statut||'idee'];
-    const nets   = (idea.nets||[]).map(n=>{
-      const nm=IDEA_NETS[n]||{icon:'',bg:'#eee',color:'#333'};
-      return `<span class="idea-net-badge" style="background:${nm.bg};color:${nm.color}">${nm.icon} ${n}</span>`;
+    // ── FIX 1 : icônes réseaux seules, sans texte ──
+    const nets=(idea.nets||[]).map(n=>{
+      const nm=IDEA_NETS[n]||{icon:'❓',bg:'#eee',color:'#333'};
+      // Badge rond avec icône uniquement, titre au survol = nom du réseau
+      return `<span class="idea-net-badge" style="background:${nm.bg}" title="${n}">${nm.icon}</span>`;
     }).join('');
-    const dateStr = idea.date ? fmtDate(idea.date) : '<span style="color:var(--text2)">—</span>';
 
-    // Select statut inline
-    const statutSelect = `<select class="idea-statut-select" data-statut="${idea.statut||'idee'}"
-      style="border:none;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;
-             background:${statut.bg};color:${statut.color};outline:none;font-family:inherit"
-      onchange="changeIdeaStatut(${idea.id},this.value);this.style.background=IDEA_STATUTS[this.value].bg;this.style.color=IDEA_STATUTS[this.value].color">
-      <option value="idee"     ${(idea.statut||'idee')==='idee'    ?'selected':''}>💡 Idée</option>
-      <option value="en_cours" ${(idea.statut||'')==='en_cours'?'selected':''}>🔄 En cours</option>
-      <option value="publie"   ${(idea.statut||'')==='publie'  ?'selected':''}>✅ Publié</option>
+    const statutSelect=`<select style="border:none;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;background:${statut.bg};color:${statut.color};outline:none;font-family:inherit" onchange="changeIdeaStatut(${idea.id},this.value);this.style.background=IDEA_STATUTS[this.value].bg;this.style.color=IDEA_STATUTS[this.value].color">
+      <option value="idee" ${(idea.statut||'idee')==='idee'?'selected':''}>💡 Idée</option>
+      <option value="en_cours" ${idea.statut==='en_cours'?'selected':''}>🔄 En cours</option>
+      <option value="publie" ${idea.statut==='publie'?'selected':''}>✅ Publié</option>
     </select>`;
-
-    const visualCell = idea.image
-      ? `<img class="idea-visual-img" src="${esc(idea.image)}" onclick="document.getElementById('img-idea-${idea.id}').click()" title="Changer l'image">
-         <input type="file" accept="image/*" style="display:none" id="img-idea-${idea.id}" onchange="ideaImgChange(this,${idea.id})">`
-      : `<label class="idea-visual-upload" for="img-idea-${idea.id}" title="Ajouter un aperçu">
-           <span style="font-size:18px">🖼</span><span>Aperçu</span>
-         </label>
-         <input type="file" accept="image/*" style="display:none" id="img-idea-${idea.id}" onchange="ideaImgChange(this,${idea.id})">`;
+    const visualCell=idea.image
+      ?`<img class="idea-visual-img" src="${esc(idea.image)}" onclick="document.getElementById('img-idea-${idea.id}').click()" title="Changer"><input type="file" accept="image/*" style="display:none" id="img-idea-${idea.id}" onchange="ideaImgChange(this,${idea.id})">`
+      :`<label class="idea-visual-upload" for="img-idea-${idea.id}"><span style="font-size:18px">🖼</span><span>Aperçu</span></label><input type="file" accept="image/*" style="display:none" id="img-idea-${idea.id}" onchange="ideaImgChange(this,${idea.id})">`;
 
     return`<tr>
       <td style="white-space:nowrap;font-size:12px;color:var(--text2)">${dateStr}</td>
@@ -1696,27 +1323,14 @@ function renderIdeas(){
       <td><div class="idea-desc-cell">${esc(idea.desc)}</div></td>
       <td><div class="idea-obj-cell">${idea.obj?esc(idea.obj):'—'}</div></td>
       <td>${statutSelect}</td>
-      <td class="idea-visual-cell">${visualCell}</td>
-      <td><button class="btn btn-sm btn-danger" onclick="deleteIdea(${idea.id})" title="Supprimer">×</button></td>
+      <td>${visualCell}</td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteIdea(${idea.id})">×</button></td>
     </tr>`;
   }).join('');
 }
 
-async function deleteIdea(id){
-  if(!confirm('Supprimer cette idée ?'))return;
-  ideasData=ideasData.filter(i=>i.id!==id);
-  await saveIdeas(); renderIdeas();
-}
-
-function ideaImgChange(input,id){
-  const file=input.files[0]; if(!file)return;
-  const reader=new FileReader();
-  reader.onload=async e=>{
-    const idx=ideasData.findIndex(i=>i.id===id);
-    if(idx>-1){ideasData[idx].image=e.target.result; await saveIdeas(); renderIdeas();}
-  };
-  reader.readAsDataURL(file);
-}
+async function deleteIdea(id){if(!confirm('Supprimer cette idée ?'))return;ideasData=ideasData.filter(i=>i.id!==id);await saveIdeas();renderIdeas();}
+function ideaImgChange(input,id){const file=input.files[0];if(!file)return;const reader=new FileReader();reader.onload=async e=>{const idx=ideasData.findIndex(i=>i.id===id);if(idx>-1){ideasData[idx].image=e.target.result;await saveIdeas();renderIdeas();}};reader.readAsDataURL(file);}
 
 // ══════════════════════════════════════════════════
 //  IMAGE UPLOAD
@@ -1728,34 +1342,21 @@ function loadImgFile(file){
   reader.onload=e=>{
     const b64=e.target.result;
     document.getElementById('f-image').value=b64;
-    const preview=document.getElementById('f-image-preview');
-    preview.src=b64;preview.style.display='block';
+    const preview=document.getElementById('f-image-preview');preview.src=b64;preview.style.display='block';
     document.getElementById('f-image-name').textContent=file.name+' ('+Math.round(file.size/1024)+' Ko)';
     document.getElementById('f-image-clear').style.display='inline-flex';
     document.getElementById('img-drop-zone').style.display='none';
   };
   reader.readAsDataURL(file);
 }
-function clearImage(){
-  document.getElementById('f-image').value='';
-  document.getElementById('f-image-preview').style.display='none';
-  document.getElementById('f-image-preview').src='';
-  document.getElementById('f-image-name').textContent='';
-  document.getElementById('f-image-clear').style.display='none';
-  document.getElementById('img-drop-zone').style.display='block';
-  document.getElementById('f-image-file').value='';
-}
-function resetImageUI(img){
-  if(img){const p=document.getElementById('f-image-preview');p.src=img;p.style.display='block';document.getElementById('f-image-name').textContent='Image enregistrée';document.getElementById('f-image-clear').style.display='inline-flex';document.getElementById('img-drop-zone').style.display='none';}
-  else clearImage();
-}
+function clearImage(){document.getElementById('f-image').value='';document.getElementById('f-image-preview').style.display='none';document.getElementById('f-image-preview').src='';document.getElementById('f-image-name').textContent='';document.getElementById('f-image-clear').style.display='none';document.getElementById('img-drop-zone').style.display='block';document.getElementById('f-image-file').value='';}
+function resetImageUI(img){if(img){const p=document.getElementById('f-image-preview');p.src=img;p.style.display='block';document.getElementById('f-image-name').textContent='Image enregistrée';document.getElementById('f-image-clear').style.display='inline-flex';document.getElementById('img-drop-zone').style.display='none';}else clearImage();}
 
 // ══════════════════════════════════════════════════
 //  MODAL
 // ══════════════════════════════════════════════════
 function openModal(id){
-  editId=id||null;
-  document.getElementById('modal-title').textContent=id?'Modifier':'Nouvelle publication';
+  editId=id||null;document.getElementById('modal-title').textContent=id?'Modifier':'Nouvelle publication';
   if(id){
     const r=data.find(d=>d.id===id);if(!r)return;
     document.getElementById('f-event').value=r.event||'';setDateInput('f-date',r.date);
@@ -1766,7 +1367,7 @@ function openModal(id){
     resetImageUI(r.image||'');
     const ra=toArr(r.reseau);document.querySelectorAll('.f-reseau-cb').forEach(cb=>cb.checked=ra.includes(cb.value));
     const pa=toArr(r.responsable);document.querySelectorAll('.f-resp-cb').forEach(cb=>cb.checked=pa.includes(cb.value));
-  } else {
+  }else{
     ['f-event','f-comment','f-text','f-canva','f-image'].forEach(i=>document.getElementById(i).value='');
     document.getElementById('f-date').value='';document.getElementById('f-theme-form').value='conseil';
     document.getElementById('f-statut-form').value='creer';document.getElementById('f-statut-final').value='';
@@ -1777,34 +1378,25 @@ function openModal(id){
   setTimeout(()=>document.getElementById('f-event').focus(),50);
 }
 function closeModal(){document.getElementById('modal').classList.remove('open');editId=null;}
-
 async function saveEntry(){
   const ev=document.getElementById('f-event').value.trim();if(!ev){alert('Événement obligatoire.');return;}
   const btn=document.getElementById('save-btn');btn.disabled=true;btn.textContent='Sauvegarde…';
   const entry={id:editId||Date.now(),event:ev,date:getDateInput('f-date'),comment:document.getElementById('f-comment').value,text:document.getElementById('f-text').value,theme:document.getElementById('f-theme-form').value,reseau:[...document.querySelectorAll('.f-reseau-cb:checked')].map(cb=>cb.value),storie:document.getElementById('f-storie').checked,responsable:[...document.querySelectorAll('.f-resp-cb:checked')].map(cb=>cb.value),statut:document.getElementById('f-statut-form').value,statut_final:document.getElementById('f-statut-final').value,canva:document.getElementById('f-canva').value,image:document.getElementById('f-image').value};
   if(editId){const i=data.findIndex(d=>d.id===editId);if(i>-1)data[i]=entry;}else data.push(entry);
-  await save();
-  btn.disabled=false;btn.textContent='Enregistrer';
+  await save();btn.disabled=false;btn.textContent='Enregistrer';
   closeModal();renderTable();if(currentTab==='calendar')renderCalendar();if(currentTab==='stats')renderStats();
 }
 function editEntry(id){openModal(id);}
-async function deleteEntry(id){
-  if(!confirm('Supprimer cette publication ?'))return;
-  data=data.filter(d=>d.id!==id);
-  await save();
-  renderTable();
-}
+async function deleteEntry(id){if(!confirm('Supprimer ?'))return;data=data.filter(d=>d.id!==id);await save();renderTable();}
 
 // ══════════════════════════════════════════════════
-//  EXPORT CSV
+//  CSV EXPORT
 // ══════════════════════════════════════════════════
 function exportCSV(){
   const heads=['Événement','Réseau(x)','Storie','Commentaire','Date','Texte','Thème','Responsable(s)','Statut créa','Statut final','Lien Canva'];
   const RM={instagram:'Instagram',linkedin:'LinkedIn',facebook:'Facebook'};
   const rows=data.map(r=>[r.event,toArr(r.reseau).map(x=>RM[x]||x).join(', '),r.storie?'Oui':'Non',r.comment,r.date,r.text,THEMES[r.theme]?.label||r.theme,toArr(r.responsable).join(', '),STATUTS[r.statut]?.label||r.statut,STATUTS_FINAL[r.statut_final]?.label||'',r.canva].map(v=>`"${(v||'').replace(/"/g,'""')}"`).join(','));
-  const a=document.createElement('a');
-  a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent([heads.join(','),...rows].join('\n'));
-  a.download='calendrier_editorial.csv';a.click();
+  const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent([heads.join(','),...rows].join('\n'));a.download='calendrier_editorial.csv';a.click();
 }
 
 // ══════════════════════════════════════════════════
@@ -1817,19 +1409,18 @@ document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&document.getElementById('modal').classList.contains('open'))saveEntry();
 });
 
-// Auto-refresh every 60 seconds
-setInterval(()=>{ if(!document.getElementById('modal').classList.contains('open')) loadAll(); }, 60000);
+setInterval(()=>{if(!document.getElementById('modal').classList.contains('open'))loadAll();},60000);
 
-// Initial load
 if(SCRIPT_URL){
   loadAll();
-} else {
+}else{
   setSyncStatus('err','Non configuré — cliquez sur "Configurer la connexion"');
   data=DEFAULT_DATA();
   importedStats=[];
+  ideasData=JSON.parse(localStorage.getItem('ideas_data_offline')||'[]');
+  if(!Array.isArray(ideasData))ideasData=[];
   renderTable();updateImportedCount();
-  // Show setup hint after 1.5s
-  setTimeout(()=>openSetup(), 1500);
+  setTimeout(()=>openSetup(),1500);
 }
 </script>
 </body>
